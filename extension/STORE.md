@@ -191,6 +191,21 @@ Listed since 2026-10-12: https://alternativeto.net/software/toonlight/about/ (ap
 
 Update it only when the description, the platforms or the look of a screenshot changes; a new version alone needs nothing there.
 
+## Usage numbers
+
+Each store counts something different, so the numbers can't be added up:
+
+| Store | What it counts | Read it |
+| --- | --- | --- |
+| Chrome Web Store | weekly users (browsers that checked for updates that week) | `curl -s https://img.shields.io/chrome-web-store/users/jefblpkbipgmpefdnninpnofkjckpafn.json \| jq .value` |
+| Edge Add-ons | active installs | `curl -s https://microsoftedge.microsoft.com/addons/getproductdetailsbycrxid/iheadalpoiialennkmndleakobiilcfm \| jq .activeInstallCount` (undocumented, may stop working; shields.io has no Edge badge) |
+| Firefox (AMO) | average daily users | `curl -s https://addons.mozilla.org/api/v5/addons/addon/toonlight/ \| jq .average_daily_users` |
+| Greasy Fork | total installs ever (never goes down) | `curl -s https://img.shields.io/greasyfork/dt/577859.json \| jq .value` |
+
+The Chrome developer dashboard (**Analytics**) lags by 2–3 days: its **Installs** are clicks on "Add to Chrome" (one person can count twice) and its **Users** are weekly users, the number on the store page. With single-digit numbers, one person swings every chart.
+
+The README shows one count: **Chrome Web Store users** (shields.io `chrome-web-store/users`), the largest. Turn another store badge into a count once that store passes about 50; a badge reading 1 or 5 does more harm than good.
+
 ## Each new version
 
 1. Bump `@version` in the userscript as usual (the extension takes it from there), and commit. Any change to `extension/` also needs a bump: a store rejects a package whose version isn't higher, even when the userscript itself didn't change.
