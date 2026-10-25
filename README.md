@@ -11,7 +11,7 @@ It comes in two forms that run the same code: the **Toonlight** browser extensio
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/hervad/webtoons-dark-mode)](https://github.com/hervad/webtoons-dark-mode/releases/latest)
 [![Greasy Fork](https://img.shields.io/badge/Greasy%20Fork-install-670000)](https://greasyfork.org/scripts/577859)
-[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Toonlight-1a73e8)](https://chromewebstore.google.com/detail/toonlight-dark-mode-for-w/jefblpkbipgmpefdnninpnofkjckpafn)
+[![Chrome Web Store users](https://img.shields.io/chrome-web-store/users/jefblpkbipgmpefdnninpnofkjckpafn?label=Chrome%20Web%20Store%20users&color=1a73e8)](https://chromewebstore.google.com/detail/toonlight-dark-mode-for-w/jefblpkbipgmpefdnninpnofkjckpafn)
 [![Edge Add-ons](https://img.shields.io/badge/Edge%20Add--ons-Toonlight-0078d7)](https://microsoftedge.microsoft.com/addons/detail/toonlight-dark-mode-for-/iheadalpoiialennkmndleakobiilcfm)
 [![Firefox Add-ons](https://img.shields.io/badge/Firefox%20Add--ons-Toonlight-ff7139)](https://addons.mozilla.org/firefox/addon/toonlight/)
 
