@@ -12,9 +12,9 @@ Builds 1.0.17–1.0.34 and 1.0.52–1.0.57 were published without an entry here;
 
 ### Added
 
-- **Header:** a long, light search bar with a green button under the links on the right, in place of the small search icon. `Ctrl + K` (`⌘ K` on a Mac) puts the cursor in it.
+- **Header:** a long, light search bar with an amber button under the links on the right, in place of the small search icon. `Ctrl + K` (`⌘ K` on a Mac) puts the cursor in it.
 - **Reader:** two large buttons right under the comic open the previous and the next episode. Before, a mouse reader had to find the current episode among the covers and click the one after it.
-- **Categories and CANVAS:** a row of categories too long for the page shows those that fit and a "More categories" button, which opens the rest in a panel under the row. The category you're in is always in the row. Before, two arrows moved the row sideways, a few categories at a time. `Esc` or a click elsewhere closes it.
+- **Categories and CANVAS:** a row of categories too long for the page shows those that fit and an amber "MORE CATEGORIES" button, which opens the rest in a panel under the row. The category you're in is always in the row. Before, two arrows moved the row sideways, a few categories at a time. `Esc` or a click elsewhere closes it.
 
 ### Changed
 
@@ -27,7 +27,8 @@ Builds 1.0.17–1.0.34 and 1.0.52–1.0.57 were published without an entry here;
 - **Recently viewed**, the panel on the right edge, shows larger covers with the episode number on them, all centred, and no empty grey tiles.
 - **Home page and CANVAS:** "View all" and "more" are plain bold links with an arrow, instead of a button inside a card.
 - **Weekday and ranking tabs** fill the page's width, and so do the genres under them on Rankings. Days are written in full, and Completed is set apart from them. The selected tab shows how many series the list has, in a small badge.
-- **Selected tabs, page numbers and sort options** are white on solid green everywhere, also Trending / Popular on the home page, and the others are bright instead of grey. Green text on dark green was hard to read.
+- **Tabs under the header:** the one you're on is a bold white name with a green line close under it. On Rankings, the genre in the second row has a green outline.
+- **The home page's tabs, page numbers and sort options:** the selected one is white on solid green. Here and in the tabs under the header, the others are bright instead of grey. Green text on dark green was hard to read.
 - **Sorting** looks the same everywhere: one full-width switch with bright labels on Originals, Categories, CANVAS lists and a series' episode list, where it shares its bar with the number of episodes. The covers and episodes start higher on the page.
 - **Rankings:** the genre menu of Top Originals and Top CANVAS shows every genre at once, each with a dot in its colour. Before, half of them were hidden behind a scrollbar.
 - **Rankings:** the arrow of a series that lost places is blue. The grey one was hard to see.

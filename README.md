@@ -130,8 +130,9 @@ WEBTOON's comment section comes with a dark colour set that the site never switc
 ### Browsing
 
 - The main menu is large and clear, with an icon for each page and the page you're on in solid green. The links on the right, your account menu included, match it.
-- A long, light search bar sits under those links, in place of the small search icon. Click it or press `Ctrl + K`.
-- Long rows of categories show whole names only, and **More categories** opens the rest right below the row.
+- A long, light search bar with an amber button sits under those links, in place of the small search icon. Click it or press `Ctrl + K`.
+- Long rows of categories show whole names only, and an amber **More categories** button opens the rest right below the row.
+- In the tabs under the header, the one you're on is a bold white name with a green line under it.
 - Rows of covers that scroll sideways all have the same wide ‹ › buttons beside the title, so they don't sit on the covers.
 - Home, Originals, Rankings and CANVAS get dark cards, readable genre colours, clear tabs and sort switches, and page numbers that are easy to spot.
 - If you're logged in, your name shows straight away, without a LOG IN button flashing first.
@@ -209,10 +210,10 @@ The palette is the first block in the script. These are the main values:
 --wt-text-read:     #9aa1ab;  /* titles of episodes you've read, focus ring */
 --wt-link:          #7cb6ff;  /* links on hover, text links */
 --wt-accent:        #00d564;  /* WEBTOON green: markers, hovered titles, highlights */
---wt-key:           linear-gradient(180deg, #157f45, #0f6a39);  /* green buttons, selected tabs, pages and sort options */
+--wt-key:           linear-gradient(180deg, #157f45, #0f6a39);  /* green buttons, the main menu's current page, page numbers and sort options */
 ```
 
-Some colours are fixed in the rules rather than in the palette, such as the amber of notices and top comments and the orange of the like flame, so not everything can be changed here.
+Some colours are fixed in the rules rather than in the palette, such as the amber of notices, top comments and the search button, and the orange of the like flame, so not everything can be changed here.
 
 Edits made directly in the script are overwritten when it updates. To keep your colours across updates, put them in a separate style instead, for example a [Stylus](https://add0n.com/stylus.html) style for webtoons.com, and scope it to the dark theme so it only applies while the theme is on:
 

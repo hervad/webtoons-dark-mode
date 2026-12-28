@@ -615,9 +615,9 @@
            focusing the field sets .on and fills the list, Enter searches.
            Only #header is meant: /search has a second, large box of the same
            classes in the page. */
-        /* The site's own search button, at the bar's right end: the green key
-           (the user's pick, with the light field: a dark field on the dark
-           bar went unnoticed). A click searches (click fixes listener). */
+        /* The site's own search button, at the bar's right end: amber with
+           a dark glass (the user's pick: the green key had 1.9:1 against
+           the light field and didn't stand apart from it). A click searches (click fixes listener). */
         #header .header_right .btn_search {
             position: absolute !important;
             z-index: 1 !important;
@@ -628,15 +628,15 @@
             padding: 0 !important;
             border: 0 !important;
             border-radius: 9px !important;
-            background: var(--wt-key) !important;
-            box-shadow: inset 0 0 0 1px var(--wt-key-edge) !important;
+            background: #ffc233 !important;
+            box-shadow: none !important;
         }
-        #header .header_right .btn_search:hover { background: var(--wt-key-hover) !important; }
+        #header .header_right .btn_search:hover { background: #ffd666 !important; }
         #header .header_right .btn_search::before {
             content: '' !important;
             width: 20px !important;
             height: 20px !important;
-            background: #fff !important;
+            background: #1d1704 !important;
             -webkit-mask: var(--wt-ico-search) center / contain no-repeat !important;
             mask: var(--wt-ico-search) center / contain no-repeat !important;
         }
@@ -1098,7 +1098,9 @@
            the button looked broken, a bare "+17" didn't say what it opens,
            and a block that swallowed the row ran into the button). It is
            the site's own › button, with a text per language
-           (MORE_CATEGORIES); the click fixes listener toggles
+           (MORE_CATEGORIES), in capitals and amber so that it gets noticed
+           among the names (the user's call); its width fits the longest
+           one, French. The click fixes listener toggles
            [data-wt-open]. tagCategoryRow() marks a
            row that doesn't fit with [data-wt-more], the categories left out
            with [data-wt-over], and labels the button. Until
@@ -1117,19 +1119,21 @@
             right: 0 !important;
             bottom: auto !important;
             box-sizing: border-box !important;
-            width: 204px !important;
+            width: 236px !important;
             height: 40px !important;
             padding: 0 !important;
-            border: 1px solid rgba(255,255,255,.34) !important;
+            border: 1px solid rgba(255,194,51,.65) !important;
             border-radius: 10px !important;
-            background: var(--wt-bg-hover) !important;
+            background: #2c230a !important;
             box-shadow: none !important;
-            color: #fff !important;
+            color: #ffc233 !important;
             transition: background-color .15s ease, border-color .15s ease !important;
         }
-        .snb_wrap .snb_inner[data-wt-more] .btn_snb_next:hover {
-            background: #3b424c !important;
-            border-color: rgba(255,255,255,.55) !important;
+        .snb_wrap .snb_inner[data-wt-more] .btn_snb_next:hover,
+        .snb_wrap .snb_inner[data-wt-open] .btn_snb_next {
+            background: #40330f !important;
+            border-color: #ffc233 !important;
+            color: #ffd666 !important;
         }
         .snb_wrap .snb_inner[data-wt-more] .btn_snb_next::before {
             content: '' !important;
@@ -1138,7 +1142,7 @@
             width: 18px !important;
             height: 18px !important;
             margin: 1px 0 0 !important;
-            background: var(--wt-accent-soft) !important;
+            background: currentColor !important;
             -webkit-mask: var(--wt-ico-grid) center / contain no-repeat !important;
             mask: var(--wt-ico-grid) center / contain no-repeat !important;
         }
@@ -1147,6 +1151,7 @@
             position: static !important;
             background: none !important;
             font: 700 15px/20px system-ui, -apple-system, "Segoe UI", sans-serif !important;
+            text-transform: uppercase !important;
             white-space: nowrap !important;
         }
         /* The ▾ is the site's hidden name of the button: aria-label names it
@@ -1209,14 +1214,43 @@
             font-weight: 700 !important;
             transform: none !important;
         }
-        /* Selected: the pill as the green key, under white text (the user's
-           calls: green text on a green tint was hard to read, and a grey
-           pill looked bad). */
+        /* Selected: a white name over a green line (the user's pick). As the
+           solid green key it looked the same as the main menu above and the
+           sort switch below; green text on a tint was hard to read, and a
+           grey pill looked bad. The line is close under the name and as wide
+           as the name alone (the user's call: at the bar's foot it read as
+           part of the border, and it ran under the series count). The tab
+           is a grid of three content-wide columns, name in 1-2, count in 3,
+           and an absolute child is placed in the grid's lines. The hover
+           pills below skip the selected tab. */
+        .snb_item.is_selected .snb_tab {
+            display: grid !important;
+            grid-template-columns: auto auto auto !important;
+            grid-auto-flow: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
         .snb_item.is_selected .snb_tab::before,
         .snb_item.is_selected:hover .snb_tab::before {
+            grid-column: 1 / 3 !important;
+            inset: calc(50% + 11px) 0 auto !important;
+            height: 3px !important;
+            border-radius: 2px !important;
             opacity: 1 !important;
-            background: var(--wt-key) !important;
-            box-shadow: inset 0 0 0 1px var(--wt-key-edge) !important;
+            background: var(--wt-accent) !important;
+        }
+        /* Completed has its tick in the first column. */
+        .snb_item.is_selected .snb_tab[data-update-schedule-item="COMPLETE"]::before { grid-column: 2 / 3 !important; }
+        /* A second row right under the first (Rankings' genres): an outline,
+           so the two rows differ. The search page's tabs are .type_sub too,
+           but its first row holds the search box. */
+        .snb_wrap:not(.type_search) + .snb_wrap.type_sub .snb_item.is_selected .snb_tab::before {
+            grid-column: auto !important;
+            inset: 8px 0 !important;
+            height: auto !important;
+            border-radius: 10px !important;
+            background: transparent !important;
+            box-shadow: inset 0 0 0 2px var(--wt-accent) !important;
         }
         /* A row that fits (weekdays, rankings) spans the covers' width in
            equal tabs, each one a click target as wide as its pill (the
@@ -1237,7 +1271,7 @@
             padding: 0 10px !important;
             white-space: nowrap !important;
         }
-        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb .snb_tab::before { inset: 12px 0 !important; }
+        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb .snb_item:not(.is_selected) .snb_tab::before { inset: 12px 0 !important; }
         /* The genre row under it (/ranking/originals, /ranking/canvas) and the
            search page's tabs: the same width, the spare room shared out, so
            a long name keeps its line (the user's call). */
@@ -1249,7 +1283,7 @@
             text-align: center !important;
             white-space: nowrap !important;
         }
-        .snb_wrap.type_sub .snb_sub .snb_tab::before { inset: 8px 0 !important; }
+        .snb_wrap.type_sub .snb_sub .snb_item:not(.is_selected) .snb_tab::before { inset: 8px 0 !important; }
         /* Weekdays by their full name (tagWeekdays()) in place of the site's
            "MON"; the short text stays in the markup, at no size. */
         .snb_item .snb_tab[data-wt-day] { font-size: 0 !important; }
@@ -1264,7 +1298,7 @@
             padding: 0 14px 0 31px !important;
             background: linear-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2)) 4px 50% / 1px 22px no-repeat !important;
         }
-        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb .snb_tab[data-update-schedule-item="COMPLETE"]::before { left: 17px !important; }
+        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb .snb_item:not(.is_selected) .snb_tab[data-update-schedule-item="COMPLETE"]::before { left: 17px !important; }
         .snb_item .snb_tab[data-update-schedule-item="COMPLETE"]::after {
             content: '' !important;
             order: -1 !important;
@@ -1277,17 +1311,16 @@
             mask: var(--wt-ico-check) center / contain no-repeat !important;
         }
         /* The list's series count, on the selected tab (tagSeriesCount()):
-           a dark badge of its own, so it doesn't read as part of the name
+           a light glass badge of its own, so it doesn't read as part of the name
            (the user's call).
            [hidden] is the switch: only this rule shows it. */
         .snb_tab > .wt-tab-count[hidden] {
             display: block !important;
-            order: 1 !important;
-            flex: none !important;
+            grid-area: 1 / 3 !important;
             margin-left: 10px !important;
             padding: 0 7px !important;
             border-radius: 7px !important;
-            background: rgba(0,0,0,.35) !important;
+            background: rgba(255,255,255,.14) !important;
             color: #fff !important;
             font-size: 13px !important;
             font-weight: 700 !important;
@@ -1307,7 +1340,7 @@
         }
         /* Closed and open lay out this first line alike, so nothing shifts
            when the panel opens: the names, then ::after, which keeps the
-           button's place (its 204px less the list's 12px padding). */
+           button's place (its 236px less the list's 12px padding). */
         .snb_inner.type_scroll[data-wt-more] > .snb {
             display: flex !important;
             flex-wrap: wrap !important;
@@ -1315,20 +1348,28 @@
         }
         .snb_inner.type_scroll[data-wt-more] > .snb::after {
             content: '' !important;
-            flex: 0 0 192px !important;
+            flex: 0 0 224px !important;
         }
         .snb_inner.type_scroll[data-wt-more] > .snb > .snb_item { flex: none !important; margin: 0 !important; }
         .snb_inner.type_scroll[data-wt-more]:not([data-wt-open]) > .snb > .snb_item[data-wt-over] { display: none !important; }
         /* Open: the rest wraps onto lines of five equal cells below. The
-           list's own background is the bar, its line and the panel. */
+           list's own background is the bar, its line and the panel, all in
+           the bar's colour (the user's call). The page has that colour too,
+           so the panel gets an edge: the second background shows through
+           the transparent border, from the line down. The padding gives
+           the border's 1px back. */
         .snb_inner.type_scroll[data-wt-open] { height: 60px !important; }
         .snb_inner.type_scroll[data-wt-open] > .snb {
             position: absolute !important;
             z-index: 11 !important;
             top: 0 !important;
             left: 0 !important;
-            padding-bottom: 14px !important;
-            background: linear-gradient(var(--wt-bg) 59px, var(--wt-border) 59px 60px, #2a2f36 60px) !important;
+            padding: 0 11px 14px !important;
+            border: solid transparent !important;
+            border-width: 0 1px 1px !important;
+            background:
+                linear-gradient(var(--wt-bg) 59px, var(--wt-border) 59px 60px, var(--wt-bg) 60px) padding-box,
+                linear-gradient(var(--wt-bg) 59px, var(--wt-border) 59px) border-box !important;
             border-radius: 0 0 16px 16px !important;
             box-shadow: 0 24px 48px rgba(0,0,0,.6) !important;
         }
@@ -11700,7 +11741,7 @@
     // a place: one from the rest takes the last. The › button follows the
     // list in the markup, so once it exists the list is complete. Measured
     // again when the selected tab changes or the series count joins it.
-    const ROW_BUTTON = 220, ROW_PADDING = 24, ROW_GAP = 28;  // as in the CSS; the gap leaves 4px between two pills
+    const ROW_BUTTON = 252, ROW_PADDING = 24, ROW_GAP = 28;  // as in the CSS; the gap leaves 4px between two pills
     const measuredRows = new WeakMap();
     // Our own words, per language. The site's codes: "in" is Indonesian (the
     // old code), "th_TH", and "zh_TW" for its one Chinese edition.
