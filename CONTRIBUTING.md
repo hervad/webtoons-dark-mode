@@ -5,8 +5,9 @@ Thanks for helping! Bug reports with a page URL and a screenshot are the most us
 ## How the project is built
 
 - **One file:** `webtoons-dark-mode.user.js` is the whole theme, mostly CSS in two template strings (`palette` for colour and icon tokens, `theme` for the rules) plus a little JavaScript. It ships as it is; there is no build step.
-- **The Toonlight browser extension** is built from that same file by `node tools/build-extension.mjs` (Node 22+, no dependencies). Don't put extension-only code in the userscript; it goes in `extension/`.
+- **The Toonlight browser extension** is built from that same file by `node tools/build-extension.mjs` (Node 22+, no dependencies). Don't put extension-only code in the userscript; it goes in `extension/`. The build writes `dist/chrome/` (Chrome and Edge), `dist/firefox/` and a zip of each.
 - **The comic panels are never filtered or recoloured.** The theme restyles only the site around them.
+- **More to read:** [CLAUDE.md](CLAUDE.md) describes the architecture, WEBTOON's page structure and the known pitfalls. [extension/STORE.md](extension/STORE.md) has the store listings and the publishing steps.
 
 ## Making a change
 

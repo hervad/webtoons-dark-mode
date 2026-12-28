@@ -21,6 +21,8 @@
 
 **`docs/BEST-PRACTICES.md`** holds the researched practices (CSS engine cost, userscript managers, Manifest V3) with sources, what was rejected and why, and the measurements. Read it before a refactor or an optimisation; look a question up there before researching it again.
 
+**README.md and `greasyfork.md` stay short** (the user's call, December 2026): what it does, install, settings, privacy, each fact once and the same wording in both. No internals, no page-by-page lists, no measurements: those go here, in `CONTRIBUTING.md` or in `docs/BEST-PRACTICES.md`. The GitHub About link points to the README's `#install`, so that heading keeps its name.
+
 ## Git ground rules
 
 - Commit, push, tag or release only when the user asks.
