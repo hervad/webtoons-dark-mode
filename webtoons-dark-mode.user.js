@@ -105,11 +105,26 @@
             --wt-ico-chevron-down: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
             --wt-ico-close:       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18' stroke='black' stroke-width='3' stroke-linecap='round'/></svg>");
             --wt-ico-chevron-right: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 5l7 7-7 7'/></svg>");
+            /* Main menu: Originals, Categories, Rankings, CANVAS (masks). */
+            --wt-ico-star:        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -.45 24 24'><path d='M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z'/></svg>");
+            --wt-ico-grid:        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='3' width='8' height='8' rx='2'/><rect x='13' y='3' width='8' height='8' rx='2'/><rect x='3' y='13' width='8' height='8' rx='2'/><rect x='13' y='13' width='8' height='8' rx='2'/></svg>");
+            --wt-ico-trophy:      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 3h10v6.5a5 5 0 0 1-10 0z'/><path d='M7 5H3.5v1.5A3.5 3.5 0 0 0 7 10M17 5h3.5v1.5A3.5 3.5 0 0 1 17 10' fill='none' stroke='black' stroke-width='1.8'/><path d='M10.8 14h2.4v3.5h-2.4z'/><rect x='7' y='17.5' width='10' height='3.5' rx='1'/></svg>");
+            --wt-ico-brush:       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20.7 3.3a2 2 0 0 0-2.8 0L9.5 11.200l3.300 3.300 7.900-8.400a2 2 0 0 0 0-2.800z'/><path d='M8.200 12.800a4 4 0 0 0-4 4c0 1.500-.8 2.700-2 3.400 1 .7 2.500 1 4 1a4.700 4.700 0 0 0 4.900-4.700c0-.5-.1-1-.3-1.400z'/></svg>");
             /* Flame for episode like counts, as two masks (outer flame +
                core) so a read row's :visited rule can recolour both: a
                coloured image can't be changed by :visited. */
             --wt-flame-mask:      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12.6 1.5c.6 3.4-1.1 5.3-2.8 7.1C8.1 10.3 5.5 12.3 5.5 15.6c0 3.8 2.9 6.9 6.5 6.9s6.5-3.1 6.5-6.9c0-3-1.6-5.4-3.4-7.3-.1 1.7-.8 3-2 3.6.6-3.8-.3-7.6-.5-10.4z'/></svg>");
             --wt-flame-core:      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 12.6c-.9 1.6-3 2.8-3 5a3 3 0 0 0 6 0c0-1.4-.7-2.4-1.5-3.2-.2.8-.6 1.3-1.2 1.6.1-1.3 0-2.3-.3-3.4z'/></svg>");
+            --wt-ico-bag:         url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5.6 8h12.8l1 11.6a1.3 1.3 0 0 1-1.3 1.4H5.9a1.3 1.3 0 0 1-1.3-1.4z'/><path d='M8.7 10.5V6.8a3.3 3.3 0 0 1 6.6 0v3.7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+            --wt-ico-pencil:      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3.2 20.8l1.2-5.3L14.6 5.3l4.1 4.1L8.5 19.6zM16 3.9l.9-.9a1.8 1.8 0 0 1 2.5 0l1.6 1.6a1.8 1.8 0 0 1 0 2.5l-.9.9z'/></svg>");
+            --wt-ico-bars:        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3.5' y='12' width='4.5' height='8.5' rx='1.3'/><rect x='9.75' y='3.5' width='4.5' height='17' rx='1.3'/><rect x='16' y='8' width='4.5' height='12.5' rx='1.3'/></svg>");
+            --wt-ico-person:      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='7.7' r='4.3'/><path d='M3.8 20.6a8.2 7 0 0 1 16.4 0z'/></svg>");
+            --wt-ico-people:      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='9' cy='8.2' r='3.8'/><path d='M1.8 20a7.2 6.5 0 0 1 14.4 0z'/><path d='M15.3 4.7a3.7 3.7 0 0 1 0 7M18 14.3a6.7 6.7 0 0 1 4 5.7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+            --wt-ico-search:      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+            --wt-ico-coin:        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill-rule='evenodd' d='M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 3.2a6.3 6.3 0 1 1 0 12.6 6.3 6.3 0 0 1 0-12.6z'/><rect x='10.8' y='8.5' width='2.4' height='7' rx='1'/></svg>");
+            --wt-ico-post:        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill-rule='evenodd' d='M5.5 3h13A1.5 1.5 0 0 1 20 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-15A1.5 1.5 0 0 1 5.5 3zM8 7v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z'/></svg>");
+            --wt-ico-logout:      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M15 7.5l4.5 4.5L15 16.5M19 12H9.5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+            --wt-ico-caret-flat:  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 7'><path d='M2 1.5l9 4 9-4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
             --wt-ico-flag:        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5.5 21V4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/><path d='M6.5 4.2h11.2a.6.6 0 0 1 .5.9L16.3 8.5l1.9 3.4a.6.6 0 0 1-.5.9H6.5z'/></svg>");
             /* Reader toolbar Subscribe (plus / tick), translate, account Patreon (masks). */
             --wt-ico-plus:        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 5v14M5 12h14' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/></svg>");
@@ -289,136 +304,191 @@
            the mobile header (no #header), and the desktop sizing pushed its
            MY tab off-screen. :where() keeps the specificity of the old
            unscoped selectors, so the hover pill still loses to the lit item. */
+        /* A soft green light behind the logo and a green hairline along the
+           foot: the flat grey bar looked dead (the user's words). Static. */
         #header {
-            background-color: var(--wt-bg-elev) !important;
-            border-color: var(--wt-border) !important;
+            background:
+                radial-gradient(460px 170px at max(70px, calc(50% - 660px)) 50%, rgba(0,213,100,.2), rgba(0,213,100,0)),
+                var(--wt-bg-elev) !important;
+            border-color: rgba(0,213,100,.28) !important;
             box-shadow: var(--wt-shadow) !important;
             z-index: 10000 !important;
         }
-        :where(#header) .lnb {
-            background-color: var(--wt-bg-elev) !important;
-        }
-        /* Header rhythm: every control in the bar is 40px tall and centred
-           on one line. The menu is the page's main navigation, so it leads:
-           17px against 14px on the right, one face, little tracking. */
+        :where(#header) .lnb { background: transparent !important; }
+        /* The menu is the page's main navigation, so it leads (the user's
+           call: at 17px in grey it looked small and dead): 19px bright
+           text in 48px tiles, each with a green icon. The right-hand items
+           are the same tiles one size smaller. The page you're on is the solid green key, like every selected tab. */
         #header .lnb { gap: 4px !important; align-items: center !important; }
         :where(#header) .lnb a {
             position: relative !important;
             display: inline-flex !important;
             align-items: center !important;
+            gap: 8px !important;
             box-sizing: border-box !important;
-            height: 40px !important;
-            color: var(--wt-text-dim) !important;
+            height: 48px !important;
+            color: var(--wt-text) !important;
             font-family: system-ui, -apple-system, 'Segoe UI', sans-serif !important;
-            font-size: 17px !important;
+            font-size: 19px !important;
             font-weight: 700 !important;
-            letter-spacing: .02em !important;
-            padding: 0 16px !important;
-            border-radius: 10px !important;
+            letter-spacing: .01em !important;
+            white-space: nowrap !important;
+            padding: 0 14px !important;
+            border-radius: 12px !important;
             transition: color .15s, background-color .15s, box-shadow .15s !important;
         }
-        /* Selected menu item (the site sets aria-current="true" on the <a>):
-           white text and a 3px green line close under the word, as wide as
-           it (the user's call). On the header's bottom edge, 35px down, the
-           line looked detached from its word. */
-        #header .lnb a[aria-current="true"],
+        /* The icon goes by the link's address, so it works in every
+           language; a link the site adds later simply has none. */
+        #header .lnb a[href*="/originals"] { --wt-nav: var(--wt-ico-star); }
+        #header .lnb a[href*="/genres"] { --wt-nav: var(--wt-ico-grid); }
+        #header .lnb a[href*="/ranking"] { --wt-nav: var(--wt-ico-trophy); }
+        #header .lnb a[href*="/canvas"] { --wt-nav: var(--wt-ico-brush); }
+        #header .lnb a:is([href*="/originals"], [href*="/genres"], [href*="/ranking"], [href*="/canvas"])::before {
+            content: '' !important;
+            flex: none !important;
+            width: 20px !important;
+            height: 20px !important;
+            margin-top: 3px !important;  /* centred on the capitals: they sit below the middle of their line */
+            background: var(--wt-accent-soft) !important;
+            -webkit-mask: var(--wt-nav) center / contain no-repeat !important;
+            mask: var(--wt-nav) center / contain no-repeat !important;
+        }
+        /* Selected menu item (the site sets aria-current="true" on the <a>
+           and puts its text in an <h1>). */
         #header .lnb a[aria-current="true"] h1 {
-            color: #fff !important;
+            color: inherit !important;
             font-size: inherit !important;
             font-weight: inherit !important;
         }
-        #header .lnb a[aria-current="true"] { font-size: 17px !important; font-weight: 700 !important; }
-        #header .lnb a[aria-current="true"]::after {
-            content: '' !important;
-            position: absolute !important;
-            left: 16px !important;
-            right: 16px !important;
-            bottom: 3px !important;
-            height: 3px !important;
-            border-radius: 2px !important;
-            background: var(--wt-accent) !important;
-            pointer-events: none !important;
+        #header .lnb a[aria-current="true"],
+        #header .lnb a[aria-current="true"]:hover {
+            background: var(--wt-key) !important;
+            box-shadow: inset 0 0 0 1px var(--wt-key-edge) !important;
+            color: #fff !important;
         }
-        /* Hover: a light pill and white text, like every other hover tile
+        #header .lnb a[aria-current="true"]:hover { background: var(--wt-key-hover) !important; }
+        #header .lnb a[aria-current="true"][href]::before { background: #fff !important; }
+        /* Hover: a light tile and white text, like every other hover tile
            in the theme; green is kept for the selected item. */
         :where(#header) .lnb a:hover,
-        #header .header_right .link_menu:hover,
-        #header .header_right .link_menu:focus-visible {
+        #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo, .btn_search):is(:hover, :focus-visible),
+        #header .login_cont:has(> .ly_loginbox.on) > #btnLoginInfo {
             color: #fff !important;
-            background-color: rgba(255,255,255,.07) !important;
-            box-shadow: inset 0 0 0 1px rgba(255,255,255,.08) !important;
+            background-color: rgba(255,255,255,.09) !important;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important;
+        }
+        /* Spanish has the longest links on the right: with icons the two
+           groups would touch. */
+        html[lang^="es"] #header .lnb a::before { display: none !important; }
+        /* French is nearly as long: tighter tiles keep its icons. */
+        html[lang^="fr"] #header .lnb a { gap: 6px !important; padding: 0 11px !important; }
+        /* A narrow window: the same, in every language. */
+        @media (max-width: 1439px) {
+            #header .lnb a[href]::before { display: none !important; }
+            #header .lnb a[href] { padding: 0 12px !important; font-size: 17px !important; }
         }
 
-        /* Search button (top-right of header): the magnifier sprite is a
-           dark glyph, filtered to white for the dark header. */
-        .header_right .btn_search:before { filter: brightness(0) invert(1) opacity(.85) !important; }
-        /* Right-hand header controls, as one set. Base: two text links in a
-           condensed bold face, DASHBOARD a solid black pill, Log In an
-           outlined pill and the search disc, all different. Now the links
-           use the menu's face (quieter: secondary navigation, so smaller
-           and dimmer than the main menu) with the menu's hover pill, and
-           DASHBOARD, Log In and search share one quiet 40px glass control.
-           #btnLogin only: #btnLoginInfo (logged in) is the profile button. */
-        #header .header_right { column-gap: 4px !important; align-items: center !important; }
-        /* A 20px divider sets the account controls apart from the links. */
-        #header .header_right .util_cont {
-            column-gap: 8px !important;
-            margin-left: 12px !important;
-            padding-left: 20px !important;
-            align-items: center !important;
-            background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.16)) 0 50% / 1px 20px no-repeat !important;
-        }
-        #header .header_right .link_menu {
+        /* Right-hand header items: shop, creators, dashboard, Log In or the
+           reader's name, search. Base: two text links, a solid black pill, an
+           outlined pill and a disc, five looks. Now the same tiles as the
+           menu, one size smaller, green icon and bright text (the user's
+           call: pills beside the menu's tiles looked like another site).
+           All are inline-block, so a long name can end in "…" (a flex box
+           can't cut its own text); the icon is placed in the left padding.
+           The site opens the account menu on hover of the name and never
+           sets aria-expanded back, so "open" is the menu's own .on. */
+        #header .header_right,
+        #header .header_right .util_cont { column-gap: 2px !important; align-items: center !important; }
+        #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo, .btn_search) {
             position: relative !important;
-            display: inline-flex !important;
-            align-items: center !important;
+            display: inline-block !important;
             box-sizing: border-box !important;
-            height: 40px !important;
-            padding: 0 12px !important;
+            min-width: 0 !important;
+            height: 48px !important;
+            margin: 0 !important;
+            padding: 0 9px 0 34px !important;
+            border: 0 !important;
             border-radius: 12px !important;
-            color: var(--wt-text-dim) !important;
-            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif !important;
-            font-size: 14px !important;
-            font-weight: 600 !important;
-            letter-spacing: .02em !important;
-            transition: color .15s, background-color .15s, box-shadow .15s !important;
-        }
-        #header .header_right .link_menu .link_text { color: inherit !important; }
-        #header .header_right .link_publish,
-        #header .header_right #btnLogin,
-        #header .header_right .btn_search {
-            box-sizing: border-box !important;
-            height: 40px !important;
-            background: rgba(255,255,255,.05) !important;
-            border: 1px solid rgba(255,255,255,.14) !important;
+            background: transparent !important;
             box-shadow: none !important;
             color: var(--wt-text) !important;
-            transition: background-color .15s ease, border-color .15s ease, color .15s ease !important;
-        }
-        #header .header_right .link_publish,
-        #header .header_right #btnLogin {
-            display: inline-flex !important;
-            align-items: center !important;
-            padding: 0 18px !important;
-            border-radius: 999px !important;
             font-family: system-ui, -apple-system, 'Segoe UI', sans-serif !important;
-            font-size: 14px !important;
+            font-size: 15px !important;
             font-weight: 600 !important;
-            line-height: 1 !important;
-            letter-spacing: 0 !important;
+            line-height: 48px !important;
+            letter-spacing: .01em !important;
+            text-align: left !important;
+            white-space: nowrap !important;
+            transition: color .15s, background-color .15s, box-shadow .15s !important;
         }
-        /* The site ships "DASHBOARD" in capitals beside a name in normal
-           case; in sentence case the two read as one set. ::first-letter
-           needs a block box, so no flex here. */
-        #header .header_right .link_publish {
+        #header .header_right #btnLogin { text-transform: uppercase !important; }
+        #header .header_right .link_menu .link_text { color: inherit !important; font-size: inherit !important; }
+        /* The site's "new" mark: raised 8px, it floated above the word. */
+        #header .header_right .link_menu .ico_new {
             display: inline-block !important;
-            line-height: 38px !important;
-            text-transform: lowercase !important;
+            top: 0 !important;
+            margin: 0 0 0 6px !important;
+            vertical-align: -2px !important;
         }
-        #header .header_right .link_publish::first-letter { text-transform: uppercase !important; }
-        #header .header_right .btn_search { width: 40px !important; }
+        #header .header_right .link_menu { --wt-nav: var(--wt-ico-bag); }
+        #header .header_right .link_menu.type_creators { --wt-nav: var(--wt-ico-pencil); }
+        #header .header_right .link_publish { --wt-nav: var(--wt-ico-bars); }
+        #header .header_right .login_cont { --wt-nav: var(--wt-ico-person); }
+        #header .header_right .btn_search { --wt-nav: var(--wt-ico-search); }
+        #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo, .btn_search)::before {
+            content: '' !important;
+            position: absolute !important;
+            top: 50% !important;
+            left: 10px !important;
+            width: 18px !important;
+            height: 18px !important;
+            margin: -8px 0 0 !important;  /* 1px low: centred on the capitals */
+            background: var(--wt-accent-soft) !important;
+            -webkit-mask: var(--wt-nav) center / contain no-repeat !important;
+            mask: var(--wt-nav) center / contain no-repeat !important;
+        }
+        #header .header_right .btn_search { width: 44px !important; padding: 0 !important; }
+        #header .header_right .btn_search::before {
+            left: 12px !important;
+            width: 20px !important;
+            height: 20px !important;
+            margin-top: -9px !important;
+        }
+        /* The name: at most 158px (a long one ran into the menu in French
+           and Spanish), with a caret, since hovering it opens a menu. */
+        #header .header_right #btnLoginInfo {
+            max-width: 158px !important;
+            overflow: hidden !important;
+            padding-right: 27px !important;
+            text-overflow: ellipsis !important;
+        }
+        #header .header_right #btnLoginInfo::after {
+            content: '' !important;
+            position: absolute !important;
+            top: 50% !important;
+            right: 9px !important;
+            width: 14px !important;
+            height: 14px !important;
+            margin-top: -6px !important;
+            background: currentColor !important;
+            -webkit-mask: var(--wt-ico-chevron-down) center / contain no-repeat !important;
+            mask: var(--wt-ico-chevron-down) center / contain no-repeat !important;
+        }
+        #header .header_right .login_cont:has(> .ly_loginbox.on) > #btnLoginInfo::after { transform: rotate(180deg) !important; }
+        #header .header_right #btnLoginInfo * { color: inherit !important; }
+        /* No room for the icons on the right: the longest languages, and
+           narrow windows. Search is only an icon, and the caret stays. */
+        html:is([lang^="es"], [lang^="fr"]) #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo) { padding-left: 11px !important; }
+        html:is([lang^="es"], [lang^="fr"]) #header .header_right #btnLoginInfo { max-width: 148px !important; }
+        html:is([lang^="es"], [lang^="fr"]) #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo)::before { display: none !important; }
+        @media (max-width: 1439px) {
+            #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo) { padding-left: 8px !important; font-size: 14px !important; }
+            #header .header_right :is(.link_menu, .link_publish, #btnLogin) { padding-right: 8px !important; }
+            #header .header_right #btnLoginInfo { max-width: 140px !important; }
+            #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo)::before { display: none !important; }
+        }
         /* Logged in, the site hides Log In and shows the profile button
-           with an inline display; the inline-flex above beat it, so Log In
+           with an inline display; the inline-block above beat it, so Log In
            stayed next to the name. */
         #header .header_right #btnLogin[style*="none"],
         #header .header_right #btnLoginInfo[style*="none"] { display: none !important; }
@@ -428,41 +498,31 @@
            (JS) marks the page while that request is pending if the last
            page was logged in; the button keeps its space but is not drawn. */
         html[data-wt-auth="pending"] #header .header_right #btnLogin { visibility: hidden !important; }
-        #header .header_right #btnLoginInfo {
-            display: inline-flex !important;
-            align-items: center !important;
-            box-sizing: border-box !important;
-            height: 40px !important;
-            padding: 0 18px !important;
-            border-radius: 999px !important;
-            background: rgba(255,255,255,.05) !important;
-            border: 1px solid rgba(255,255,255,.14) !important;
-            box-shadow: none !important;
-            color: var(--wt-text) !important;
-            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif !important;
-            font-size: 14px !important;
-            font-weight: 600 !important;
-            line-height: 1 !important;
-            transition: background-color .15s ease, border-color .15s ease, color .15s ease !important;
-        }
-        #header .header_right #btnLoginInfo:hover,
-        #header .header_right #btnLoginInfo[aria-expanded="true"] {
-            background: rgba(255,255,255,.1) !important;
-            border-color: rgba(255,255,255,.28) !important;
-            color: #fff !important;
-        }
-        #header .header_right #btnLoginInfo * { color: inherit !important; }
-        /* Account menu (#layerMy: Subscriptions, Comments, Following,
-           Account, Logout; filled in by the site's script). Base: a white
-           panel with grey rows. Now the comment menu's dark panel: plain
-           40px rows with a soft tile on hover, Logout below a hairline. */
+        /* Account menu (#layerMy: Subscriptions, Comments, Following, My
+           post, Account, Coin shop, Logout; filled in by the site's script).
+           Base: a white panel laid over the name, which hid what it belongs
+           to. Now the comment menu's dark panel, under the name, with an
+           icon per row (by address, like the main menu) and Logout below a
+           hairline. The site closes it as soon as the pointer is on neither
+           the name nor the panel, so an invisible strip (::before) bridges
+           the gap between them. */
         .util_cont .ly_loginbox {
-            min-width: 200px !important;
+            top: calc(100% + 6px) !important;
+            min-width: 210px !important;
+            overflow: visible !important;
             padding: 6px !important;
             background: #2a2f36 !important;
             border: 1px solid rgba(255,255,255,.1) !important;
             border-radius: 12px !important;
             box-shadow: 0 16px 40px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.35) !important;
+        }
+        .util_cont .ly_loginbox::before {
+            content: '' !important;
+            position: absolute !important;
+            right: 0 !important;
+            bottom: 100% !important;
+            left: 0 !important;
+            height: 10px !important;
         }
         .util_cont .ly_loginbox .login_name {
             background: transparent !important;
@@ -471,18 +531,38 @@
         }
         .util_cont .ly_loginbox .loginbox_cont { padding: 0 !important; background: transparent !important; }
         .util_cont .ly_loginbox .loginbox_cont .login_menu {
+            --wt-nav: var(--wt-ico-chevron-right);
+            position: relative !important;
             display: flex !important;
             align-items: center !important;
-            min-height: 40px !important;
-            padding: 0 12px !important;
+            gap: 12px !important;
+            min-height: 42px !important;
+            padding: 0 16px 0 12px !important;
             border-radius: 8px !important;
             color: var(--wt-text) !important;
             font-family: system-ui, -apple-system, 'Segoe UI', sans-serif !important;
             font-size: 15px !important;
             font-weight: 500 !important;
-            line-height: 1 !important;
+            line-height: 20px !important;
             text-decoration: none !important;
             transition: background-color .12s ease, color .12s ease !important;
+        }
+        .util_cont .ly_loginbox .login_menu[href*="/favorite"] { --wt-nav: var(--wt-heart-mask); }
+        .util_cont .ly_loginbox .login_menu[href*="/mycomment"] { --wt-nav: var(--wt-bubble-mask); }
+        .util_cont .ly_loginbox .login_menu[href*="/mycreator"] { --wt-nav: var(--wt-ico-people); }
+        .util_cont .ly_loginbox .login_menu[href*="/p/community/"] { --wt-nav: var(--wt-ico-post); }
+        .util_cont .ly_loginbox .login_menu[href*="/account"] { --wt-nav: var(--wt-ico-person); }
+        .util_cont .ly_loginbox .login_menu[href*="/coin/"] { --wt-nav: var(--wt-ico-coin); }
+        .util_cont .ly_loginbox .login_menu._btnLogout { --wt-nav: var(--wt-ico-logout); }
+        .util_cont .ly_loginbox .loginbox_cont .login_menu::before {
+            content: '' !important;
+            flex: none !important;
+            width: 18px !important;
+            height: 18px !important;
+            margin: 2px 0 0 !important;
+            background: var(--wt-accent-soft) !important;
+            -webkit-mask: var(--wt-nav) center / contain no-repeat !important;
+            mask: var(--wt-nav) center / contain no-repeat !important;
         }
         .util_cont .ly_loginbox .loginbox_cont .login_menu:hover,
         .util_cont .ly_loginbox .loginbox_cont .login_menu:focus-visible {
@@ -490,29 +570,18 @@
             color: #fff !important;
         }
         .util_cont .ly_loginbox .loginbox_cont .login_menu:last-child {
-            position: relative !important;
             margin-top: 11px !important;
             color: var(--wt-text-dim) !important;
-            font-weight: 600 !important;
         }
-        .util_cont .ly_loginbox .loginbox_cont .login_menu:last-child::before {
+        .util_cont .ly_loginbox .loginbox_cont .login_menu:last-child::before { background: currentColor !important; }
+        .util_cont .ly_loginbox .loginbox_cont .login_menu:last-child::after {
+            content: '' !important;
             position: absolute !important;
             top: -6px !important;
             left: 4px !important;
             right: 4px !important;
-            margin: 0 !important;
             height: 1px !important;
-            background-color: rgba(255,255,255,.08) !important;
-        }
-        #header .header_right .link_publish:hover,
-        #header .header_right .link_publish:focus-visible,
-        #header .header_right #btnLogin:hover,
-        #header .header_right #btnLogin:focus-visible,
-        #header .header_right .btn_search:hover,
-        #header .header_right .btn_search:focus-visible {
-            background: rgba(255,255,255,.1) !important;
-            border-color: rgba(255,255,255,.28) !important;
-            color: #fff !important;
+            background: rgba(255,255,255,.08) !important;
         }
 
         /* Search dropdown — ONE surface. .search_area is the floating panel;
@@ -880,64 +949,60 @@
             z-index: 10 !important;
             pointer-events: none !important;
         }
-        /* Sub-nav scroll arrows (on long tab strips, e.g. the /canvas genre
-           row). Base: a dark sprite on a #fff button, invisible on dark.
-           The button is a fade from the page colour (tabs slide under it)
-           holding a 34px round button (::before) with a mask chevron
-           (::after) in the button's colour, like the carousel arrows; on
-           hover the disc and the chevron turn green. */
+        /* Category rows too long for the page (Categories, /canvas): the site
+           pages them sideways with ‹ ›, so the last genres were eight clicks
+           away. Now one ▾ button opens the row over the page with every
+           category in view (the user's call). It is the site's own ›
+           button, so its translated name stays; the click fixes listener
+           toggles [data-wt-open] and tagCategoryRow() marks the rows that
+           overflow with [data-wt-more]. Until then, and in a row that fits,
+           neither arrow shows. The page never moves: the open list is
+           absolute, over the 60px bar. */
         .snb_wrap .snb_inner .btn_snb_prev,
-        .snb_wrap .snb_inner .btn_snb_next {
-            border: 0 !important;
+        .snb_wrap .snb_inner .btn_snb_next { display: none !important; }
+        .snb_wrap .snb_inner[data-wt-more] .btn_snb_next {
+            display: block !important;
+            position: absolute !important;
+            z-index: 12 !important;
+            top: 10px !important;
+            right: 0 !important;
+            bottom: auto !important;
+            width: 48px !important;
+            height: 40px !important;
+            padding: 0 !important;
+            border: 1px solid rgba(255,255,255,.14) !important;
+            border-radius: 10px !important;
+            background: var(--wt-bg-elev2) !important;
             box-shadow: none !important;
             color: var(--wt-text) !important;
-            background: linear-gradient(90deg, var(--wt-bg) 55%, rgba(21,23,26,0)) !important;
+            transition: background-color .15s ease, border-color .15s ease !important;
         }
-        .snb_wrap .snb_inner .btn_snb_next { background: linear-gradient(270deg, var(--wt-bg) 55%, rgba(21,23,26,0)) !important; }
-        /* Centred from the button's midpoint: the button is 30px wide with
-           uneven padding, narrower than the 34px disc, so "inset: 0; margin:
-           auto" could not centre it and the disc sat 2-3px off the chevron. */
-        .snb_wrap .snb_inner .btn_snb_prev::before,
-        .snb_wrap .snb_inner .btn_snb_next::before {
+        .snb_wrap .snb_inner[data-wt-more] .btn_snb_next:hover {
+            background: var(--wt-bg-hover) !important;
+            border-color: rgba(255,255,255,.28) !important;
+        }
+        .snb_wrap .snb_inner[data-wt-more] .btn_snb_next::before {
             content: '' !important;
             position: absolute !important;
-            inset: auto !important;
-            top: 50% !important;
-            left: 50% !important;
-            margin: -17px 0 0 -17px !important;
-            width: 34px !important;
-            height: 34px !important;
-            box-sizing: border-box !important;
-            border-radius: 50% !important;
-            background: var(--wt-bg-elev) !important;
-            border: 1px solid rgba(255,255,255,.16) !important;
-            box-shadow: 0 4px 12px rgba(0,0,0,.45) !important;
-            transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease !important;
-        }
-        .snb_wrap .snb_inner .btn_snb_prev::after,
-        .snb_wrap .snb_inner .btn_snb_next::after {
-            content: '' !important;
-            position: absolute !important;
-            pointer-events: none !important;
-            inset: auto !important;
-            top: 50% !important;
-            left: 50% !important;
-            margin: -7px 0 0 -7px !important;
-            width: 14px !important;
-            height: 14px !important;
-            font-size: 0 !important;
+            inset: 0 !important;
+            margin: auto !important;
+            width: 20px !important;
+            height: 20px !important;
             background: currentColor !important;
-            -webkit-mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
-            mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
+            -webkit-mask: var(--wt-ico-chevron-down) center / contain no-repeat !important;
+            mask: var(--wt-ico-chevron-down) center / contain no-repeat !important;
         }
-        .snb_wrap .snb_inner .btn_snb_prev::after { transform: rotate(180deg) !important; }
-        .snb_wrap .snb_inner .btn_snb_prev:hover,
-        .snb_wrap .snb_inner .btn_snb_next:hover { color: var(--wt-accent-soft) !important; }
-        .snb_wrap .snb_inner .btn_snb_prev:hover::before,
-        .snb_wrap .snb_inner .btn_snb_next:hover::before {
-            background: #1f3a2c !important;
-            border-color: rgba(0,213,100,.55) !important;
-            box-shadow: 0 0 0 4px rgba(0,213,100,.12), 0 4px 12px rgba(0,0,0,.45) !important;
+        .snb_wrap .snb_inner[data-wt-open] .btn_snb_next::before { transform: rotate(180deg) !important; }
+        /* Closed, the row fades out before the button: more follows. */
+        .snb_wrap .snb_inner[data-wt-more]:not([data-wt-open]) .btn_snb_next::after {
+            content: '' !important;
+            position: absolute !important;
+            top: 0 !important;
+            right: calc(100% + 9px) !important;
+            width: 44px !important;
+            height: 40px !important;
+            background: linear-gradient(90deg, rgba(21,23,26,0), var(--wt-bg)) !important;
+            pointer-events: none !important;
         }
         /* .snb_item .snb_tab, not .snb_tab: a:visited outranks one class, so
            the days already opened were white and the others grey. */
@@ -1063,6 +1128,34 @@
             padding: 0 12px !important;
             flex: none !important;
         }
+        .snb_inner.type_scroll[data-wt-more]:not([data-wt-open]) > .snb { width: calc(100% - 40px) !important; }
+        /* Open: a grid of equal cells, each one a click target. The corner
+           under the button stays free. */
+        .snb_inner.type_scroll[data-wt-open] { height: 60px !important; }
+        .snb_inner.type_scroll[data-wt-open] > .snb {
+            position: absolute !important;
+            z-index: 11 !important;
+            top: 0 !important;
+            left: 0 !important;
+            display: grid !important;
+            grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+            gap: 4px 8px !important;
+            overflow: visible !important;
+            padding: 10px 76px 16px 16px !important;
+            background: var(--wt-bg-elev) !important;
+            border: 1px solid rgba(255,255,255,.12) !important;
+            border-top: 0 !important;
+            border-radius: 0 0 16px 16px !important;
+            box-shadow: 0 24px 48px rgba(0,0,0,.55) !important;
+        }
+        .snb_inner.type_scroll[data-wt-open] > .snb > .snb_item { margin: 0 !important; min-width: 0 !important; }
+        .snb_inner.type_scroll[data-wt-open] .snb_item .snb_tab {
+            height: 40px !important;
+            padding: 0 12px !important;
+            color: var(--wt-text) !important;
+            white-space: nowrap !important;
+        }
+        .snb_inner.type_scroll[data-wt-open] .snb_tab::before { inset: 0 !important; }
         .snb .snb_item.type_home { margin-left: 0 !important; }
         /* The site's divider after HOME (/canvas) stands where the next
            tab's pill begins: a white sliver on its edge. */
@@ -1240,16 +1333,22 @@
             letter-spacing: 0 !important;
         }
 
-        /* "18 Episodes" over a series' episode list is a section heading,
-           green bar included, on a row of its own above the sort switch (the
-           user's call: beside the buttons it looked out of place). The bar sits 1px low, centred on the capitals. */
+        /* "18 Episodes" and the sort options over a series' episode list are
+           one joined bar in three equal parts (the user's call: a heading
+           on its own row left most of that row empty, and beside a separate
+           switch it looked out of place). A long language keeps the count
+           whole and the options give way. The bar sits 1px low, centred on
+           the capitals. */
         .detail_sort_area .episode_count {
             display: flex !important;
-            flex: 0 0 100% !important;
+            flex: 1 0 0 !important;
+            min-width: max-content !important;
             align-items: center !important;
             gap: 10px !important;
+            box-sizing: border-box !important;
+            padding: 0 16px 0 13px !important;
             color: var(--wt-text) !important;
-            font-size: 20px !important;
+            font-size: 17px !important;
             font-weight: 700 !important;
             line-height: 28px !important;
             white-space: nowrap !important;
@@ -1258,7 +1357,7 @@
             content: '' !important;
             flex: none !important;
             width: 4px !important;
-            height: 20px !important;
+            height: 18px !important;
             margin-top: 2px !important;
             border-radius: 2px !important;
             background: var(--wt-accent) !important;
@@ -1273,7 +1372,7 @@
            white text and the others are bright (the user's call: green on a
            green tint and dim grey were both hard to read). */
         .section_header .sort_area:has(.sort_by),
-        .detail_sort_area .sort_area,
+        .detail_sort_area,
         .sort_area._sorting .sort_box {
             display: flex !important;
             flex: 1 1 auto !important;
@@ -1285,9 +1384,15 @@
             border: 1px solid rgba(255,255,255,.12) !important;
             border-radius: 12px !important;
         }
-        .detail_sort_area { display: flex !important; flex-wrap: wrap !important; gap: 12px 0 !important; height: auto !important; padding: 0 0 12px !important; }  /* base: 34px, shorter than the switch */
+        .detail_sort_area { height: auto !important; margin-bottom: 12px !important; }  /* base: 34px, shorter than the switch */
         .section_header:has(> .series_count) > .sort_area:has(.sort_by) { width: 100% !important; }
-        .detail_sort_area .sort_area { margin: 0 !important; }
+        .detail_sort_area .sort_area {
+            display: flex !important;
+            flex: 2 1 0 !important;
+            gap: 4px !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+        }
         .section_header .sort_area .sort_by_area { flex: 1 1 0 !important; margin: 0 !important; padding: 0 !important; }
         .section_header .sort_area .sort_by_area + .sort_by_area::before,
         .detail_sort_area .sort_area .sort_by::before,
@@ -1693,25 +1798,6 @@
             border-color: var(--wt-key-edge) !important;
         }
 
-        /* Carousel prev/next buttons — base CSS sets background:#fff so the dark
-           SVG arrow sprite is readable. Our generic button rule overrides to
-           --wt-bg-elev2, making the dark arrow invisible. Restore a visible
-           surface and invert the :before arrow glyph to white. */
-        .carousel_wrap .carousel_paging .next,
-        .carousel_wrap .carousel_paging .prev {
-            background: rgba(15,17,20,.88) !important;
-            border: 1px solid rgba(255,255,255,.3) !important;
-            box-shadow: 0 2px 10px rgba(0,0,0,.7) !important;
-        }
-        .carousel_wrap .carousel_paging .next:hover,
-        .carousel_wrap .carousel_paging .prev:hover {
-            background: rgba(40,45,52,.95) !important;
-            border-color: rgba(255,255,255,.5) !important;
-        }
-        .carousel_wrap .carousel_paging .next:before,
-        .carousel_wrap .carousel_paging .prev:before {
-            filter: brightness(0) invert(1) opacity(.9) !important;
-        }
         /* Inputs */
         input, textarea, select {
             background-color: var(--wt-bg-input) !important;
@@ -1912,20 +1998,94 @@
             color: var(--wt-text) !important;
             border-bottom: 1px solid var(--wt-border) !important;
         }
-        .tool_area .subj_info .subj, .tool_area .subj_episode { color: var(--wt-text) !important; }
+        /* The bar is full width, its contents keep to the page's 1200px
+           column (the user's call: on a wide screen the title and the share
+           buttons sat 1000px from the episode capsule). 430px stays
+           clear of the 274px capsule in the middle. */
+        .tool_area .info {
+            left: max(16px, calc(50% - 600px)) !important;
+            display: flex !important;
+            align-items: center !important;
+            width: 430px !important;
+            height: 50px !important;
+        }
+        .tool_area .logo { flex: none !important; }
+        .tool_area .logo .btn_logo { margin: 8px 14px 8px 0 !important; }
+        /* Only the series' name is a button, ‹ and the name in the episode
+           capsule's glass and height: it goes back to the series page. The
+           episode's name stands beside it as plain text (the user's call:
+           inside the button it looked as if it opened the episode). */
+        .tool_area .subj_info {
+            display: flex !important;
+            flex: 1 1 0 !important;
+            align-items: center !important;
+            min-width: 0 !important;
+            height: 40px !important;
+            margin: 0 !important;
+        }
+        .tool_area .subj_info .ico_arr2 { display: none !important; }
+        .tool_area .subj_info .subj,
+        .tool_area .subj_info .subj:hover {
+            position: relative !important;
+            display: block !important;
+            flex: 0 1 auto !important;
+            box-sizing: border-box !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            height: 40px !important;
+            margin: 0 !important;
+            padding: 0 16px 0 34px !important;
+            border-radius: 12px !important;
+            background: var(--wt-bg-elev2) !important;
+            border: 1px solid rgba(255,255,255,.14) !important;
+            color: #fff !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            line-height: 37px !important;
+            letter-spacing: 0 !important;
+            transition: background-color .15s ease, border-color .15s ease !important;
+        }
+        .tool_area .subj_info .subj:hover {
+            background: var(--wt-bg-hover) !important;
+            border-color: rgba(255,255,255,.28) !important;
+        }
+        .tool_area .subj_info .subj::before {
+            content: '' !important;
+            position: absolute !important;
+            left: 10px !important;
+            top: 50% !important;
+            width: 16px !important;
+            height: 16px !important;
+            margin-top: -8px !important;
+            background: currentColor !important;
+            -webkit-mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
+            mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
+            transform: rotate(180deg) !important;
+        }
+        .tool_area .subj_info .subj_episode {
+            display: block !important;
+            flex: none !important;
+            max-width: 55% !important;
+            margin: 0 0 0 14px !important;
+            color: var(--wt-text-body) !important;
+            font-size: 15px !important;
+            font-weight: 500 !important;
+            line-height: 38px !important;
+            letter-spacing: 0 !important;
+        }
         /* Right side (Subscribe, Facebook, X, copy link, translate): 32px
            sprite discs drawn for the old grey bar, so on dark they were
-           dim rings with tiny glyphs, crowded at the bar's right edge and
+           dim rings with tiny glyphs, crowded at the bar's end and
            sitting above its centre line. Now 36px glass discs with the
            theme's monochrome icons, centred on the 50px bar, 8px apart,
-           16px in from the edge. Share icons fill with their brand colour
+           ending with the 1200px column. Share icons fill with their brand colour
            on hover; Subscribe is a plus that turns green, and a green
            tick once subscribed (.on). */
         .tool_area .right_area {
             display: flex !important;
             align-items: center !important;
+            right: max(16px, calc(50% - 600px)) !important;
             height: 50px !important;
-            padding-right: 16px !important;
         }
         .tool_area .right_area .spi_area {
             display: flex !important;
@@ -2328,7 +2488,7 @@
 
         /* End-of-chapter card: schedule chip → prompt (as the heading) →
            Like + Subscribe → hairline → share icons. */
-        .viewer_lst .wt-ep-nav + .viewer_info_area { margin-top: 24px !important; }
+        .viewer_lst :is(.wt-ep-nav, .wt-creator) + .viewer_info_area { margin-top: 24px !important; }
         .viewer_lst .viewer_info_area {
             max-width: 800px !important;
             margin: 40px auto 0 !important;
@@ -2700,85 +2860,89 @@
         /* Patreon block under the end card (CANVAS series with a Patreon):
            "Enjoying the series? ..." · patron count | amount · "Become a
            Patron". Base: loose centred text on the page with a flat orange
-           button. Now a card the width of the end card, in the coral of
-           the series sidebar's Patreon panel: the prompt and the figures
-           on the left, the button on the right as a coral outline that
-           fills on hover. It is a direct child of #_viewerBox (beside
-           .viewer_lst). The site shows / hides the count and error lines
-           with an inline display. */
+           button. Now a card the width of the end card, in one row (the
+           user's call: two centred lines of one size beside a dim outline
+           looked unbalanced): a coral Patreon badge, the prompt in bold with
+           the figures in grey under its start, and a solid coral button,
+           dark enough for white text (4.6:1 or better). It is a direct child
+           of #_viewerBox (beside .viewer_lst). The site shows / hides the
+           count and error lines with an inline display. */
         #_viewerBox > .viewer_patron_area {
+            position: relative !important;
             display: grid !important;
-            /* The text column is as wide as the prompt, and the count is
-               centred under it (left-aligned it hung off the prompt's
-               start); the button keeps the right edge. */
-            grid-template-columns: minmax(0, max-content) auto !important;
-            justify-content: space-between !important;
-            column-gap: 24px !important;
+            grid-template-columns: minmax(0, 1fr) auto !important;
+            column-gap: 28px !important;
             align-items: center !important;
             box-sizing: border-box !important;
             max-width: 800px !important;
             margin: 16px auto 0 !important;
-            padding: 20px 24px !important;
-            background: linear-gradient(90deg, rgba(243,94,54,.1), rgba(243,94,54,.02) 60%), var(--wt-bg-elev) !important;
+            padding: 22px 24px 22px 92px !important;
+            background: linear-gradient(90deg, rgba(243,94,54,.12), rgba(243,94,54,.02) 60%), var(--wt-bg-elev) !important;
             border: 1px solid rgba(255,255,255,.08) !important;
             border-top-color: rgba(255,255,255,.14) !important;
             border-radius: 16px !important;
             box-shadow: 0 12px 32px rgba(0,0,0,.35) !important;
             text-align: left !important;
         }
+        #_viewerBox > .viewer_patron_area::before,
+        #_viewerBox > .viewer_patron_area::after {
+            content: '' !important;
+            position: absolute !important;
+            top: 50% !important;
+            left: 24px !important;
+            width: 48px !important;
+            height: 48px !important;
+            margin-top: -24px !important;
+            border-radius: 50% !important;
+            background: #f35e36 !important;
+        }
+        #_viewerBox > .viewer_patron_area::after {
+            background: #fff !important;
+            border-radius: 0 !important;
+            -webkit-mask: var(--wt-ico-patreon) center / 24px no-repeat !important;
+            mask: var(--wt-ico-patreon) center / 24px no-repeat !important;
+        }
         #_viewerBox > .viewer_patron_area > p:first-child {
             grid-column: 1 !important;
             margin: 0 !important;
             color: var(--wt-text) !important;
-            font-size: 15px !important;
-            font-weight: 500 !important;
-            line-height: 1.45 !important;
-            text-align: center !important;
+            font-size: 17px !important;
+            font-weight: 700 !important;
+            line-height: 24px !important;
             text-wrap: balance !important;
         }
         #_viewerBox > .viewer_patron_area .patron_info {
             grid-column: 1 !important;
-            justify-content: center !important;
             align-items: center !important;
-            gap: 10px !important;
+            gap: 9px !important;
             width: auto !important;
-            margin: 8px 0 0 !important;
+            margin: 5px 0 0 !important;
             padding: 0 !important;
-            text-align: left !important;
         }
         #_viewerBox > .viewer_patron_area .patron_info:not([style*="none"]) { display: flex !important; }
-        /* The site pads each span 27px for an absolutely placed sprite;
-           with the sprite hidden (money) that left a hole before "$0". */
-        #_viewerBox > .viewer_patron_area .patron_info > span { display: inline-flex !important; align-items: center !important; gap: 7px !important; padding: 0 !important; }
+        /* The site pads each span 27px for an absolutely placed sprite. */
+        #_viewerBox > .viewer_patron_area .patron_info > span { padding: 0 !important; }
         /* The amount is "$0" when the creator doesn't share earnings
            (tagPatronAmount() marks it): hidden, with its divider. */
         #_viewerBox > .viewer_patron_area .patron_info > span[data-wt-zero],
         #_viewerBox > .viewer_patron_area .patron_info:has(> span[data-wt-zero]) > em.bar { display: none !important; }
         #_viewerBox > .viewer_patron_area .patron_info em {
             margin: 0 !important;
-            color: #fff !important;
+            color: var(--wt-text-dim) !important;
             font-size: 15px !important;
-            font-weight: 700 !important;
+            font-weight: 500 !important;
             font-style: normal !important;
             font-variant-numeric: tabular-nums !important;
+            line-height: 22px !important;
         }
-        #_viewerBox > .viewer_patron_area .ico_hand {
-            flex: none !important;
-            width: 16px !important;
-            height: 16px !important;
-            position: static !important;
-            margin: 0 !important;
-            background: #ff7a59 !important;
-            -webkit-mask: var(--wt-heart-mask) center / contain no-repeat !important;
-            mask: var(--wt-heart-mask) center / contain no-repeat !important;
-        }
+        #_viewerBox > .viewer_patron_area .ico_hand,
         #_viewerBox > .viewer_patron_area .ico_money { display: none !important; }
         #_viewerBox > .viewer_patron_area .patron_info em.bar {
             width: 4px !important;
             height: 4px !important;
-            margin: 0 !important;
+            margin: 2px 0 0 !important;
             border-radius: 50% !important;
-            background: rgba(255,255,255,.3) !important;
+            background: var(--wt-text-mute) !important;
             font-size: 0 !important;
         }
         #_viewerBox > .viewer_patron_area .btn_patron {
@@ -2789,26 +2953,26 @@
             justify-content: center !important;
             box-sizing: border-box !important;
             width: auto !important;
-            height: 44px !important;
+            height: 48px !important;
             margin: 0 !important;
             padding: 0 24px !important;
             border-radius: 12px !important;
-            background: rgba(243,94,54,.12) !important;
-            border: 1px solid rgba(255,122,89,.5) !important;
-            color: #ffb39e !important;
-            font-size: 15px !important;
-            font-weight: 600 !important;
+            background: #c9441f !important;
+            border: 1px solid rgba(255,255,255,.16) !important;
+            color: #fff !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
             line-height: 1 !important;
             white-space: nowrap !important;
             text-decoration: none !important;
-            transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease !important;
+            transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
         }
         #_viewerBox > .viewer_patron_area .btn_patron:hover,
         #_viewerBox > .viewer_patron_area .btn_patron:focus-visible {
-            background: #f35e36 !important;
-            border-color: #f35e36 !important;
+            background: #cd4720 !important;
+            border-color: rgba(255,255,255,.4) !important;
             color: #fff !important;
-            box-shadow: 0 0 0 4px rgba(243,94,54,.18), 0 8px 22px rgba(243,94,54,.28) !important;
+            box-shadow: 0 0 0 4px rgba(243,94,54,.2) !important;
         }
 
         /* Previous / next episode, between the comic and the end card, as
@@ -2853,7 +3017,8 @@
         }
         /* The arrow: a large bare chevron at the card's outer edge, the text
            centred in the rest (the user's call: a small chevron in a circle
-           read as a button inside the button). */
+           read as a button inside the button). No episode title, only the
+           big label (the user's call). */
         .wt-ep-nav .wt-ep-link::after {
             content: '' !important;
             order: -1 !important;
@@ -2866,24 +3031,17 @@
             transition: transform .18s ease !important;
         }
         .wt-ep-nav .wt-ep-prev::after { transform: scaleX(-1) !important; }
-        .wt-ep-nav .wt-ep-text { flex: 1 1 auto !important; min-width: 0 !important; }
-        .wt-ep-nav .wt-ep-label,
-        .wt-ep-nav .wt-ep-title {
-            display: block !important;
+        .wt-ep-nav .wt-ep-label {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
             overflow: hidden !important;
             white-space: nowrap !important;
             text-overflow: ellipsis !important;
             color: inherit !important;
-        }
-        .wt-ep-nav .wt-ep-label {
-            font-size: 14px !important;
+            font-size: 22px !important;
             font-weight: 700 !important;
-            line-height: 20px !important;
-            letter-spacing: .05em !important;
-            text-transform: uppercase !important;
+            line-height: 32px !important;
         }
-        .wt-ep-nav .wt-ep-prev .wt-ep-label { color: var(--wt-text-dim) !important; }
-        .wt-ep-nav .wt-ep-title { font-size: 22px !important; font-weight: 700 !important; line-height: 32px !important; }
         .wt-ep-nav .wt-ep-prev:is(:hover, :focus-visible) {
             background: var(--wt-bg-hover) !important;
             border-color: rgba(255,255,255,.26) !important;
@@ -2967,9 +3125,12 @@
            is the pseudo-element's own background, in its left padding, a
            light fill (not green: green marks only the episode being read,
            the user's call). Its fill comes in 5% steps (data-wt-progress 0-20, below): an exact
-           fill would need an inline style. Under the comic it sits left of
+           fill would need an inline style. It is never under 8px: at 2 / 139
+           the bar looked empty. Under the comic it sits left of
            the capsule (whose left edge is 392px right of the centre); in
-           the dropdown it takes the title's place. */
+           the dropdown it takes the title's place and the figures come
+           first, then an 833px bar up to the capsule (the user's call: the
+           row was empty). */
         .episode_area:is(#bottomEpisodeList, #topEpisodeList)[data-wt-pos]::after {
             content: attr(data-wt-pos) !important;
             position: absolute !important;
@@ -2983,11 +3144,20 @@
             line-height: 30px !important;
             font-variant-numeric: tabular-nums !important;
             background:
-                linear-gradient(var(--wt-text-body), var(--wt-text-body)) 0 50% / calc(120px * var(--wt-p, 0)) 6px no-repeat,
+                linear-gradient(var(--wt-text-body), var(--wt-text-body)) 0 50% / max(8px, calc(120px * var(--wt-p, 0))) 6px no-repeat,
                 linear-gradient(rgba(255,255,255,.14), rgba(255,255,255,.14)) 0 50% / 120px 6px no-repeat !important;
         }
         .episode_area#bottomEpisodeList[data-wt-pos]::after { right: calc(50% - 372px) !important; }
-        .episode_area#topEpisodeList[data-wt-pos]::after { left: calc(50% - 571px) !important; }
+        .episode_area#topEpisodeList[data-wt-pos]::after {
+            left: calc(50% - 571px) !important;
+            box-sizing: border-box !important;
+            width: 943px !important;
+            padding-left: 0 !important;
+            text-align: left !important;
+            background:
+                linear-gradient(var(--wt-text-body), var(--wt-text-body)) 110px 50% / max(8px, calc(833px * var(--wt-p, 0))) 6px no-repeat,
+                linear-gradient(rgba(255,255,255,.14), rgba(255,255,255,.14)) 110px 50% / 833px 6px no-repeat !important;
+        }
         .episode_area[data-wt-progress="1"] { --wt-p: .05; }
         .episode_area[data-wt-progress="2"] { --wt-p: .1; }
         .episode_area[data-wt-progress="3"] { --wt-p: .15; }
@@ -3195,7 +3365,8 @@
             -webkit-mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
             mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
         }
-        .episode_area:is(#bottomEpisodeList, #topEpisodeList) .episode_lst .pg_prev::before { transform: rotate(180deg) !important; }
+        .episode_area:is(#bottomEpisodeList, #topEpisodeList) .episode_lst .pg_prev::before { left: 4px !important; transform: rotate(180deg) !important; }  /* 2px inwards, as on the toolbar capsule */
+        .episode_area:is(#bottomEpisodeList, #topEpisodeList) .episode_lst .pg_next::after { right: 4px !important; }
 
         /* "Want more? Read more episodes … on the WEBTOON App" — shown under
            the newest free episode. Base: a full-bleed #2f2f2f band that
@@ -3455,26 +3626,40 @@
         .ranking_lst.viewer .lst_type1 > li > a:hover img { filter: none !important; }
 
         /* Creator card — the one block on the page about the people who made
-           the episode, so it is presented like a profile: a large ringed
-           avatar, a small green "Creator" eyebrow over the name, the
+           the episode, so it is presented like a profile, centred and as
+           wide as the comic and the end card (the user's call: at 1200px
+           with everything in the left corner nobody saw it): a large ringed
+           avatar, a small green "Creator" eyebrow, the name under it, the
            verified badge beside it, and a chevron that slides on hover when
            the name links to the creator's page (one linked creator: the
-           whole card is the link). A faint green glow comes off the avatar
-           corner. The creator's note for the episode (.author_text) becomes
-           a speech bubble under the header.
-           Grid: .author_area is display:contents, so the avatar can span the
-           eyebrow + name rows. Without a profile picture (several authors, or
+           whole card is the link). A faint green glow sits behind the
+           avatar. The creator's note for the episode (.author_text) follows
+           under a hairline, on the same surface.
+           moveCreatorNote() puts the card under the previous / next buttons,
+           inside a .comment_area of its own, so these rules and the site's
+           match in both places.
+           Grid: .author_area is display:contents, so the avatar can go
+           above the eyebrow. Without a profile picture (several authors, or
            no community page) a neutral person mark stands in. */
+        .comment_area.wt-creator {
+            float: none !important;
+            width: auto !important;
+            height: auto !important;
+            margin: 24px 0 0 !important;
+            padding: 0 !important;
+        }
         .comment_area .creator_note {
             display: grid !important;
-            grid-template-columns: auto minmax(0, 1fr) !important;
-            column-gap: 16px !important;
-            row-gap: 2px !important;
-            align-items: center !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            justify-items: center !important;
+            box-sizing: border-box !important;
+            max-width: 800px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
             position: relative !important;
-            padding: 22px 24px !important;
+            padding: 28px 32px 26px !important;
             background:
-                radial-gradient(140% 160% at 0% 0%, rgba(0,213,100,.13), rgba(0,213,100,0) 50%),
+                radial-gradient(420px 220px at 50% 0%, rgba(0,213,100,.2), rgba(0,213,100,0)),
                 var(--wt-bg-elev) !important;
             border: 1px solid rgba(255,255,255,.08) !important;
             border-top-color: rgba(255,255,255,.14) !important;
@@ -3483,12 +3668,10 @@
             transition: border-color .18s ease, box-shadow .18s ease !important;
         }
         .comment_area .creator_note .title {
-            grid-column: 2 !important;
-            grid-row: 1 !important;
-            align-self: end !important;
-            margin: 0 !important;
+            grid-row: 2 !important;
+            margin: 18px 0 4px !important;
             color: var(--wt-accent-soft) !important;
-            font-size: 11px !important;
+            font-size: 13px !important;
             font-weight: 700 !important;
             line-height: 16px !important;
             letter-spacing: .14em !important;
@@ -3497,10 +3680,9 @@
         .comment_area .creator_note .author_area { display: contents !important; }
         .comment_area .creator_note .author_area .profile,
         .comment_area .creator_note:not(:has(.profile)) .author_area::before {
-            grid-column: 1 !important;
-            grid-row: 1 / span 2 !important;
-            width: 60px !important;
-            height: 60px !important;
+            grid-row: 1 !important;
+            width: 88px !important;
+            height: 88px !important;
             margin: 0 !important;
             border-radius: 50% !important;
             box-shadow:
@@ -3517,23 +3699,24 @@
         }
         .comment_area .creator_note:not(:has(.profile)) .author_area::before {
             content: '' !important;
-            background: var(--wt-avatar-none) center / 30px no-repeat, var(--wt-bg-elev2) !important;
+            background: var(--wt-avatar-none) center / 44px no-repeat, var(--wt-bg-elev2) !important;
             box-shadow:
                 0 0 0 3px var(--wt-bg-elev),
                 0 0 0 5px rgba(255,255,255,.14) !important;
         }
         .comment_area .creator_note .author_area .author {
-            grid-column: 2 !important;
-            grid-row: 2 !important;
-            align-self: start !important;
+            grid-row: 3 !important;
+            max-width: 100% !important;
+            justify-content: center !important;
+            text-align: center !important;
             display: flex !important;
             flex-wrap: wrap !important;
             align-items: center !important;
             min-width: 0 !important;
             color: var(--wt-text) !important;
-            font-size: 20px !important;
+            font-size: 26px !important;
             font-weight: 700 !important;
-            line-height: 28px !important;
+            line-height: 36px !important;
         }
         .comment_area .creator_note .author_area .author_name {
             display: inline-flex !important;
@@ -3547,7 +3730,7 @@
         }
         /* Verified badge (the site's sprite on ::after): centre it on the name. */
         .comment_area .creator_note .author_area a.author_name::after {
-            margin: 0 0 0 6px !important;
+            margin: 3px 0 0 7px !important;  /* lowered onto the letters' middle, like the chevron */
             align-self: center !important;
         }
         /* One linked creator: stretch the link over the whole card, add a
@@ -3556,7 +3739,7 @@
             content: '' !important;
             width: 8px !important;
             height: 8px !important;
-            margin-left: 12px !important;
+            margin: 3px 0 0 12px !important;
             border-top: 2px solid currentColor !important;
             border-right: 2px solid currentColor !important;
             color: var(--wt-text-mute) !important;
@@ -3579,26 +3762,37 @@
             color: var(--wt-accent) !important;
             transform: translateX(4px) rotate(45deg) !important;
         }
-        /* The creator's note for this episode: a speech bubble whose square
-           top-left corner points back at the avatar. Raised above the
-           stretched link so its text stays selectable. */
+        /* The creator's note for this episode: plain text on the card, under
+           a hairline (the user's call: a bubble was a box inside the box). As
+           wide as its text, so a short note is centred under the name and a
+           long one reads from the left. Raised above the stretched link so
+           its text stays selectable. */
+        .comment_area .creator_note:has(> .author_text:not(:empty))::before {
+            content: '' !important;
+            grid-row: 4 !important;
+            width: 100% !important;
+            height: 1px !important;
+            margin-top: 22px !important;
+            background: rgba(255,255,255,.1) !important;
+        }
         .comment_area .creator_note .author_text {
-            grid-column: 1 / -1 !important;
+            box-sizing: border-box !important;
+            grid-row: 5 !important;
+            max-width: 660px !important;
             position: relative !important;
             z-index: 1 !important;
-            margin: 16px 0 0 !important;
-            padding: 14px 18px !important;
-            background: rgba(255,255,255,.04) !important;
-            border: 1px solid rgba(255,255,255,.08) !important;
-            border-radius: 4px 16px 16px 16px !important;
-            color: var(--wt-text) !important;
-            font-size: 15px !important;
-            line-height: 1.65 !important;
+            margin: 20px 0 0 !important;
+            padding: 0 !important;
+            background: none !important;
+            border: 0 !important;
+            text-align: left !important;
+            color: var(--wt-text-body) !important;
+            font-size: 17px !important;
+            line-height: 1.6 !important;
         }
         .comment_area .creator_note .author_text:empty { display: none !important; }
         .comment_area .creator_note .button_see_original {
-            grid-column: 1 / -1 !important;
-            justify-self: start !important;
+            grid-row: 6 !important;
             position: relative !important;
             z-index: 1 !important;
             margin: 8px 0 0 !important;
@@ -4807,11 +5001,11 @@
            Geometry the carousel JS relies on is untouched: the 1032px
            .challenge_spot_rolling viewport, 188px tiles, 23px gaps. The card
            is 1200px border-box with 84px side padding, so the viewport sits
-           exactly in its middle and the 40px disc arrows fit in the margins.
+           exactly in its middle. Prev, the dots and next are the carousel
+           capsule on the title row (the shared "Carousel capsule" rules).
            Tiles keep their title on hover (the base hid it), zoom the cover
            and gain a green ring; a deeper bottom gradient keeps white text
-           readable on bright covers. The page dots are pills: the current
-           page stretches into a green bar. */
+           readable on bright covers. */
         .viewer .challenge_spot {
             height: auto !important;
             margin: 32px 0 40px !important;
@@ -4823,7 +5017,7 @@
             width: 100% !important;
             max-width: 1200px !important;
             margin: 0 auto !important;
-            padding: 70px 84px 54px !important;
+            padding: 76px 84px 28px !important;
             background:
                 radial-gradient(60% 120% at 0% 0%, rgba(0,213,100,.07), rgba(0,213,100,0) 60%),
                 var(--wt-bg-elev) !important;
@@ -4907,67 +5101,6 @@
             line-height: 17px !important;
             text-shadow: 0 1px 3px rgba(0,0,0,.6) !important;
         }
-        /* Prev / next: 40px dark discs with a border-drawn chevron (see the
-           chevron invariant), centred on the 188px tile row. */
-        .viewer .challenge_spot_inner .btn_chal_prev,
-        .viewer .challenge_spot_inner .btn_chal_next {
-            top: 144px !important;
-            width: 40px !important;
-            height: 40px !important;
-            border-radius: 50% !important;
-            background: rgba(255,255,255,.06) !important;
-            border: 1px solid rgba(255,255,255,.12) !important;
-            opacity: 1 !important;
-            filter: none !important;
-            text-indent: -9999px !important;
-            transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
-        }
-        .viewer .challenge_spot_inner .btn_chal_prev { left: 22px !important; }
-        .viewer .challenge_spot_inner .btn_chal_next { right: 22px !important; }
-        .viewer .challenge_spot_inner .btn_chal_prev::after,
-        .viewer .challenge_spot_inner .btn_chal_next::after {
-            content: '' !important;
-            position: absolute !important;
-            top: 50% !important;
-            left: 50% !important;
-            width: 8px !important;
-            height: 8px !important;
-            margin: -5px 0 0 -6px !important;
-            border-top: 2px solid var(--wt-text) !important;
-            border-right: 2px solid var(--wt-text) !important;
-            transform: rotate(45deg) !important;
-        }
-        .viewer .challenge_spot_inner .btn_chal_prev::after {
-            margin-left: -3px !important;
-            transform: rotate(-135deg) !important;
-        }
-        .viewer .challenge_spot_inner .btn_chal_prev:hover,
-        .viewer .challenge_spot_inner .btn_chal_next:hover,
-        .viewer .challenge_spot_inner .btn_chal_prev:focus-visible,
-        .viewer .challenge_spot_inner .btn_chal_next:focus-visible {
-            background: rgba(0,213,100,.14) !important;
-            border-color: rgba(0,213,100,.5) !important;
-            box-shadow: 0 0 0 4px rgba(0,213,100,.12) !important;
-        }
-        .viewer .challenge_spot_inner .btn_chal_prev:hover::after,
-        .viewer .challenge_spot_inner .btn_chal_next:hover::after { border-color: var(--wt-accent-soft) !important; }
-        .viewer .challenge_spot_inner .paging .num { bottom: 22px !important; column-gap: 6px !important; align-items: center !important; }
-        .viewer .challenge_spot_inner .paging .num .ico_pg {
-            width: 8px !important;
-            height: 8px !important;
-            padding: 0 !important;
-            border: 0 !important;
-            border-radius: 999px !important;
-            background: rgba(255,255,255,.22) !important;
-            box-shadow: none !important;
-            transition: width .25s ease, background-color .2s ease !important;
-        }
-        .viewer .challenge_spot_inner .paging .num .ico_pg:hover { background: rgba(255,255,255,.45) !important; }
-        .viewer .challenge_spot_inner .paging .num .ico_pg[aria-current="true"] {
-            width: 24px !important;
-            background: var(--wt-accent) !important;
-        }
-
         /* ================================================================
            CANVAS — genre lists (/canvas/list?genreTab=…) and the /canvas
            home, in the theme's card language: one elevated section card
@@ -5111,7 +5244,7 @@
             padding: 0 !important;
             line-height: 16px !important;
         }
-        .challenge_cont_area a.challenge_item .grade_area .ico_like3 { margin: 0 !important; }
+        .challenge_cont_area a.challenge_item .grade_area .ico_like3 { margin: 2px 0 0 !important; }  /* centred on the word's capital */
         .challenge_cont_area a.challenge_item .grade_num {
             margin: 0 !important;
             font-size: 13px !important;
@@ -5269,6 +5402,106 @@
             box-shadow: 0 0 0 3px rgba(0,213,100,.1) !important;
         }
 
+        /* The genre menu: every genre at once in a grid (the user's call:
+           the list showed 7 of 13 and hid the rest behind a scrollbar).
+           Three columns in the reader, two in the 296px rail. Each has a
+           dot in its genre label's colour, by the site's data-filter value;
+           the current one is the green key. The site writes most names in
+           capitals and some not: sentence case makes them one set
+           (::first-letter needs a block box, so no flex on the links). */
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer {
+            top: calc(100% + 8px) !important;
+            box-sizing: border-box !important;
+            width: 460px !important;
+            max-height: none !important;
+            padding: 8px !important;
+            overflow: visible !important;
+            background: #2a2f36 !important;
+            border: 1px solid rgba(255,255,255,.12) !important;
+            border-radius: 14px !important;
+            box-shadow: 0 16px 40px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.4) !important;
+        }
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer.on {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 4px !important;
+        }
+        .aside.challenge .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer { width: 264px !important; min-width: 0 !important; }
+        .aside.challenge .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer.on { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer li { margin: 0 !important; min-width: 0 !important; }
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a {
+            position: relative !important;
+            display: block !important;
+            box-sizing: border-box !important;
+            height: 40px !important;
+            padding: 0 8px 0 30px !important;
+            overflow: hidden !important;
+            border-radius: 8px !important;
+            color: var(--wt-text) !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            line-height: 40px !important;
+            text-align: left !important;
+            text-overflow: ellipsis !important;
+            text-transform: lowercase !important;
+            white-space: nowrap !important;
+        }
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a::first-letter { text-transform: uppercase !important; }
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a::before {
+            content: '' !important;
+            position: absolute !important;
+            left: 12px !important;
+            top: 16px !important;
+            width: 8px !important;
+            height: 8px !important;
+            border-radius: 50% !important;
+            background: var(--wt-g, #9ea3ab) !important;
+        }
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a:is(:hover, :focus-visible) {
+            padding: 0 8px 0 30px !important;
+            background: rgba(255,255,255,.09) !important;
+            color: #fff !important;
+        }
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a:focus-visible { outline-offset: -2px !important; }
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a[aria-current="true"],
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a[aria-current="true"]:hover {
+            background: var(--wt-key) !important;
+            box-shadow: inset 0 0 0 1px var(--wt-key-edge) !important;
+            color: #fff !important;
+        }
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a[aria-current="true"]::before { background: #fff !important; }
+        .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer .ico_chk { display: none !important; }
+        /* The rail's 120px tiles: "Heartwarming" must fit. */
+        .aside.challenge .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a,
+        .aside.challenge .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a:is(:hover, :focus-visible) {
+            padding: 0 4px 0 24px !important;
+            font-size: 13px !important;
+        }
+        .aside.challenge .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a::before { left: 9px !important; }
+        /* The .g_* colours of the genre labels. */
+        ._filterItem[data-filter="DRAMA"] { --wt-g: #2dd4be; }
+        ._filterItem[data-filter="FANTASY"] { --wt-g: #b56af2; }
+        ._filterItem[data-filter="ROMANTIC_FANTASY"] { --wt-g: #e155f4; }
+        ._filterItem[data-filter="COMEDY"] { --wt-g: #ffc233; }
+        ._filterItem[data-filter="ACTION"] { --wt-g: #4a91ff; }
+        ._filterItem[data-filter="SLICE_OF_LIFE"] { --wt-g: #b8d62e; }
+        ._filterItem[data-filter="ROMANCE"] { --wt-g: #fd5591; }
+        ._filterItem[data-filter="SUPER_HERO"] { --wt-g: #9c86ff; }
+        ._filterItem[data-filter="SF"] { --wt-g: #8da8ce; }
+        ._filterItem[data-filter="THRILLER"] { --wt-g: #ec5f8d; }
+        ._filterItem[data-filter="SUPERNATURAL"] { --wt-g: #a983f5; }
+        ._filterItem[data-filter="HORROR"] { --wt-g: #f06262; }
+        ._filterItem[data-filter="GRAPHIC_NOVEL"] { --wt-g: #7a83e8; }
+        ._filterItem[data-filter="HEARTWARMING"] { --wt-g: #ff8a3d; }
+        ._filterItem[data-filter="SPORTS"] { --wt-g: #4ec4f5; }
+        ._filterItem[data-filter="HISTORICAL"] { --wt-g: #c0926a; }
+        ._filterItem[data-filter="MYSTERY"] { --wt-g: #a5a8c8; }
+        ._filterItem[data-filter="TIPTOON"] { --wt-g: #ff8fd9; }
+        ._filterItem[data-filter="BL_GL"] { --wt-g: #ee82ff; }
+        ._filterItem[data-filter="LOCAL"] { --wt-g: #25ef92; }
+        ._filterItem[data-filter="SCHOOL"] { --wt-g: #f0a064; }
+        ._filterItem[data-filter="SHONEN"] { --wt-g: #6a98e0; }
+
         /* /canvas home. The intro line sits on the page instead of a black
            band ("Recommended series" is a card, below). */
         .canvas_guidetext_wrap {
@@ -5334,93 +5567,162 @@
             margin: 0 !important;
             line-height: 30px !important;
         }
-        /* Prev, the page dots and next are one pager capsule on the
-           header row, opposite the title. 52px discs straddling the card's
-           side edges covered the first and last covers and looked pasted
-           on (the user asked for a redesign). The site's .paging wraps the
-           three in that order, so it becomes the capsule; the buttons are
-           round ghosts with a mask chevron that turn green on hover, like
-           the theme's other carousel arrows. The flicking JS only listens
-           for clicks on the buttons, so moving them is safe. */
-        .discover_spot .paging {
+        /* Carousel capsule: prev, the page dots and next are one pager on
+           the header row, opposite the title, for every carousel the site
+           pages with arrows: "Recommended series" (/canvas), "CANVAS Weekly
+           round-up" (reader) and the home page's (no dots there). Discs
+           over or beside the covers looked pasted on (the user asked for
+           the redesign, then for the same capsule everywhere with much
+           bigger buttons). Same 40px capsule and 88 × 38px segments as the
+           reader's strip and toolbar, so nobody has to aim. The site only
+           listens for clicks on the buttons, so moving them is safe. */
+        .discover_spot .paging,
+        .viewer .challenge_spot_inner .paging,
+        .carousel_wrap .carousel_paging {
             position: absolute !important;
-            top: 21px !important;  /* centred on the 30px title row at 24px */
-            right: 24px !important;
             left: auto !important;
             z-index: 10 !important;
             display: flex !important;
             align-items: center !important;
-            gap: 2px !important;
             box-sizing: border-box !important;
             width: auto !important;
-            height: 36px !important;
-            padding: 3px !important;
+            height: 40px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
             border-radius: 999px !important;
-            background: rgba(255,255,255,.05) !important;
-            border: 1px solid rgba(255,255,255,.12) !important;
+            background: var(--wt-bg-elev2) !important;
+            border: 1px solid rgba(255,255,255,.14) !important;
         }
+        .discover_spot .paging { top: 19px !important; right: 24px !important; }  /* centred on the 30px title row at 24px */
+        .viewer .challenge_spot_inner .paging { top: 18px !important; right: 82px !important; }  /* 28px title row at 24px; the edge of the last cover */
         .discover_spot .paging .btn_prev,
-        .discover_spot .paging .btn_next {
+        .discover_spot .paging .btn_next,
+        .viewer .challenge_spot_inner .btn_chal_prev,
+        .viewer .challenge_spot_inner .btn_chal_next,
+        .carousel_wrap .carousel_paging .prev,
+        .carousel_wrap .carousel_paging .next {
             position: relative !important;
             inset: auto !important;
             flex: none !important;
-            width: 28px !important;
-            height: 28px !important;
+            display: block !important;
+            box-sizing: border-box !important;
+            width: 88px !important;
+            height: 38px !important;
             margin: 0 !important;
             padding: 0 !important;
             border: 0 !important;
-            border-radius: 50% !important;
-            background: transparent !important;
+            border-radius: 0 !important;
+            background: none !important;
             box-shadow: none !important;
             filter: none !important;
-            color: var(--wt-text-dim) !important;
+            opacity: 1 !important;
+            color: var(--wt-text) !important;
             font-size: 0 !important;
+            text-indent: 0 !important;
             transform: none !important;
             cursor: pointer !important;
             transition: background-color .15s ease, color .15s ease !important;
         }
-        .discover_spot .paging button.btn_prev::after,
-        .discover_spot .paging button.btn_next::after {
+        .discover_spot .paging .btn_prev,
+        .viewer .challenge_spot_inner .btn_chal_prev { border-right: 1px solid rgba(255,255,255,.12) !important; }
+        .discover_spot .paging .btn_next,
+        .viewer .challenge_spot_inner .btn_chal_next { border-left: 1px solid rgba(255,255,255,.12) !important; }
+        .carousel_wrap .carousel_paging .prev::before,
+        .carousel_wrap .carousel_paging .next::before { display: none !important; }  /* the site's arrow sprite */
+        .discover_spot .paging .btn_prev::after,
+        .discover_spot .paging .btn_next::after,
+        .viewer .challenge_spot_inner .btn_chal_prev::after,
+        .viewer .challenge_spot_inner .btn_chal_next::after,
+        .carousel_wrap .carousel_paging .prev::after,
+        .carousel_wrap .carousel_paging .next::after {
             content: '' !important;
             display: block !important;
             position: absolute !important;
             inset: 0 !important;
             margin: auto !important;
-            width: 13px !important;
-            height: 13px !important;
+            width: 20px !important;
+            height: 20px !important;
             background: currentColor !important;
             -webkit-mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
             mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
         }
-        .discover_spot .paging button.btn_prev::after { transform: rotate(180deg) !important; }
+        .discover_spot .paging .btn_prev::after,
+        .viewer .challenge_spot_inner .btn_chal_prev::after,
+        .carousel_wrap .carousel_paging .prev::after { left: 4px !important; transform: rotate(180deg) !important; }  /* 2px inwards, as on the toolbar capsule */
+        .discover_spot .paging .btn_next::after,
+        .viewer .challenge_spot_inner .btn_chal_next::after,
+        .carousel_wrap .carousel_paging .next::after { right: 4px !important; }
+        /* Hover is a neutral tint, as on the other capsules. */
         .discover_spot .paging .btn_prev:hover,
         .discover_spot .paging .btn_next:hover,
-        .discover_spot .paging .btn_prev:focus-visible,
-        .discover_spot .paging .btn_next:focus-visible {
-            background: rgba(0,213,100,.16) !important;
-            color: var(--wt-accent-soft) !important;
+        .viewer .challenge_spot_inner .btn_chal_prev:hover,
+        .viewer .challenge_spot_inner .btn_chal_next:hover,
+        .carousel_wrap .carousel_paging .prev:hover,
+        .carousel_wrap .carousel_paging .next:hover {
+            background: rgba(255,255,255,.1) !important;
+            color: #fff !important;
         }
-        .discover_spot .paging .btn_prev:active,
-        .discover_spot .paging .btn_next:active { background: rgba(0,213,100,.26) !important; }
-        .discover_spot .paging .num {
+        .discover_spot .paging .btn_prev:focus-visible,
+        .discover_spot .paging .btn_next:focus-visible,
+        .viewer .challenge_spot_inner .btn_chal_prev:focus-visible,
+        .viewer .challenge_spot_inner .btn_chal_next:focus-visible,
+        .carousel_wrap .carousel_paging .prev:focus-visible,
+        .carousel_wrap .carousel_paging .next:focus-visible { outline-offset: -3px !important; }  /* the capsule clips an outer ring */
+        .discover_spot .paging .num,
+        .viewer .challenge_spot_inner .paging .num {
             position: static !important;
             display: flex !important;
             align-items: center !important;
-            gap: 6px !important;
+            gap: 8px !important;
             width: auto !important;
             height: auto !important;
-            margin: 0 8px !important;
+            margin: 0 18px !important;
         }
-        .discover_spot .paging .ico_discover_pg {
+        .discover_spot .paging .ico_discover_pg,
+        .viewer .challenge_spot_inner .paging .ico_pg {
+            box-sizing: border-box !important;
             width: 8px !important;
+            min-width: 0 !important;
             height: 8px !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
             border-radius: 999px !important;
             background: rgba(255,255,255,.22) !important;
+            box-shadow: none !important;
             opacity: 1 !important;
             transition: width .25s ease, background-color .2s ease !important;
         }
+        .viewer .challenge_spot_inner .paging .ico_pg:hover { background: rgba(255,255,255,.45) !important; }  /* these are buttons; /canvas's are not */
         .discover_spot .paging .ico_discover_pg.on,
-        .discover_spot .paging .ico_discover_pg[aria-current="true"] { width: 24px !important; background: var(--wt-text) !important; }
+        .discover_spot .paging .ico_discover_pg[aria-current="true"],
+        .viewer .challenge_spot_inner .paging .ico_pg[aria-current="true"] { width: 24px !important; background: var(--wt-text) !important; }
+        /* Home page: the title is outside .carousel_wrap (a row of tabs can
+           sit between them), so the capsule is placed from the section. The
+           header keeps the capsule's 178px + 12px free, or "View all" would
+           sit under it; a carousel of one page has no capsule and keeps none. */
+        .main_section { position: relative !important; }
+        .main_section > .carousel_wrap { position: static !important; }
+        .main_section > .section_header:has(~ .carousel_wrap > .carousel_paging > button:not([style*="none"])) { padding-right: 190px !important; }
+        .main_section > .carousel_wrap .carousel_paging { top: 30px !important; right: 24px !important; }  /* the section has 24px padding */
+        /* The site hides the arrow at either end (inline display: none): it
+           stays in place dimmed, like the reader's. Only its chevron shows:
+           the button itself is visibility: hidden, so the keyboard skips it
+           (Enter there made the site's carousel throw). The hairline between
+           the two is the capsule's own background for the same reason.
+           Both hidden: one page. */
+        .carousel_wrap .carousel_paging { background: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)) center / 1px 100% no-repeat, var(--wt-bg-elev2) !important; }
+        .carousel_wrap .carousel_paging > [style*="none"] {
+            visibility: hidden !important;
+        }
+        .carousel_wrap .carousel_paging > [style*="none"]::after {
+            visibility: visible !important;
+            opacity: .4 !important;
+            pointer-events: none !important;
+        }
+        .carousel_wrap .carousel_paging:has(> .prev[style*="none"]):has(> .next[style*="none"]) { display: none !important; }
 
         /* Weekly HOT / Popular By Category: each block is a section card.
            Negative side margins grow the card outwards, so the 6-column grid
@@ -5581,7 +5883,7 @@
             padding: 0 !important;
             line-height: 16px !important;
         }
-        .discover_cont_area a.discover_item .grade_area .ico_like3 { margin: 0 !important; }
+        .discover_cont_area a.discover_item .grade_area .ico_like3 { margin: 2px 0 0 !important; }  /* centred on the word's capital */
         .discover_cont_area .grade_area,
         .discover_cont_area .grade_num { color: var(--wt-accent) !important; font-style: normal !important; font-weight: 600 !important; }
         .discover_cont_area a.discover_item .grade_num { margin: 0 !important; font-size: 13px !important; font-variant-numeric: tabular-nums !important; }
@@ -7573,6 +7875,7 @@
             flex: none !important;
             width: 18px !important;
             height: 18px !important;
+            margin-top: 2px !important;  /* centred on the capitals */
             background: currentColor !important;
             -webkit-mask: var(--wt-ico-plus) center / contain no-repeat !important;
             mask: var(--wt-ico-plus) center / contain no-repeat !important;
@@ -7950,7 +8253,7 @@
             box-sizing: border-box !important;
             width: 10px !important;
             height: 10px !important;
-            margin-right: 12px !important;
+            margin: 3px 12px 0 0 !important;  /* centred on the capitals, not the line */
             border-radius: 50% !important;
             border: 2px solid var(--wt-accent) !important;
             background-color: var(--wt-accent) !important;
@@ -8560,6 +8863,8 @@
         /* The site breaks long titles onto two lines with a <br>. A smaller
            size there keeps the title clear of the share row below. */
         .detail_header .info .subj:has(br) { font-size: 38px !important; line-height: 1.08 !important; }
+        /* Verified badge: the site's margin hung it 3-4px below the name. */
+        .detail_header .info .author::after { margin-top: 5px !important; }
         .detail_header .info .author_area {
             margin-top: 8px !important;
             color: rgba(255,255,255,.86) !important;
@@ -9104,19 +9409,21 @@
             -webkit-mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
             mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
         }
-        .paginate.v2 .pg_prev::before { transform: rotate(180deg) !important; }
+        .paginate.v2 .pg_prev::before { left: 4px !important; transform: rotate(180deg) !important; }  /* 2px inwards: the capsule's round end made it look pushed out */
+        .paginate.v2 .pg_next::after { right: 4px !important; }
         .paginate.v2 ._btnOpenEpisodeList,
         .paginate.v2 .tx {
             display: inline-flex !important;
             align-items: center !important;
             align-self: center !important;
+            flex-direction: column !important;
             justify-content: center !important;
-            gap: 6px !important;
+            gap: 1px !important;
             box-sizing: border-box !important;
             min-width: 96px !important;
             height: 38px !important;
             margin: 0 !important;
-            padding: 0 18px !important;
+            padding: 0 18px 4px !important;  /* number and caret centred as one group on ‹ and › */
             border-left: 1px solid rgba(255,255,255,.12) !important;
             border-right: 1px solid rgba(255,255,255,.12) !important;
             color: var(--wt-text) !important;
@@ -9132,12 +9439,16 @@
         }
         .paginate.v2 .tx::after {
             content: '' !important;
-            width: 12px !important;
-            height: 12px !important;
-            background: var(--wt-text-read) !important;
-            -webkit-mask: var(--wt-ico-chevron-down) center / contain no-repeat !important;
-            mask: var(--wt-ico-chevron-down) center / contain no-repeat !important;
+            flex: none !important;
+            width: 22px !important;
+            height: 7px !important;
+            background: currentColor !important;
+            -webkit-mask: var(--wt-ico-caret-flat) center / contain no-repeat !important;
+            mask: var(--wt-ico-caret-flat) center / contain no-repeat !important;
         }
+        /* The caret is wide, flat and under the number (the user's call: a
+           small grey one beside it went unnoticed, and it pushed the number
+           off the middle). */
         /* Open list: the caret points up. The site marks the open dropdown
            strip with .unfd on #topEpisodeList, a later sibling of the
            navigator, and the click listener makes a second click on #N close
@@ -11020,6 +11331,7 @@
     function handleKey(e) {
         if (e.isComposing) return;
         if (arrowsOn && episodeKey(e)) return;
+        if (e.key === 'Escape' && closeCategoryRow(true)) { e.preventDefault(); return; }
         const themeAltShiftT = matchCombo(e, { alt: true, shift: true, ctrl: false, code: 'KeyT', letter: 'T' });
         const themeCtrlAltD = matchCombo(e, { alt: true, shift: false, ctrl: true, code: 'KeyD', letter: 'D' });
         const dimAltShiftN = matchCombo(e, { alt: true, shift: true, ctrl: false, code: 'KeyN', letter: 'N' });
@@ -11089,8 +11401,53 @@
         });
     }
 
+    // Category rows (Categories, /canvas): the theme turns the site's ›
+    // button into a ▾ that opens the whole row (see the CSS). Opening resets
+    // the row's sideways scroll, so closing puts it back.
+    const rowScroll = new WeakMap();
+    function setCategoryRow(row, open) {
+        const list = row.querySelector('.snb'), btn = row.querySelector('._snbNext');
+        if (open) rowScroll.set(row, list.scrollLeft);
+        row.toggleAttribute('data-wt-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        if (!open) list.scrollLeft = rowScroll.get(row) || 0;
+    }
+    // Closes an open row; true if there was one.
+    function closeCategoryRow(focusButton) {
+        const row = document.querySelector('.snb_inner[data-wt-open]');
+        if (!row) return false;
+        setCategoryRow(row, false);
+        if (focusButton) row.querySelector('._snbNext').focus();
+        return true;
+    }
+    // Marks the rows that don't fit; measured once the page is parsed, and
+    // again when the series count has joined the selected tab.
+    const measuredRows = new WeakMap();
+    function tagCategoryRow() {
+        if (document.readyState === 'loading') return;
+        document.querySelectorAll('.snb_inner.type_scroll').forEach(row => {
+            const list = row.querySelector('.snb'), btn = row.querySelector('._snbNext');
+            if (!list || !btn) return;
+            const counted = !!list.querySelector('.wt-tab-count');
+            if (measuredRows.get(row) === counted || row.hasAttribute('data-wt-more')) return;
+            measuredRows.set(row, counted);
+            if (list.scrollWidth <= list.clientWidth) return;
+            row.dataset.wtMore = '';
+            btn.setAttribute('aria-expanded', 'false');
+            // The site scrolled to the selected tab before the button took
+            // its share of the row.
+            const tab = list.querySelector('.is_selected');
+            if (tab) {
+                const over = tab.getBoundingClientRect().right + 56 - list.getBoundingClientRect().right;
+                if (over > 0) list.scrollLeft += over;
+            }
+        });
+    }
+
     // Click fixes for controls the theme redraws (one capture listener, only
     // while the theme is on):
+    // - Category rows: ▾ opens and closes the row; a click anywhere else
+    //   closes it.
     // - Reader toolbar "#N": the site binds it to open() only; the list
     //   closes from the ︿ tab (._btnCloseEpisodeList). The theme draws #N as
     //   a menu button with a caret, which promises that a second click
@@ -11103,6 +11460,15 @@
     //   list with ?sortOrder=<data-sort> from page 1, so do exactly that.
     document.addEventListener('click', (e) => {
         if (!themeActive() || !e.target.closest) return;
+        const more = e.target.closest('.snb_inner[data-wt-more] ._snbNext');
+        if (more) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            const row = more.closest('.snb_inner');
+            setCategoryRow(row, !row.hasAttribute('data-wt-open'));
+            return;
+        }
+        if (!e.target.closest('.snb_inner[data-wt-open] > .snb')) closeCategoryRow(false);
         if (e.target.closest('#toolbar ._btnOpenEpisodeList')) {
             const list = document.getElementById('topEpisodeList');
             const close = document.querySelector('#toolbar ._btnCloseEpisodeList');
@@ -11315,8 +11681,8 @@
     }
     // Previous / next episode cards under the comic: real links (middle-click
     // opens a tab) with the addresses and the translated names of the
-    // toolbar's ‹ ›, and the episode's title from the strip. On the first /
-    // last episode the site has no link for that side, so neither do we.
+    // toolbar's ‹ ›. On the first / last episode the site has no link for
+    // that side, so neither do we.
     // Inserted hidden; only the theme CSS shows it.
     function addEpisodeNav() {
         if (document.readyState === 'loading') return;
@@ -11325,21 +11691,13 @@
         const cards = [['prev', 'a._prevEpisode'], ['next', 'a._nextEpisode']].map(([side, sel]) => {
             const link = document.querySelector(sel);
             if (!link || !link.href) return null;
-            const no = (link.search.match(/[?&]episode_no=(\d+)/) || [])[1];
-            const subj = no && strip.querySelector(`li[data-episode-no="${no}"] .subj`);
             const a = document.createElement('a');
             a.className = `wt-ep-link wt-ep-${side}`;
             a.href = link.href;
-            const text = document.createElement('span');
-            text.className = 'wt-ep-text';
-            for (const [cls, words] of [['wt-ep-label', link.title || link.textContent], ['wt-ep-title', subj && subj.textContent]]) {
-                if (!words || !words.trim()) continue;
-                const line = document.createElement('span');
-                line.className = cls;
-                line.textContent = words.trim();
-                text.append(line, ' ');  // the space keeps the two apart for screen readers
-            }
-            a.append(text);
+            const label = document.createElement('span');
+            label.className = 'wt-ep-label';
+            label.textContent = (link.title || link.textContent).trim();
+            a.append(label);
             return a;
         }).filter(Boolean);
         if (!cards.length) return;
@@ -11349,6 +11707,30 @@
         nav.hidden = true;
         nav.append(...cards);
         (document.querySelector('.viewer_lst > .viewer_info_area') || strip).before(nav);
+    }
+    // Creator card: from the comments up to the previous / next buttons (the
+    // user's call: right after the comic is where a reader thinks of who made
+    // it). A comment node keeps its old place for undoDomTweaks(). The card
+    // goes into a .comment_area of its own: the site's rules and ours for it
+    // start with that class.
+    let creatorHome = null;
+    function moveCreatorNote() {
+        if (creatorHome || document.readyState === 'loading') return;
+        const note = document.querySelector('#_bottomDisplay > .comment_area .creator_note');
+        const end = document.querySelector('#_viewerBox > .viewer_lst > .viewer_info_area');
+        if (!note || !end) return;
+        creatorHome = document.createComment('creator');
+        note.replaceWith(creatorHome);
+        const box = document.createElement('div');
+        box.className = 'comment_area wt-creator';
+        box.append(note);
+        end.before(box);
+    }
+    function restoreCreatorNote() {
+        const box = document.querySelector('.wt-creator');
+        if (box && creatorHome) creatorHome.replaceWith(...box.childNodes);
+        if (box) box.remove();
+        creatorHome = null;
     }
     // Creator bio (community app): its two-line clamp cuts letter by
     // letter, so a folded bio ended mid-word ("…for publishers such as
@@ -11446,8 +11828,10 @@
         tagPatronAmount();
         tagWeekdays();
         tagSeriesCount();
+        tagCategoryRow();
         tagEpisodeStrip();
         addEpisodeNav();
+        moveCreatorNote();
         trimBioCut();
         darkenEmojiPickers();
         darkenConsentBanner();
@@ -11466,6 +11850,10 @@
         });
         bioCuts.forEach((v, t) => { if (t.isConnected && t.data === v.trimmed) t.data = v.original; });
         bioCuts.clear();
+        closeCategoryRow(false);
+        document.querySelectorAll('.snb_inner[data-wt-more] ._snbNext').forEach(b => b.removeAttribute('aria-expanded'));
+        document.querySelectorAll('.snb_inner[data-wt-more]').forEach(r => { delete r.dataset.wtMore; measuredRows.delete(r); });
+        restoreCreatorNote();
         darkenEmojiPickers();
         darkenConsentBanner();
     }

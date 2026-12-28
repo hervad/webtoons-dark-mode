@@ -104,8 +104,9 @@ The toggles are also in your userscript manager's menu (click its icon while on 
 - The panels sit on a dark page as one long card with a soft shadow, with no seams or white gaps between them.
 - **Night dim** (`Alt + Shift + N`) lowers the brightness of the panels only, for reading in a dark room.
 - Under the last panel, Like and Subscribe are two equal green buttons. Liking an episode turns the button deep orange with a short burst of flames.
-- Under the comic, the series' other episodes sit in one card: large covers with each episode's title on them, the series name on top and a wide ‹ › pager. The rankings sit in a row of large, sharp covers above the comments.
-- In the top toolbar, previous / episode number / next is one tidy capsule with big buttons; the number opens and closes the episode list.
+- Under the comic, the series' other episodes sit in one card: large covers with each episode's title on them, the series name on top and a wide ‹ › pager. The rankings sit in a row of large, sharp covers above the comments, with every genre one click away, and the creator has a card of their own right after the comic.
+- In the top toolbar, previous / episode number / next is one tidy capsule with big buttons; the number opens and closes the episode list. The arrow under it shows that it opens. The series name is a button back to the series page, with the episode's name beside it.
+- Two large buttons right under the comic open the previous and the next episode.
 - The `←` and `→` keys open the previous and next episode (see [Using it](#using-it)).
 - On wide screens, the empty margins beside the page are gently shaded (edge shading, `Alt + Shift + V`).
 
@@ -127,7 +128,9 @@ WEBTOON's comment section comes with a dark colour set that the site never switc
 
 ### Browsing
 
-- The page you're on is underlined in green in the main menu.
+- The main menu is large and clear, with an icon for each page and the page you're on in solid green. The links on the right, your account menu included, match it.
+- Long rows of categories open with one button, so every category is in view at once.
+- Rows of covers that scroll sideways all have the same wide ‹ › buttons beside the title, so they don't sit on the covers.
 - Home, Originals, Rankings and CANVAS get dark cards, readable genre colours, clear tabs and sort switches, and page numbers that are easy to spot.
 - If you're logged in, your name shows straight away, without a LOG IN button flashing first.
 
@@ -152,7 +155,7 @@ The mobile site, `m.webtoons.com`, is dark too, from top to bottom. That covers 
 
 - Main and secondary text meet the WCAG AA contrast minimum (4.5:1) on every surface. So do the white labels on green buttons, and the keyboard focus ring clears the 3:1 minimum for outlines. That includes the faintest labels, such as input placeholders.
 - There's a visible focus ring for keyboard navigation, which the site itself doesn't provide.
-- If your system asks for reduced motion, the theme's own motion (hover lifts and zooms, the menu's flicker) is switched off, and the burst of flames after you like an episode only fades in place. Webtoons' own animations are left alone.
+- If your system asks for reduced motion, the theme's own motion (hover lifts and zooms) is switched off, and the burst of flames after you like an episode only fades in place. Webtoons' own animations are left alone.
 - Under Windows High Contrast (contrast themes), the theme steps aside so your system colours apply, and comes back when you turn High Contrast off.
 
 ## How it works
@@ -165,12 +168,14 @@ A little JavaScript handles the parts CSS can't:
 
 - It marks the page as reader, series or listing from its address, so page-specific styles apply from the first frame.
 - It touches up a few things Webtoons adds to the page later: letter avatars for commenters (built from the name shown on the page, never stored), reply counts on the Replies buttons, genre colours on CANVAS lists, a fold-out button for long synopses, a stray gap in search results, the "$0" Patreon amount when a creator doesn't share earnings, and the emoji picker's category bar. This runs at most once per screen refresh, and only when something new appears on the page.
+- In the reader, it moves the creator's card from the comments to right after the comic. Turning dark mode off puts it back.
+- On long category rows, it turns the site's arrow into a button that opens the whole row.
 - On CANVAS lists, it turns the sort menu into a switch: choosing an option reloads the list in that order, as the site's own menu does.
 - In the reader, it loads the ranking covers in a sharper size (see Privacy).
 - It remembers whether you were logged in, so LOG IN doesn't flash before your name.
 - It listens for the keyboard shortcuts, saves your settings and puts the stylesheet back if anything removes it.
 
-There are no scroll handlers and no endless animations: the lit menu item flickers on once and then stays lit. Nothing runs while you're reading unless something is added to the page, by Webtoons or by another userscript.
+There are no scroll handlers and no endless animations (the Like flame flickers only while you point at it). Nothing runs while you're reading unless something is added to the page, by Webtoons or by another userscript.
 
 The theme was tuned so pages open with much less extra work than before; for example, the browser no longer restyles the whole page each time a comment, menu or popup appears.
 Measured in Chrome with the theme on, the browser's styling work while a page loads went down by about 50–85 % (home 124 → 21 ms, reader 199 → 61 ms), an idle Originals page no longer restyles itself 60 times a second, and scrolling the reader takes about half the drawing work.

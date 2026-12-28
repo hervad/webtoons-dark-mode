@@ -2,7 +2,7 @@
 
 ## What this project is
 
-- `webtoons-dark-mode.user.js` is a single-file userscript, about 11,400 lines, mostly CSS in template literals. It applies a targeted dark theme to `www.webtoons.com`.
+- `webtoons-dark-mode.user.js` is a single-file userscript, about 11,900 lines, mostly CSS in template literals. It applies a targeted dark theme to `www.webtoons.com`.
 - There is no build step: the file ships as is through `@updateURL` (GitHub raw) and through Greasy Fork.
 - **Managers:**
   - Tampermonkey, Violentmonkey and ScriptCat use the sync `GM_*` API.
@@ -55,7 +55,8 @@
 - **`episodeKey`** (the **← / → episode keys** setting, `KEY_ARROWS`, **on by default**, the user's call, December 2026; a stored "off" stays; menu only): the first branch of `handleKey`. On `/viewer` pages of both sites, a bare ← / → clicks the site's own `a._prevEpisode` / `a._nextEpisode` (both sites use these classes; a disabled end is a `<span>`, so nothing happens). Never with a modifier (Alt+← is Back), never while typing or inside a widget that uses the arrows itself (`OWN_ARROWS`: fields, media, menus, tab lists, the emoji picker), once per press. It reads `composedPath()`, not `e.target`: in a shadow root the target is only the host, so ← / → in the emoji picker's search left the page and lost the comment. It works with the theme on or off, like the dim. Checked by `key-checks.mjs` / `reader-checks.mjs keys`.
 - **`routeBodyClass()` / `syncBodyClasses()`:** set `body.wt-viewer` (`…/viewer`), `wt-detail` (`…/list?title_no=`) or `wt-home` (`/<lang>/`, originals, genres, ranking, search) from the URL before first paint, on www only; a DOM check at DOMContentLoaded corrects them.
 - **`tuneContestBanners()`:** marks light `.contest_banner` creatives with `data-wt-light`.
-- **Click fixes listener:** one capture-phase `click` listener, active only while the theme is on. Reader toolbar: a click on `#toolbar ._btnOpenEpisodeList` while `#topEpisodeList.unfd` (open) clicks the site's own `._btnCloseEpisodeList` instead (the site binds `#N` to open only; the theme's ▾ promises a toggle). /canvas sort: a click on `.sort_area._sorting .sort_box a[data-sort]` loads the URL with `sortOrder=<data-sort>` and drops `page`. The site ignores option clicks while its own menu is closed.
+- **Category rows** (`tagCategoryRow()`, `setCategoryRow()`, `closeCategoryRow()`): rows of categories that don't fit get `data-wt-more` on `.snb_inner`; the site's own › button (`._snbNext`, its name kept) becomes the ▾ that toggles `data-wt-open`. Closing restores the row's sideways scroll, which opening resets. Esc is a branch of `handleKey`; clicks are in the click fixes listener.
+- **Click fixes listener:** one capture-phase `click` listener, active only while the theme is on. Category rows: the ▾ opens / closes, a click elsewhere closes. Reader toolbar: a click on `#toolbar ._btnOpenEpisodeList` while `#topEpisodeList.unfd` (open) clicks the site's own `._btnCloseEpisodeList` instead (the site binds `#N` to open only; the theme's caret promises a toggle). /canvas sort: a click on `.sort_area._sorting .sort_box a[data-sort]` loads the URL with `sortOrder=<data-sort>` and drops `page`. The site ignores option clicks while its own menu is closed.
 - **`clampSynopsis()`:** clamps a synopsis longer than 9 lines (the tile's padding not counted) and adds a `hidden` `button.wt-summary-toggle` whose `aria-label` is in the page's language (`SYNOPSIS_LABEL`).
 - **DOM-pass helpers:**
 
@@ -69,14 +70,15 @@
   | `tagPatronAmount()` | Sets `data-wt-zero` on a "$0" amount. |
   | `trimBioCut()` | Community app only: drops the half word a folded creator bio was cut on (react-lines-ellipsis cuts letter by letter), keeping the original in `bioCuts`. |
   | `darkenEmojiPickers()` | Puts `EMOJI_NAV_CSS` into each emoji picker's shadow root. |
-  | `addEpisodeNav()` | Once parsing is done: inserts `#wtEpisodeNav.wt-ep-nav` (previous / next episode cards) before the end card (`.viewer_info_area`), `hidden`, from the toolbar's links and the strip's titles. |
+  | `addEpisodeNav()` | Once parsing is done: inserts `#wtEpisodeNav.wt-ep-nav` (previous / next episode cards) before the end card (`.viewer_info_area`), `hidden`, from the toolbar's links (address and translated name; no episode title). |
+  | `moveCreatorNote()` | Once parsing is done: moves the creator card from the comments to just before the end card, into a `.comment_area.wt-creator` of its own (the site's rules and ours for it start with `.comment_area`). `restoreCreatorNote()` puts it back. |
   | `tagWeekdays()` | Stamps the full weekday name (`data-wt-day`) on Originals' tabs, from `Intl.DateTimeFormat` in the page's language. The Thai edition says `lang="th_TH"`, which Intl rejects by throwing: the tag is normalised, and an unusable one keeps the short names. |
   | `tagSeriesCount()` | Originals / Categories: copies the series count onto the selected tab (a `hidden` span only theme CSS shows) and marks the original `data-wt-moved`, which hides it visually. |
   | `tagEpisodeStrip()` | Once per strip, after parsing (the list is still growing before): stamps the reading progress on `#bottomEpisodeList` and `#topEpisodeList`, `data-wt-pos` ("97 / 408": the `a.on` item's place in the list / the `<li>` count; the same number as the site's `#N`) and `data-wt-progress` (0–20, the bar in 5 % steps). On `#bottomEpisodeList` only, it also copies the series title from `#toolbar .subj_info .subj` into `data-wt-series` (the site's own text, in the page's language). |
   | `darkenConsentBanner()` | Puts `CONSENT_CSS` into the consentmanager.net cookie banner's open shadow root (`#cmpwrapper`); both screens (welcome, Cookie Settings). Colours only: Reject stays the quiet button and Accept / Save the strong one, as on the light banner. |
 
 - **`domPass()`:** runs the helpers above plus `tuneContestBanners()`, and `clampSynopsis()` once parsing is done, only while `themeActive()`. One MutationObserver on `<html>` from document-start drives it at most once per frame (rAF), skipping records about the preloader bubble; it runs again at DOMContentLoaded.
-- **`undoDomTweaks()`:** removes the added `g_*` classes and the emoji style, and restores trimmed bio text. The leftover `data-wt-*` attributes and the hidden button have no effect without the theme.
+- **`undoDomTweaks()`:** removes the added `g_*` classes and the emoji style, restores trimmed bio text, closes the category row and puts the creator card back. The leftover `data-wt-*` attributes and the hidden button have no effect without the theme.
 
 **There is no SPA handling.** Every www route change, including episode links, is a full page load. `scheduleSpa`, `_navGen`, `onSpaNav` and the history / navigation hooks were deleted; don't re-add them.
 
@@ -99,6 +101,7 @@
 - **No global inversion.** The theme never filters comic panels; only the optional dim does.
 - **The generic rules box everything.** `button, .btn, input[type=button|submit]`, inputs, `a` / `a:hover` (`--wt-link` blue) and `h1–h6, p, label, em, strong, …` (`--wt-text`) all apply site-wide, so a component with its own look must reset them. Button-like anchors are already excluded from the `a:hover` blue.
 - **Never override site-wide timing** (`* { transition-duration }`), not even for reduced motion. The reader's episode-strip thumbnails lazy-load from JS that waits for the site's transitions.
+- **Centre icons on the capitals, not the line** (the user's call, December 2026): capitals sit 0.5–2 px below the middle of their line, more with larger text, so a flex-centred icon looks too high. Nudge it with `margin-top` and measure (within 0.75 px).
 - **Draw chevrons:** a rotated 6–7 px box with `border-top` + `border-right`, or a `--wt-ico-chevron-*` mask. Text glyphs never centre in a pill; none are left (`.lk_more .ico_arr::after`, the last one, is a border chevron now).
 - **Site sprites live on `::before` / `::after`** (pager arrows, verified badges, rank digits). Reusing such a pseudo-element means resetting `background`, `width`, `height` and `margin`.
 - **`:visited` can only change colours.** A read / unread difference must be a colour of something present on every row.
@@ -137,7 +140,7 @@ Before the October 2026 audit, every DOM change restyled the whole document (rea
   - Primary buttons are the **key**: white text on `--wt-key` (`#157f45 → #0f6a39`), hover `--wt-key-hover` (`#18874b → #127843`), edge `--wt-key-edge`.
   - White must be at least 4.5:1 on every stop (B5). No `brightness()` on key hovers.
   - Never black text on bright green (the user rejected it).
-  - Selected items (sub-nav tabs, the pager's current page, sort switches, home tabs) are the **key** too: white text on `--wt-key` with a `--wt-key-edge` ring, no glow (the user's call, December 2026: green text on a green tint was hard to read). The tint with `--wt-accent-soft` text stays for hovers and states such as Subscribed.
+  - Selected items (sub-nav tabs, the pager's current page, sort switches, home tabs) are the **key** too: white text on `--wt-key` with a `--wt-key-edge` ring, no glow (the user's call, December 2026: green text on a green tint was hard to read). The main menu's current page too. The tint with `--wt-accent-soft` text stays for hovers and states such as Subscribed.
 - **Amber** (`#ffc233`; text on amber `#fff1d0`, hover `#ffd666`) means "heads up": NOTE, age-rating notes, the NOTICE chip, hiatus, TOP comments, the CANVAS reader age strip. Keep it off actions, except the user's picks: the profile Follow key, Redeem Free Coins and the comment send icon.
 - **Coral** is Patreon. The **orange flame** (`#ff6a24`, core `#ffd25e`) is likes. **Red** is destructive or a downvote.
 - **`::selection`** is blue `rgba(84,140,230,.5)` with white text (the user's call).
@@ -206,18 +209,17 @@ Each rule's comment holds its full spec. These are the constraints a session mus
 ### Header and sub-nav
 
 - **Selected menu item:** `#header .lnb a[aria-current="true"]`. The old `.gnb .on` never fires, and `.gnb` is the mobile list.
-  - White text and a 3 px green line close under the word, as wide as it (the user's call, December 2026; it replaced the neon sign). It is the link's `::after` at `bottom: 3px`; on the header's bottom edge it looked detached. No glow, no animation.
-  - Its text is in an `<h1>`, so keep `#header .lnb a[aria-current="true"] h1 { color; font-size: inherit; font-weight: inherit }`.
+  - The solid green key with white text and icon (the user's call, December 2026; it replaced the green line, which replaced the neon sign). No glow, no animation.
+  - Its text is in an `<h1>`, so keep `#header .lnb a[aria-current="true"] h1 { color; font-size; font-weight: inherit }`.
 - **Header rhythm:**
-  - Every control is 40 px on one centre line, in one face (system-ui, little tracking). DASHBOARD is set in sentence case (`lowercase` + `::first-letter`, which needs a block box, so it is `inline-block`, not flex).
-  - The menu is 17 px / 700 and the right-hand links 14 px / 600: one step apart, never equal. Idle items are `--wt-text-dim`.
-  - Hover is a light pill with white text.
-- **Header right side:**
-  - DASHBOARD, `#btnLogin` / `#btnLoginInfo` and search are one glass set, after a 20 px divider (the `.util_cont` background).
-  - Style `#btnLogin`, never `.link_login`, which the logged-in `#btnLoginInfo` shares.
-  - Both buttons need the `[style*="none"]` guard.
-  - `#btnLoginInfo` is not uppercased (it shows the user's name). Its menu `#layerMy` is the dark menu panel, with Logout under a hairline.
-  - Link hover needs the `#header .header_right .link_menu` prefix.
+  - One centre line, one face (system-ui), 48 px tiles on both sides. Hover is a light tile with white text.
+  - The menu is 19 px / 700 `--wt-text` with a 20 px `--wt-accent-soft` icon (the user's call: 17 px grey text looked flat, dead and small). Icons are masks picked by the link's `href`, so they work in every language.
+  - The bar has a static green radial light behind the logo and a green hairline at its foot; `.lnb` stays transparent.
+  - **Room:** the content is at most 1400 px wide. es has no menu icons and fr tighter tiles; es and fr have no icons on the right; under 1440 px both sides drop them. The account name is capped (158 px; es / fr 148, narrow 140). After a size change, check all seven languages with a long name: English logged in is the tightest (39 px between the groups).
+- **Header right side** (the user's call, December 2026: the same style as the left, after pills and outlines looked like another site):
+  - Shop, creators, dashboard, `#btnLogin` / `#btnLoginInfo` and search are one shared rule: tiles one size smaller (15 px / 600), a green icon in the left padding (`::before`), no box, no divider. `inline-block`, because a flex box can't end its own text in "…".
+  - Style `#btnLogin`, never `.link_login`, which the logged-in `#btnLoginInfo` shares. Both need the `[style*="none"]` guard. `#btnLoginInfo` is not uppercased (it shows the user's name).
+  - **Account menu** `#layerMy`: opens under the name, on hover. The site closes it as soon as the pointer is on neither, so its `::before` bridges the 6 px gap; keep it. The site never sets `aria-expanded` back to false, so "open" is `.ly_loginbox.on`. Row icons go by `href`, Logout is under a hairline.
 - **Sub-nav:**
   - The separator is `.snb_wrap::after` (`z-index: 10`), not `border-bottom`: `.snb_inner` paints over the parent's border.
   - Tab hover is a pill on `.snb_tab::before` (`inset: 12px -12px`, `z-index: -1`, the tab `isolation: isolate`).
@@ -226,7 +228,7 @@ Each rule's comment holds its full spec. These are the constraints a session mus
   - The selected tab carries the list's series count (`.wt-tab-count`, from `tagSeriesCount()`) in a dark badge of its own (`rgba(0,0,0,.35)`, white digits), so it doesn't read as part of the name (the user's call).
   - Colour rules start `.snb_item .snb_tab`: `a:visited` outranks a single class, which turned opened tabs white.
   - Never `font-size: inherit` on the active tab: its `<li>` is 12 px.
-  - The scroll arrows (`.snb_wrap .snb_inner .btn_snb_*`) centre their 34 px disc from the midpoint (the button is narrower than the disc), and the site toggles their `display`.
+  - **A category row that doesn't fit opens** (the user's call, instead of the ‹ › slider): `[data-wt-more]` shows one ▾ button at the row's end; `[data-wt-open]` lays every category out in 5 columns over the page. The list is absolute, so the page never moves. Both site arrows are hidden otherwise.
 
 ### Search, notice, footer, banners
 
@@ -257,17 +259,21 @@ Each rule's comment holds its full spec. These are the constraints a session mus
 - **Two DOM families** need parallel rules: home is `.discover_*`; genre lists are `.challenge_cont_area > .challenge_lst > ul > li > a.challenge_item`.
 - **List layout:** 800 px grid card + 24 px gutter + 296 px rail; the banner, Top CANVAS and Up & Coming are the rail's width, **16 px apart** (B8; `.aside.challenge .ranking_lst.viewer { gap: 16px }`). `.challenge_cont_area` needs `box-sizing: border-box` (or the rail drops below) and `overflow: visible` down the list; `.ban_area` needs `aspect-ratio: 1` (its image is absolute).
 - **Covers:** `.img_area` is the rounded, clipped box, never the anchor (that clipped the text). Hover is darken + green title, as on every listing page; a zoom + ring was rejected.
-- **Sort switch, one look for three markups** (the user's call, December 2026): `.section_header .sort_area` (listing pages), `.detail_sort_area .sort_area` (a series' episodes) and `.sort_area._sorting .sort_box` (/canvas lists). It fills its row in equal 40 px options (the user's call: a compact one left the row empty), the green key with white text on the current one and bright `--wt-text` 15 px on the others (the user's call: dim grey was hard to read); on a series page "N Episodes" is a 20 px section heading with the green bar on its own row above (the user's call: beside the buttons it looked out of place); edit the shared "Sort switch" rules. On /canvas it is the site's dropdown shown open (option `<ul>` always shown, trigger hidden) and the JS listener navigates; its resets stay in the CANVAS block. Scope it with `._sorting` so the `._filterArea` dropdown keeps its rules.
+- **Sort switch, one look for three markups** (the user's call, December 2026): `.section_header .sort_area` (listing pages), `.detail_sort_area .sort_area` (a series' episodes) and `.sort_area._sorting .sort_box` (/canvas lists). It fills its row in equal 40 px options (the user's call: a compact one left the row empty), the green key with white text on the current one and bright `--wt-text` 15 px on the others (the user's call: dim grey was hard to read); on a series page `.detail_sort_area` itself is the frame, and "N Episodes" (17 px, green bar) and the two options are its three equal parts (the user's call: a heading on its own row left the row empty, beside a separate switch it looked out of place); edit the shared "Sort switch" rules. On /canvas it is the site's dropdown shown open (option `<ul>` always shown, trigger hidden) and the JS listener navigates; its resets stay in the CANVAS block. Scope it with `._sorting` so the `._filterArea` dropdown keeps its rules.
 - **Genre labels** on lists and the rail get their `g_*` class from `tagGenreLabels()`.
 - **Home:** `.discover_lst` is a 6-column grid; Popular By Category hides the other genres inline, so it needs the `[style*="none"]` guard. The cards grow outward (−24 px side margins) so the site's tiles keep their place, 24 px apart.
-- **"Recommended series":** never change the 1130 px `.discover_spot_rolling` width (the flicking JS pages by it). Prev / dots / next (`.paging`) are one capsule on the header row (the user's request). Hover only darkens the cover: no ring (a white ring read as one more line; the user's call). Its heading keeps the green bar like every section heading (the user's call); the current page dot is white.
+- **"Recommended series":** never change the 1130 px `.discover_spot_rolling` width (the flicking JS pages by it). Prev / dots / next are the shared carousel capsule (below). Hover only darkens the cover: no ring (a white ring read as one more line; the user's call). Its heading keeps the green bar like every section heading (the user's call); the current page dot is white.
+- **Carousel capsule** (one shared block, the user's call, December 2026): `.discover_spot .paging`, `.challenge_spot_inner .paging` (reader round-up) and the home page's `.carousel_wrap .carousel_paging`. ‹ | dots | › on the title row, 40 px tall, 88 × 38 px segments like the reader's pagers, neutral hover, white current dot.
+  - **Home:** placed from `.main_section` (`.carousel_wrap` is `static`), since a tab row can sit between title and covers. `.section_header` keeps 190 px free for it, only while an arrow is shown.
+  - **Home, ends:** the site hides an arrow with inline `display: none`. We show its chevron dimmed, but the button stays `visibility: hidden`: a focusable one made the site's carousel throw on Enter. Both hidden: no capsule.
 - **Cover chips:** `.badge_discover` is a solid `#14171b` chip. The status sprites beside it (`.discover_badge_area > [class^="txt_ico"]`: END, hiatus) are white discs, inverted to dark (`invert(.9) hue-rotate(180deg)`, then `brightness(1.7) saturate(1.6) contrast(1.15)` so END reads bright green: the user's call; the profile's END badges use the same chain). `.badge_new*` gets the gold filter chain (`brightness(.62)` → sepia → saturate, no hue step) with a trailing `drop-shadow()`, since a box-shadow would be filtered. `.badge_up*` must **not** be filtered.
-- **Weekly round-up** (`#_challengeRoundUp`, in the reader): never change the 1032 px `.challenge_spot_rolling`, 188 px tiles or 23 px gaps (the carousel relies on them). The card is `.challenge_spot_inner` (1200 px, 84 px side padding); the viewport clips, so hover rings are inset.
+- **Weekly round-up** (`#_challengeRoundUp`, in the reader): never change the 1032 px `.challenge_spot_rolling`, 188 px tiles or 23 px gaps (the carousel relies on them). Its pager is the shared carousel capsule (see /canvas), 82 px in, at the last cover's edge. The card is `.challenge_spot_inner` (1200 px, 84 px side padding); the viewport clips, so hover rings are inset.
 
 ### Ranking cards (reader sidebar + /canvas rail)
 
 - **One component** for Trending & Popular, Top Originals, Top CANVAS and Up & Coming: `.ranking_lst.viewer > .lst_area`, styled only in the "Ranking sidebar cards" block. **No id-scoped rules** (`#challengeGenreRanking`, …): they made Top CANVAS differ from Up & Coming (B7). Never wrap a card in JS elements.
 - **Green bar:** every card's heading has it (`.ranking_lst.viewer > .lst_area > .title_area h2::before`, one rule for the reader and the rail; the user's call). COMMENTS has none.
+- **Genre menu** (`._filterArea ._filterLayer`, the user's call, December 2026): a grid with every genre visible, 3 columns / 460 px in the reader, 2 / 264 px in the rail, never a scrollbar. Dots come from `._filterItem[data-filter]` (`--wt-g`, the `.g_*` colours; an unknown value is grey); the current one is the key. Sentence case by `lowercase` + `::first-letter`, so the links stay `display: block`. Only `.on` may set `display`: the site opens the menu with that class. The history page's `.sort_box` keeps the plain list.
 - **Header:** the link is stretched over the h2 (`z-index: 1`). /canvas headers are a `<span>`: no pointer, no hover cue, and no `.ico_arr1` chevron (it promised a link; hiding it also makes room for the green bar and a long genre pill such as SUPERNATURAL in the 262 px header).
 - **Rail rows** (all `.aside.challenge`-prefixed): the episode list's tiles (`.025` surface, 6 px apart, `.055` + green hairline on hover); the rank is the reader's solid `#14171b` badge on the 60 px cover's corner (`.num_area` absolute in the `position: relative` link); titles clamp to 2 lines.
 - **Reader:** `#_bottomDisplay > .aside.viewer` (`order: -1`) puts the cards in a row above the comments, each a 5-column grid of covers with solid `#14171b` rank badges; `.ranking_lst.viewer` gets `width: 100%`. Every horizontal rule is prefixed `.aside.viewer`, so the rail stays vertical.
@@ -314,14 +320,15 @@ Each rule's comment holds its full spec. These are the constraints a session mus
   - `width: fit-content; margin: 0 auto` puts the shadow at the image edge.
   - `font-size: 0; line-height: 0` on the container plus `display: block` on `img._images` remove the gaps between panels.
   - Only `.viewer_lst` needs `overflow: visible`.
+- **Toolbar columns** (the user's call, December 2026): full-width bar, contents in the 1200 px column (`max(16px, 50% - 600px)` on `.info` and `.right_area`); `.info` is 430 px, clear of the centred capsule. Only the series name (`.subj`) is a 40 px glass button (‹, 16 px bold) back to the series page; the episode name stands beside it as plain text, at most 55 % of the room (the user's call: inside the button it was unclear where a click leads). Both end in "…".
 - **Toolbar:** `.tool_area` is 10000 (needs the `#container` fix); its icons are 36 px mask discs; `.paginate.v2` (prev / #N / next) is excluded from the page pager.
-- **Episode navigator (`.paginate.v2`):** one segmented capsule "‹ | #N ▾ | ›" (the user's call, October 2026, after pager / menu-button research). The container spans the 1400 px toolbar, so the capsule is `width: max-content`, 40 px tall (5 px down to centre it in the 51 px bar). Segments are wide so nobody has to aim (the user's call): arrows 88 × 38 px, `#N` at least 96 px, 20 px bold, `user-select: none` (each click selected the number). A second click on `#N` closes the list (the click fixes listener), and the ▾ turns up while it's open (`.paginate.v2:has(~ #topEpisodeList.unfd)`). The site's own margin on `#N` is reset (it put #N 6 px low; no `translateY` nudge). Chevrons are masks. Hover is a neutral tint, never green. The focus ring is inset (−3 px). A disabled end is `span.pg_prev.dim`, dimmed in place. Mobile's pager is plain `.paginate`, untouched. The CANVAS `.age_text` band is amber: change only its colours, the viewer's top padding is sized for it.
-- **Previous / next episode cards (`.wt-ep-nav`):** two 84 px links, 800 px wide together like the comic and the end card, between the two (the user's call, December 2026: the strip's ‹ › only page its covers). The arrow is a bare 44 px chevron (`::after`) at the outer edge, the text (14 / 22 px) centred in the rest (the user's call: a chevron in a circle read as a button inside the button). Next is the green key, previous is glass; a lone card takes the full width. Labels are the site's own link `title`s. No cover images, no prefetch. Only `.wt-ep-nav[hidden] { display: flex }` shows it.
+- **Episode navigator (`.paginate.v2`):** one segmented capsule "‹ | #N | ›" with a wide flat caret under the number (the user's call, October 2026, after pager / menu-button research). The container spans the 1400 px toolbar, so the capsule is `width: max-content`, 40 px tall (5 px down to centre it in the 51 px bar). Segments are wide so nobody has to aim (the user's call): arrows 88 × 38 px, `#N` at least 96 px, 20 px bold, `user-select: none` (each click selected the number). A second click on `#N` closes the list (the click fixes listener), and the caret turns up while it's open (`.paginate.v2:has(~ #topEpisodeList.unfd)`). The caret (`--wt-ico-caret-flat`, 22 × 7 px) sits under the number (the user's call: a small one beside it went unnoticed); the two are centred as one group on the middle line of ‹ ›. ‹ and › sit 2 px inwards in every capsule, since the round ends made them look pushed out. The site's own margin on `#N` is reset (it put #N 6 px low; no `translateY` nudge). Chevrons are masks. Hover is a neutral tint, never green. The focus ring is inset (−3 px). A disabled end is `span.pg_prev.dim`, dimmed in place. Mobile's pager is plain `.paginate`, untouched. The CANVAS `.age_text` band is amber: change only its colours, the viewer's top padding is sized for it.
+- **Previous / next episode cards (`.wt-ep-nav`):** two 84 px links, 800 px wide together like the comic and the end card, between the two (the user's call, December 2026: the strip's ‹ › only page its covers). The arrow is a bare 44 px chevron (`::after`) at the outer edge, the label (22 px, as the site writes it) centred in the rest (the user's call: a chevron in a circle read as a button inside the button). Next is the green key, previous is glass; a lone card takes the full width. Labels are the site's own link `title`s. No episode title (the user's call), no cover images, no prefetch. Only `.wt-ep-nav[hidden] { display: flex }` shows it.
 - **After the comic:** one block, declared after the generic WCC rules so it wins by source order. The end card (`.viewer_info_area`) is 800 px; the episode strip and `.induce_app_area` are 1200 px, on the comments grid.
 - **End card:** Like and Subscribe are equal 60 px keys. Liked is `.lnk_like.bx:is([aria-pressed="true"], :has(> .ico_like2.on))` (the site marks it with `.on` on the flame): solid `#c2410c → #9a3412`, white text, a flame burst.
 - **Share icons** (`.spi_area a[class^="ico_"]`): masks, with the per-network `--wt-share` / `--wt-brand` variables set unscoped. The end card, the series header and the toolbar all use them.
 - **Report** (`.report_area .lk_report`, CANVAS only): pinned into the end card's corner (`right: calc(50% - 400px + 20px)`), `width: auto; white-space: nowrap` (the site fixes 78 px), `z-index: 60` (the share row is 50).
-- **Patreon card** (`#_viewerBox > .viewer_patron_area`): coral. `data-wt-zero` hides "$0".
+- **Patreon card** (`#_viewerBox > .viewer_patron_area`): one row (the user's call): a coral badge, the bold sentence with the figures in grey under its start, a solid button in `#c9441f` (white 4.85:1; the brand coral fails). `data-wt-zero` hides "$0".
 - **Episode strip (`#bottomEpisodeList`):**
   - **Look:** the /canvas "Recommended series" card (the user's pick, October 2026): a header row with the series title behind the green section bar (`::before` with `attr(data-wt-series)`, from `tagEpisodeStrip()`; the bar is its background in a 14 px left padding), the reading progress (`::after`: a 120 px light-grey bar in its left padding, then `attr(data-wt-pos)`; 20 px left of the capsule), a pager capsule opposite, then 9 covers (118 × 111 px; the thumbnails are 160 × 151) with the title over a dark foot. Hover only darkens the cover (no ring of any colour, the user's call; keyboard focus keeps a light ring on `.mask`, since the viewport clips an outline); the current episode has a green ring with a glow and a ▶ badge in the top corner. Inside the strip **green marks only the current episode** (the user's call): no green hover ring or progress fill. The green title bar stays: section headings keep their bar (the user's call).
   - **The carousel's rules** (`viewer-*.js`): it measures the first `<li>`'s `outerWidth` once, at start, and pages by exactly 9 (`_nItemPerPage`), setting the `<ul>`'s inline `left` / `width`.
@@ -332,9 +339,9 @@ Each rule's comment holds its full spec. These are the constraints a session mus
     - Fewer than 9 episodes are centred; `ul:has(> li:nth-child(9))` restores start alignment, so paging stays exact.
   - **Titles** are clamped to 3 lines of 17 px (tighter clipped g, y and p) by an offset (`bottom: 8px`), not padding: `overflow` clips at the padding edge, so a fourth line showed through bottom padding. The header's green bar sits 2 px low, centred on the capitals (1 px on the ranking cards).
   - **Arrows:** the toolbar navigator's capsule on the header row (88 × 38 px segments); a `.off` side is dimmed in place; with both `.off` the capsule is hidden.
-- **Toolbar dropdown strip (`#topEpisodeList`):** the same strip as under the comic (the user's call): every tile, header and pager rule is `:is(#bottomEpisodeList, #topEpisodeList)`; only the container differs (the card under the comic; a full-width panel on the toolbar's surface here). Both use the same carousel code and the same 1148 / 1074 px geometry, so the header is placed from the centre (`left: calc(50% - 571px)`). Its header has no series title (the toolbar right above shows it; the user's call), only the progress, at the title's place. The bar's fill comes from 21 `[data-wt-progress="N"] { --wt-p }` rules: an exact fill would need an inline style. The ︿ tab (`#toolbar ._btnCloseEpisodeList`) is hidden: `#N` toggles the list, and the click fixes listener still clicks the hidden tab to close it.
+- **Toolbar dropdown strip (`#topEpisodeList`):** the same strip as under the comic (the user's call): every tile, header and pager rule is `:is(#bottomEpisodeList, #topEpisodeList)`; only the container differs (the card under the comic; a full-width panel on the toolbar's surface here). Both use the same carousel code and the same 1148 / 1074 px geometry, so the header is placed from the centre (`left: calc(50% - 571px)`). Its header has no series title (the toolbar right above shows it; the user's call), only the progress, at the title's place: the figures, then an 833 px bar up to the capsule (the user's call). The fill is at least 8 px in both strips. The bar's fill comes from 21 `[data-wt-progress="N"] { --wt-p }` rules: an exact fill would need an inline style. The ︿ tab (`#toolbar ._btnCloseEpisodeList`) is hidden: `#N` toggles the list, and the click fixes listener still clicks the hidden tab to close it.
 - **App banner (`.induce_app_area`):** don't clip `.img_area`, because the `.preview` badge hangs off its edge. The QR code keeps a white tile so it stays scannable.
-- **Creator card (`.creator_note`):** a grid with `.author_area { display: contents }`; `--wt-avatar-none` without a `.profile`; one linked creator stretches the link's `::before` over the card (its `::after` is the verified sprite).
+- **Creator card (`.creator_note`):** right under the previous / next buttons, before the end card (the user's call; `moveCreatorNote()`). Centred, 800 px like the comic: an 88 px avatar, the eyebrow, a 26 px name, then the note as plain text under a hairline (no inner box, the user's call), as wide as its text: a short note is centred, a long one reads from the left. A one-column grid with `.author_area { display: contents }`; `--wt-avatar-none` without a `.profile`; one linked creator stretches the link's `::before` over the card (its `::after` is the verified sprite).
 
 ### Comments (WCC)
 
@@ -519,21 +526,23 @@ There is no automated suite. Check the pages a change touches, logged out unless
 ### Header and listing pages
 
 - [ ] Header:
-  - the active item is white with a green line close under the word, as wide as it;
-  - every control is 40 px on one line;
-  - WEBTOON SHOP / CREATORS hover.
+  - four large items with green icons, the active one the solid green key with white text and icon; a soft green light behind the logo;
+  - on the right the same tiles, smaller: shop, creators, dashboard, Log In or the name with a caret, search; icons level with the capitals;
+  - no overlap in any language with a long account name.
+- [ ] Logged in: hovering the name opens the menu under it, with icons, and it stays open on the way down.
 - [ ] Logged in: no LOG IN beside the name and no LOG IN flash, also after reading an episode. Logged out: LOG IN shows.
-- [ ] Sub-nav: one continuous separator, weekdays (full names, Completed behind a divider with a tick) and rankings in equal tabs over the covers' width, one grey for opened and unopened tabs, the selected tab on a solid green pill with white text and the series count in a dark badge (also as the first and last tab of a scrolling row), a pill hover, centred scroll-arrow chevrons.
+- [ ] Sub-nav: one continuous separator, weekdays (full names, Completed behind a divider with a tick) and rankings in equal tabs over the covers' width, one grey for opened and unopened tabs, the selected tab on a solid green pill with white text and the series count in a dark badge (also as the first and last tab of a scrolling row), a pill hover. A long category row (/canvas, Categories): ▾ opens every category over the page, ▴, a click outside or Esc closes it, and the page doesn't move.
 - [ ] Search is one panel with a visible × and no gap after a bold match. NOTICE is an amber chip. Footer social buttons turn brand-coloured.
 - [ ] Home / /originals:
   - cards darken and the title turns green on hover, with no lift;
+  - each carousel has a ‹ › capsule on its title row, right of View all, dimmed at either end;
   - green counts, coloured genres;
   - /originals has a full-width sort switch; /rankings shows ranks 1–30 with green up and blue down arrows.
 - [ ] Pager: 36 px glass pills with bright digits, centred chevrons, and the current page keeps its solid green pill and white digit on hover.
 
 ### /canvas checks
 
-- [ ] Home: three matching cards 24 px apart. Recommended series has its ‹ • › capsule on the title row; a hovered cover only darkens (no ring); the heading has its green bar; the page dot is white. 6-column tiles; END / hiatus badges on covers are dark discs (also on the lists). A category click shows one row; "more" is a pill with a chevron, green on hover.
+- [ ] Home: three matching cards 24 px apart. Recommended series has its wide ‹ • › capsule on the title row (so does the reader's Weekly round-up); a hovered cover only darkens (no ring); the heading has its green bar; the page dot is white. 6-column tiles; END / hiatus badges on covers are dark discs (also on the lists). A category click shows one row; "more" is a pill with a chevron, green on hover.
 - [ ] List: the sort switch re-sorts from page 1; 4 columns with no clipped border. The rail (296 px) has identical cards 16 px apart, the filter panel covers the rank numbers, and the headers have a green bar, no pointer and no chevron. Rows are faint tiles with the rank on the cover's corner and 2-line titles; a long genre (SUPERNATURAL) leaves "Top CANVAS" whole.
 
 ### Series page checks
@@ -542,7 +551,7 @@ There is no automated suite. Check the pages a change touches, logged out unless
 - [ ] Sidebar:
   - it stays beside the list;
   - the synopsis and the QR code sit on raised tiles; a long synopsis is clamped with a full-width toggle at the tile's foot (and theme off shows it in full, with no button);
-  - Originals: the read button and Subscribe fill the card, Subscribed is a green tint with a tick; the episode list has the count as a heading with the green bar, and the full-width sort switch under it;
+  - Originals: the read button and Subscribe fill the card, Subscribed is a green tint with a tick; the episode count (green bar) and the two sort options are one full-width bar in three equal parts;
   - CANVAS: with Continue reading, First episode is an outline;
   - Patreon is coral;
   - no empty amber box (Crow Time) and no "$0" (Spicy Mints).
@@ -556,18 +565,19 @@ There is no automated suite. Check the pages a change touches, logged out unless
 ### Reader checks
 
 - [ ] Strip: one card with rounded outer corners and one soft shadow, no seams, colours unchanged. Edge shading only in the empty margins.
-- [ ] Toolbar icons at full brightness, matching discs. End card: equal 60 px keys; Liked is deep orange with a flame burst; Report is fully clickable in the corner.
-- [ ] Toolbar navigator: one centred capsule ‹ | #N ▾ | › with wide segments and a big #N, chevrons centred, a grey hover; on episode 1 the ‹ is dimmed in place. #N opens the dropdown strip (the same card look: titles on covers, a capsule pager, no ︿ tab) and the ▾ turns up; a second click on #N closes it; clicking never selects the number.
+- [ ] Toolbar: logo, series button (‹ and the series; only it opens the series page), the episode name as plain text and share discs in the 1200 px column, also on a wide screen; icons at full brightness, matching discs. End card: equal 60 px keys; Liked is deep orange with a flame burst; Report is fully clickable in the corner.
+- [ ] Toolbar navigator: one centred capsule ‹ | #N | › with wide segments, a big #N and a wide flat caret under it, all on one middle line, a grey hover; on episode 1 the ‹ is dimmed in place. #N opens the dropdown strip (the same card look: titles on covers, a capsule pager, no ︿ tab) and the caret turns up; a second click on #N closes it; clicking never selects the number.
 - [ ] Episode strip:
-  - a card with the series title behind a green bar, a grey progress bar with "N / total" (N matches the toolbar's #N), and a wide ‹ › capsule opposite; the dropdown shows the progress without the title; 9 covers with titles on them (3 lines at most);
+  - a card with the series title behind a green bar, a grey progress bar with "N / total" (N matches the toolbar's #N), and a wide ‹ › capsule opposite; the dropdown shows the progress without the title, its bar up to the capsule; 9 covers with titles on them (3 lines at most);
   - the current episode has a green ring and a ▶ badge, even as the first tile; hover only darkens a cover (no ring); nothing else in either strip is green;
   - on episode 1 the ‹ is dimmed; a short series is a centred row with no capsule;
   - paging matches the site;
   - thumbnails load.
-- [ ] Rankings: two cards of 5 sharp covers above the comments, each heading behind the green bar; the genre filter re-renders sharp covers. Mature notice (Slack Wyrm): one even dim.
+- [ ] Rankings: two cards of 5 sharp covers above the comments, each heading behind the green bar; the genre menu is a grid of all genres with colour dots, no scrollbar (also on /canvas), and picking one re-renders sharp covers. Creator card: under the previous / next buttons, centred, comic width, the note under a line without a box; a click opens the profile when there is one linked creator. Mature notice (Slack Wyrm): one even dim.
 - [ ] With the Chapter Preloader installed, its bubble is unchanged and nothing flickers.
 - [ ] ← / → episode keys (on by default, menu): they open the previous / next episode; nothing while typing a comment, in the emoji picker's search, or with Alt / Shift held.
-- [ ] Previous / next episode cards between the comic and the end card: right addresses and titles; one full-width card on the first / last episode; a large bare arrow at the outer edge, centred text; gone with the theme off.
+- [ ] Patreon card (Crow Time): badge, sentence with the figures under it, a solid coral button.
+- [ ] Previous / next episode cards between the comic and the creator card: right addresses, only the big label (no episode title); one full-width card on the first / last episode; a large bare arrow at the outer edge, centred text; gone with the theme off.
 
 ### Comments checks
 

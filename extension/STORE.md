@@ -26,7 +26,7 @@ This writes `dist/toonlight-<version>-chrome.zip` (Chrome and Edge), `dist/toonl
 > • Reading: the panels sit on a dark page as one long card, with no seams or white gaps. An optional night dim (Alt+Shift+N) lowers only the panels' brightness.
 > • Comments: WEBTOON's comment section has a dark colour set that the site never switches on. Toonlight turns it on and finishes the job: one calm panel, coloured letter avatars, amber TOP comments, clear reply threads, and dark emoji and GIF pickers.
 > • Series pages: the title sits on the cover art. Unread episodes have a green dot and read ones are muted, so you can see where you stopped at a glance.
-> • Browsing: dark cards for Home, Originals, Rankings and CANVAS, readable genre colours, and the page you're on underlined in green in the menu.
+> • Browsing: dark cards for Home, Originals, Rankings and CANVAS, readable genre colours, and a large, clear main menu with the page you're on in green.
 > • Everywhere else: login, account settings, creator profiles, community feeds, search, pop-ups and the cookie banner.
 > • On phones: the mobile site (m.webtoons.com) is dark from top to bottom in Firefox for Android.
 > • No white flash while pages load. Text meets WCAG AA contrast, keyboard focus is visible, and "reduce motion" is respected.
