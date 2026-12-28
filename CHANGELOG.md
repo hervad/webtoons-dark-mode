@@ -8,6 +8,33 @@ Builds 1.0.17–1.0.34 and 1.0.52–1.0.57 were published without an entry here;
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-28
+
+### Added
+
+- **Reader:** two large buttons right under the comic open the previous and the next episode, each with that episode's title. Before, a mouse reader had to find the current episode among the covers and click the one after it.
+
+### Changed
+
+- **Arrow keys for episodes** (`←` / `→`) are on by default. If you turned them off, they stay off.
+- **Reader:** the Trending & Popular and Top Originals headings have the green bar of the other section headings.
+- **Header:** the menu is calmer. The page you're on is white with a green line under it instead of a neon sign, the other items are grey, and the links and buttons on the right are quieter.
+- **Weekday and ranking tabs** fill the page's width. Days are written in full, and Completed is set apart from them. The selected tab sits on a green-tinted pill and shows how many series the list has.
+- **Sorting** looks the same everywhere: one full-width switch on Originals, Categories, CANVAS lists and a series' episode list. The covers start higher on the page.
+- **Rankings:** the arrow of a series that lost places is blue. The grey one was hard to see.
+- **Reader:** episode and ranking titles show up to three lines instead of two.
+- **Series page:** the flames in the episode list line up in one column.
+
+### Fixed
+
+- **Series page:** Continue reading / Read Episode 1 and Subscribe follow the theme again and fill the card. The site had rebuilt them, so they showed its light design.
+- **Series page:** a series note ("… will return!") shows one megaphone, not two.
+- **Reader:** the covers in Trending & Popular and Top Originals could stay empty. The theme replaced each cover with a sharper one before that one had loaded; now the original stays until the sharper one is there.
+- **Weekday tabs:** days you had already opened were white and the others grey.
+- **Reader:** titles on the episode covers lost the bottoms of letters such as g and y, and headings sat a little below their green bar.
+- **Arrow keys:** `←` / `→` in the emoji picker's search no longer leave the page.
+- **Toonlight, Greasemonkey, Safari:** when the saved dark-mode setting arrives after the page has started, the page's labels now follow it at once.
+
 ## [1.11.3] - 2026-10-11
 
 ### Changed
@@ -1128,7 +1155,8 @@ Not done (intentional):
 - `@noframes` so the script doesn't re-run inside ad iframes.
 - Style injection at `@run-at document-start` to avoid flash of light theme.
 
-[Unreleased]: https://github.com/hervad/webtoons-dark-mode/compare/v1.11.3...HEAD
+[Unreleased]: https://github.com/hervad/webtoons-dark-mode/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/hervad/webtoons-dark-mode/compare/v1.11.3...v1.12.0
 [1.11.3]: https://github.com/hervad/webtoons-dark-mode/compare/v1.11.2...v1.11.3
 [1.11.2]: https://github.com/hervad/webtoons-dark-mode/compare/v1.11.1...v1.11.2
 [1.11.1]: https://github.com/hervad/webtoons-dark-mode/compare/v1.11.0...v1.11.1

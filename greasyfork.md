@@ -22,7 +22,7 @@ Screenshots: [github.com/hervad/webtoons-dark-mode](https://github.com/hervad/we
 
 **Series pages.** The title sits right on the cover art, readable on light and dark covers alike. Every episode is its own row: unread ones have a green dot and the ones you've read are muted, so you can see where you stopped at a glance. Like counts get a little flame, and long synopses fold behind a button.
 
-**Browsing.** The page you're on lights up in the menu like a green neon sign. Home, Originals, Rankings and CANVAS get dark cards, readable genre colours and clear tabs. If you're logged in, your name shows straight away, without a LOG IN button flashing first.
+**Browsing.** The page you're on is underlined in green in the menu. Home, Originals, Rankings and CANVAS get dark cards, readable genre colours and clear tabs. If you're logged in, your name shows straight away, without a LOG IN button flashing first.
 
 **Everything else.** Login and sign-up, account settings, My Comments, subscriptions, creator profiles, community feeds, the CANVAS Creator Dashboard, search, pop-ups, the mature-content notice, the age check and the cookie banner.
 
@@ -57,7 +57,7 @@ The toggles are also in your userscript manager's menu. Each entry says what cli
 
 - **Reader dim** lowers the brightness of the comic panels only. It's off by default, and works whether dark mode is on or off.
 - **Edge shading** darkens the empty margins to the left and right of the page on wide windows. It never covers the page itself. It's on by default.
-- **Arrow keys for episodes:** turn on **← / → for previous / next episode** in the menu, and `←` / `→` open the previous and next episode while you read. It's off by default. The keys are ignored while you type, and with `Alt` or `Shift` held (`Alt + ←` still goes Back).
+- **Changing episodes:** `←` / `→` open the previous and next episode while you read. They're on by default and can be turned off in the menu. Two large previous / next episode buttons sit under the comic. The keys are ignored while you type, and with `Alt` or `Shift` held (`Alt + ←` still goes Back).
 - **Scroll-to-top button:** the button in the episode reader can be hidden from the menu (**Hide scroll-to-top button in reader**; the entry then reads **Show…** to bring it back). It's shown by default. When it's hidden, the `Home` key still jumps to the top.
 
 ## How it works

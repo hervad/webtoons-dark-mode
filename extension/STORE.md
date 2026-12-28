@@ -26,11 +26,11 @@ This writes `dist/toonlight-<version>-chrome.zip` (Chrome and Edge), `dist/toonl
 > • Reading: the panels sit on a dark page as one long card, with no seams or white gaps. An optional night dim (Alt+Shift+N) lowers only the panels' brightness.
 > • Comments: WEBTOON's comment section has a dark colour set that the site never switches on. Toonlight turns it on and finishes the job: one calm panel, coloured letter avatars, amber TOP comments, clear reply threads, and dark emoji and GIF pickers.
 > • Series pages: the title sits on the cover art. Unread episodes have a green dot and read ones are muted, so you can see where you stopped at a glance.
-> • Browsing: dark cards for Home, Originals, Rankings and CANVAS, readable genre colours, and the page you're on lit up in the menu like a neon sign.
+> • Browsing: dark cards for Home, Originals, Rankings and CANVAS, readable genre colours, and the page you're on underlined in green in the menu.
 > • Everywhere else: login, account settings, creator profiles, community feeds, search, pop-ups and the cookie banner.
 > • On phones: the mobile site (m.webtoons.com) is dark from top to bottom in Firefox for Android.
 > • No white flash while pages load. Text meets WCAG AA contrast, keyboard focus is visible, and "reduce motion" is respected.
-> • Turn it on or off with Alt+Shift+T or the toolbar button. Optional: the ← / → keys for the previous / next episode (off until you switch it on in the toolbar popup).
+> • Turn it on or off with Alt+Shift+T or the toolbar button. The ← / → keys open the previous / next episode (you can switch that off in the toolbar popup).
 > • Private and light: no tracking, no data collection, no requests of its own.
 >
 > Toonlight is an independent project and is not affiliated with, endorsed by or sponsored by NAVER WEBTOON. WEBTOON is a trademark of NAVER WEBTOON.
@@ -121,7 +121,7 @@ Captions, where a store asks:
    - Alt+Shift+T turns the theme off and on; the choice is remembered across reloads.
    - Alt+Shift+N dims only the comic panels in the episode reader.
    - In the episode reader (for example https://www.webtoons.com/en/super-hero/unordinary/episode-100/viewer?title_no=679&episode_no=100), the episode list under the comic and the one opened from the episode number in the toolbar show the episodes as covers with a ‹ › pager.
-   - Optional, off by default: in the toolbar popup, turn on "← / → for previous / next episode"; then the ← and → keys open the previous and next episode in the reader. They do nothing while typing in a field.
+   - On by default (toolbar popup: "Turn off ← / → for previous / next episode"): the ← and → keys open the previous and next episode in the reader. They do nothing while typing in a field.
    - The toolbar button opens a popup with the same settings.
 
    The extension only runs on www.webtoons.com and m.webtoons.com. It uses the "storage" permission to save these settings locally, collects no data, loads no remote code and makes no network requests of its own. Source code: https://github.com/hervad/webtoons-dark-mode

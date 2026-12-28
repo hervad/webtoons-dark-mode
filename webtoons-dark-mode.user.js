@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Webtoons Dark Mode
 // @namespace    https://github.com/hervad/webtoons-dark-mode
-// @version      1.11.3
+// @version      1.12.0
 // @description  A hand-made dark theme for WEBTOON (webtoons.com): the comics stay exactly as drawn, and the reader, comments and phone site go dark. Toggle with Alt+Shift+T; night-reading dim with Alt+Shift+N.
 // @author       hervad
 // @match        https://www.webtoons.com/*
@@ -31,7 +31,7 @@
     const KEY_VIGNETTE = 'wt_vignette';
     const KEY_TOP_BTN = 'wt_top_button';
     const KEY_ARROWS = 'wt_arrow_keys';
-    const VERSION = '1.11.3';
+    const VERSION = '1.12.0';
 
     // Log the startup banner as the FIRST runtime statement so that if anything
     // below throws, the console still proves the script loaded and which
@@ -104,7 +104,7 @@
             --wt-cta-arrow:       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h13M13 6l6 6-6 6'/></svg>");
             --wt-ico-chevron-down: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
             --wt-ico-close:       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18' stroke='black' stroke-width='3' stroke-linecap='round'/></svg>");
-            --wt-ico-chevron-right: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>");
+            --wt-ico-chevron-right: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 5l7 7-7 7'/></svg>");
             /* Flame for episode like counts, as two masks (outer flame +
                core) so a read row's :visited rule can recolour both: a
                coloured image can't be changed by :visited. */
@@ -131,7 +131,6 @@
             /* Amber "heads up" badge at the top of the mature-content notice (coloured image). */
             --wt-notice-badge:    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'><circle cx='28' cy='28' r='27' fill='%23ffc233' fill-opacity='.13' stroke='%23ffc233' stroke-opacity='.45' stroke-width='1.5'/><rect x='25.5' y='15' width='5' height='17' rx='2.5' fill='%23ffc233'/><circle cx='28' cy='39.5' r='3' fill='%23ffc233'/></svg>");
             /* Five-petal flower beside the selected top-menu item (coloured image). */
-            --wt-flower:          url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g fill='%2300d564'><circle cx='12' cy='6.2' r='4.2'/><circle cx='17.5' cy='10.2' r='4.2'/><circle cx='15.4' cy='16.7' r='4.2'/><circle cx='8.6' cy='16.7' r='4.2'/><circle cx='6.5' cy='10.2' r='4.2'/></g><circle cx='12' cy='12' r='3' fill='%23eafff2'/></svg>");
         }
     `;
 
@@ -169,7 +168,9 @@
             /* Every selector starts with "html": this block sits at the top
                of the theme, so without the extra type selector the equal-
                specificity hover rules further down would win again. */
+            html .aside.detail .aside_cta .btn_read:hover,
             html .aside.detail .aside_btn .btn_type7:hover,
+            html .aside.detail .aside_cta .btn_read:active,
             html .aside.detail .aside_btn .btn_type7:active,
             html .age_gate_area .btn_type9:active,
             html .age_gate_area ._btn_enter:active,
@@ -191,6 +192,7 @@
             html #footer .footapp_icon_cont a:focus-visible { transform: none !important; }
             html .comment_area .creator_note .author::after,
             html .comment_area .creator_note:has(a.author_name:hover) .author::after { transform: rotate(45deg) !important; }
+            html .aside.detail .aside_cta .btn_read:hover::before,
             html .aside.detail .aside_btn .btn_type7:hover::before,
             html .detail_other .lst_type1 li > a:hover .pic_area img,
             html .challenge_spot_list a:hover .img_area img,
@@ -223,18 +225,19 @@
             html .ly_creator .title:has(> a.link:hover)::after,
             html .section_header .button_view_all:hover::after,
             html .discover_cont_area .popular_genre_area .lk_more:hover .ico_arr::after { transform: rotate(45deg) !important; }
-            html #header .lnb a[aria-current="true"],
-            html #header .lnb a[aria-current="true"]::before, html #header .lnb a[aria-current="true"]::after { animation: none !important; }
             html .challenge_cont_area a.challenge_item:hover .img_area img { transform: none !important; }
             html .tool_area .spi_area > li > a[class^="ico_"]:hover,
             html .tool_area .spi_area > li > a[class^="ico_"]:focus-visible,
             html .aside.viewer .ranking_lst.viewer .lst_type1 > li > a:is(:hover, :focus-visible) .pic_area img,
+            html .aside.detail .aside_cta .btn_read:focus-visible,
             html .aside.detail .aside_btn .btn_type7:focus-visible,
             html .detail_header .spi_area > li > a[class^="ico_"]:focus-visible,
             html .detail_header .spi_wrap .btn_favorite:focus-visible,
             html button[class*="ReactionButton_popOverButton"]:is(:hover, :focus-visible, :active),
             html #app[class*="BaseLayout_container"] [class*="HomeFeed_root"] section[class*="Post_root"]:hover { transform: none !important; }
             html .viewer_lst .spi_area .lnk_favorites.bx:hover .ico_plus3 { transform: scale(1.15) !important; transition: none !important; }
+            html .wt-ep-nav .wt-ep-prev:is(:hover, :focus-visible)::after { transform: scaleX(-1) !important; }
+            html .wt-ep-nav .wt-ep-next:is(:hover, :focus-visible)::after { transform: none !important; }
             html .sort_box { animation: none !important; }
             html .sort_box a:hover { padding-left: 14px !important; }
         }
@@ -295,87 +298,46 @@
         :where(#header) .lnb {
             background-color: var(--wt-bg-elev) !important;
         }
-        /* The links sit edge to edge (only their own padding apart); with
-           the selected item lit as a glowing pill, its neighbours' text
-           crowded the glow. */
-        #header .lnb { gap: 8px !important; align-items: center !important; }
         /* Header rhythm: every control in the bar is 40px tall and centred
-           on one line, and the type uses one scale: the main menu at the
-           site's own 18px (the theme's old 23px towered over everything
-           else) and the right-hand links one step down at 14px, in the same
-           face, case and tracking, so the two groups read as one bar. */
+           on one line. The menu is the page's main navigation, so it leads:
+           17px against 14px on the right, one face, little tracking. */
+        #header .lnb { gap: 4px !important; align-items: center !important; }
         :where(#header) .lnb a {
             position: relative !important;
             display: inline-flex !important;
             align-items: center !important;
             box-sizing: border-box !important;
             height: 40px !important;
-            color: var(--wt-text) !important;
+            color: var(--wt-text-dim) !important;
             font-family: system-ui, -apple-system, 'Segoe UI', sans-serif !important;
-            font-size: 18px !important;
+            font-size: 17px !important;
             font-weight: 700 !important;
-            letter-spacing: .06em !important;
-            padding: 0 20px !important;
-            border-radius: 12px !important;
+            letter-spacing: .02em !important;
+            padding: 0 16px !important;
+            border-radius: 10px !important;
             transition: color .15s, background-color .15s, box-shadow .15s !important;
         }
         /* Selected menu item (the site sets aria-current="true" on the <a>):
-           a neon sign. The outline is a lit tube (a near-white core ring plus
-           inner and outer green glow), the text has a hot pale core with
-           stacked green halos, and a small green flower sits on each side.
-           It flickers on once when the page loads and then stays lit. (A
-           breathing box-shadow animation never showed, because the
-           !important box-shadow beats keyframes, yet it restyled and
-           repainted every frame.) The old flat underline sat on the header's bottom
-           edge and read as a stray line. The #header ID prefix beats the
-           site's own colour rule (0,2,1). The flowers live inside the 20px
-           side padding, so the selection never shifts the menu. */
-        #header .lnb a[aria-current="true"] {
-            color: #eafff2 !important;
-            background: rgba(0,255,127,.05) !important;
-            border-radius: 12px !important;
-            text-shadow: 0 0 1px #fff, 0 0 6px #3dff9a, 0 0 14px rgba(0,230,110,.85), 0 0 30px rgba(0,213,100,.55) !important;
-            box-shadow: var(--wt-neon) !important;
-            animation: wt-neon-on .9s linear both !important;
-        }
-        #header {
-            --wt-neon: inset 0 0 0 1.5px #b8ffd8, inset 0 0 0 3px rgba(0,255,127,.55), inset 0 0 16px rgba(0,255,127,.28), 0 0 0 1px rgba(0,255,127,.45), 0 0 12px rgba(0,255,127,.55), 0 0 30px rgba(0,213,100,.35);
-        }
-        /* A tube striking: two quick drop-outs, then lit. Opacity only, so
-           the text and the flowers flicker with the ring. */
-        @keyframes wt-neon-on {
-            0%, 9%   { opacity: .25; }
-            10%, 16% { opacity: 1; }
-            17%, 24% { opacity: .35; }
-            25%, 40% { opacity: 1; }
-            41%, 44% { opacity: .55; }
-            45%, 100% { opacity: 1; }
-        }
-        #header .lnb a[aria-current="true"]::before, #header .lnb a[aria-current="true"]::after {
-            content: '' !important;
-            position: absolute !important;
-            top: 50% !important;
-            width: 10px !important;
-            height: 10px !important;
-            margin-top: -5px !important;
-            background: var(--wt-flower) center / contain no-repeat !important;
-            filter: drop-shadow(0 0 2px rgba(120,255,180,.9)) drop-shadow(0 0 6px rgba(0,255,127,.7)) !important;
-            animation: wt-bloom .55s cubic-bezier(.2,.9,.3,1.3) both !important;
-            pointer-events: none !important;
-        }
-        #header .lnb a[aria-current="true"]::before { left: 6px !important; }
-        #header .lnb a[aria-current="true"]::after { right: 6px !important; animation-delay: .08s !important; }
-        @keyframes wt-bloom {
-            from { opacity: 0; transform: scale(.3) rotate(-72deg); }
-            to   { opacity: 1; transform: none; }
-        }
-        /* GNB links wrap their text in <h1> — our blanket h1 rule sets
-           color:--wt-text !important which beats the inherited accent color.
-           Scope the override directly under #header so it wins by ID specificity. */
-        #header a[aria-current="true"] h1 {
-            color: #eafff2 !important;
+           white text and a 3px green line close under the word, as wide as
+           it (the user's call). On the header's bottom edge, 35px down, the
+           line looked detached from its word. */
+        #header .lnb a[aria-current="true"],
+        #header .lnb a[aria-current="true"] h1 {
+            color: #fff !important;
             font-size: inherit !important;
             font-weight: inherit !important;
+        }
+        #header .lnb a[aria-current="true"] { font-size: 17px !important; font-weight: 700 !important; }
+        #header .lnb a[aria-current="true"]::after {
+            content: '' !important;
+            position: absolute !important;
+            left: 16px !important;
+            right: 16px !important;
+            bottom: 3px !important;
+            height: 3px !important;
+            border-radius: 2px !important;
+            background: var(--wt-accent) !important;
+            pointer-events: none !important;
         }
         /* Hover: a light pill and white text, like every other hover tile
            in the theme; green is kept for the selected item. */
@@ -398,20 +360,27 @@
            DASHBOARD, Log In and search share one quiet 40px glass control.
            #btnLogin only: #btnLoginInfo (logged in) is the profile button. */
         #header .header_right { column-gap: 4px !important; align-items: center !important; }
-        #header .header_right .util_cont { column-gap: 8px !important; margin-left: 12px !important; align-items: center !important; }
+        /* A 20px divider sets the account controls apart from the links. */
+        #header .header_right .util_cont {
+            column-gap: 8px !important;
+            margin-left: 12px !important;
+            padding-left: 20px !important;
+            align-items: center !important;
+            background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.16)) 0 50% / 1px 20px no-repeat !important;
+        }
         #header .header_right .link_menu {
             position: relative !important;
             display: inline-flex !important;
             align-items: center !important;
             box-sizing: border-box !important;
             height: 40px !important;
-            padding: 0 14px !important;
+            padding: 0 12px !important;
             border-radius: 12px !important;
             color: var(--wt-text-dim) !important;
             font-family: system-ui, -apple-system, 'Segoe UI', sans-serif !important;
             font-size: 14px !important;
-            font-weight: 700 !important;
-            letter-spacing: .06em !important;
+            font-weight: 600 !important;
+            letter-spacing: .02em !important;
             transition: color .15s, background-color .15s, box-shadow .15s !important;
         }
         #header .header_right .link_menu .link_text { color: inherit !important; }
@@ -434,11 +403,19 @@
             border-radius: 999px !important;
             font-family: system-ui, -apple-system, 'Segoe UI', sans-serif !important;
             font-size: 14px !important;
-            font-weight: 700 !important;
-            letter-spacing: .06em !important;
-            text-transform: uppercase !important;
+            font-weight: 600 !important;
             line-height: 1 !important;
+            letter-spacing: 0 !important;
         }
+        /* The site ships "DASHBOARD" in capitals beside a name in normal
+           case; in sentence case the two read as one set. ::first-letter
+           needs a block box, so no flex here. */
+        #header .header_right .link_publish {
+            display: inline-block !important;
+            line-height: 38px !important;
+            text-transform: lowercase !important;
+        }
+        #header .header_right .link_publish::first-letter { text-transform: uppercase !important; }
         #header .header_right .btn_search { width: 40px !important; }
         /* Logged in, the site hides Log In and shows the profile button
            with an inline display; the inline-flex above beat it, so Log In
@@ -464,7 +441,7 @@
             color: var(--wt-text) !important;
             font-family: system-ui, -apple-system, 'Segoe UI', sans-serif !important;
             font-size: 14px !important;
-            font-weight: 700 !important;
+            font-weight: 600 !important;
             line-height: 1 !important;
             transition: background-color .15s ease, border-color .15s ease, color .15s ease !important;
         }
@@ -962,9 +939,11 @@
             border-color: rgba(0,213,100,.55) !important;
             box-shadow: 0 0 0 4px rgba(0,213,100,.12), 0 4px 12px rgba(0,0,0,.45) !important;
         }
-        .snb_item, .snb_tab {
+        /* .snb_item .snb_tab, not .snb_tab: a:visited outranks one class, so
+           the days already opened were white and the others grey. */
+        .snb_item, .snb_item .snb_tab {
             background-color: transparent !important;
-            color: var(--wt-text) !important;
+            color: var(--wt-text-dim) !important;
             border-color: var(--wt-border) !important;
         }
         /* Hover: a rounded light pill behind the label and white text, the
@@ -999,9 +978,87 @@
         .snb_item.is_selected .snb_tab,
         .snb_tab[aria-current="true"],
         .snb_tab[aria-current="page"] {
-            color: var(--wt-accent) !important;
+            color: var(--wt-accent-soft) !important;
             transform: none !important;
         }
+        /* Selected: the pill, in the theme's green "you are here" tint. A
+           pill, not a line: the line marks the section in the header above. */
+        .snb_item.is_selected .snb_tab::before,
+        .snb_item.is_selected:hover .snb_tab::before {
+            opacity: 1 !important;
+            background: rgba(0,213,100,.14) !important;
+            box-shadow: inset 0 0 0 1px rgba(0,213,100,.35) !important;
+        }
+        /* A row that fits (weekdays, rankings) spans the covers' width in
+           equal tabs, each one a click target as wide as its pill (the
+           user's call: packed to the left it left half the bar empty). */
+        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb {
+            width: 100% !important;
+            margin: 0 !important;
+            gap: 8px !important;
+        }
+        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb > .snb_item {
+            flex: 1 1 0 !important;
+            margin: 0 !important;
+        }
+        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb .snb_tab {
+            justify-content: center !important;
+            box-sizing: border-box !important;
+            width: 100% !important;
+            padding: 0 10px !important;
+            white-space: nowrap !important;
+        }
+        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb .snb_tab::before { inset: 12px 0 !important; }
+        /* Weekdays by their full name (tagWeekdays()) in place of the site's
+           "MON"; the short text stays in the markup, at no size. */
+        .snb_item .snb_tab[data-wt-day] { font-size: 0 !important; }
+        .snb_item .snb_tab[data-wt-day]::after {
+            content: attr(data-wt-day) !important;
+            font-size: 16px !important;
+            text-transform: uppercase !important;
+        }
+        /* Completed is no eighth day: a divider before it (the tab's own
+           background, so the pill starts after it) and a tick. */
+        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb .snb_tab[data-update-schedule-item="COMPLETE"] {
+            padding: 0 14px 0 31px !important;
+            background: linear-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2)) 4px 50% / 1px 22px no-repeat !important;
+        }
+        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb .snb_tab[data-update-schedule-item="COMPLETE"]::before { left: 17px !important; }
+        .snb_item .snb_tab[data-update-schedule-item="COMPLETE"]::after {
+            content: '' !important;
+            order: -1 !important;
+            flex: none !important;
+            width: 18px !important;
+            height: 18px !important;
+            margin-right: 7px !important;
+            background: currentColor !important;
+            -webkit-mask: var(--wt-ico-check) center / contain no-repeat !important;
+            mask: var(--wt-ico-check) center / contain no-repeat !important;
+        }
+        /* The list's series count, on the selected tab (tagSeriesCount()).
+           [hidden] is the switch: only this rule shows it. */
+        .snb_tab > .wt-tab-count[hidden] {
+            display: block !important;
+            order: 1 !important;
+            margin-left: 8px !important;
+            color: inherit !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            opacity: .8 !important;
+        }
+        /* A scrolling row clips at its edge, so it gets room for the first
+           and last pill. */
+        .snb_inner.type_scroll > .snb {
+            box-sizing: border-box !important;
+            width: calc(100% + 32px) !important;
+            margin: 0 -16px !important;
+            padding: 0 12px !important;
+            flex: none !important;
+        }
+        .snb .snb_item.type_home { margin-left: 0 !important; }
+        /* The site's divider after HOME (/canvas) stands where the next
+           tab's pill begins: a white sliver on its edge. */
+        .snb .snb_item.type_home::after { display: none !important; }
 
         /* === Homepage / listing pages ===
            Two levels: page (--wt-bg) → section card (--wt-bg-elev); the
@@ -1120,22 +1177,9 @@
             background-color: transparent !important;
         }
         /* Listing header ("159 series" · by Popularity | by Likes | by Date),
-           e.g. /originals. Base: a small grey count and three grey text
-           links split by 1px bars, with the current one only slightly
-           darker — on dark neither read at a glance. The sort links become
-           a segmented control on a full-width row of its own (beside the
-           count it was squeezed: the user's call), its current option a
-           green-tinted chip; the count is a quiet note under it. Text stays
-           the site's (translated). */
-        .section_header:has(> .series_count) {
-            display: flex !important;
-            flex-wrap: wrap !important;
-            align-items: center !important;
-            justify-content: flex-start !important;
-            column-gap: 16px !important;
-            height: auto !important;  /* base: a fixed one-row height */
-            padding-bottom: 18px !important;
-        }
+           e.g. /originals: the sort switch over the full width, the count on
+           the selected tab above (the user's call; as a line of its own it
+           cost 50px above the covers). Text stays the site's (translated). */
         .section_header .series_count {
             display: flex !important;
             align-items: baseline !important;
@@ -1154,86 +1198,107 @@
             font-variant-numeric: tabular-nums !important;
         }
         .section_header .series_count span { color: var(--wt-text-dim) !important; }
-        .section_header .sort_area:has(.sort_by) {
-            display: inline-flex !important;
+        .section_header:has(> .series_count) {
+            display: flex !important;
+            flex-wrap: wrap !important;
             align-items: center !important;
-            gap: 2px !important;
-            padding: 4px !important;
-            background: rgba(255,255,255,.05) !important;
-            border: 1px solid rgba(255,255,255,.12) !important;
-            border-radius: 999px !important;
+            justify-content: space-between !important;
+            gap: 10px 16px !important;
+            height: auto !important;  /* base: a fixed one-row height */
+            padding-bottom: 16px !important;
         }
-        .section_header .sort_area .sort_by_area + .sort_by_area::before { display: none !important; }
-        /* The switch takes all of the header row the count leaves free, in
-           three equal segments, like the full-width sort bar on the CANVAS
-           lists. */
-        .section_header:has(> .series_count) > .sort_area:has(.sort_by) {
-            flex: 1 0 100% !important;
-            order: 2 !important;
-            margin-left: 0 !important;
-            box-sizing: border-box !important;
+        /* Shown on the selected tab instead; still here for screen readers
+           (the number on the tab is aria-hidden). */
+        .section_header > .series_count[data-wt-moved] {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            clip-path: inset(50%) !important;
         }
-        /* The count is a quiet note under the switch, at its right end
-           (the user found even a caption above it too loud): no bar, small
-           muted text, the figure a touch brighter. */
-        .section_header:has(> .series_count) { row-gap: 10px !important; }
-        .section_header:has(> .series_count) .series_count {
-            order: 3 !important;
-            margin-left: auto !important;
-            column-gap: 4px !important;
-            color: var(--wt-text-mute) !important;
-            font-size: 13px !important;
-        }
-        .section_header:has(> .series_count) .series_count span { color: var(--wt-text-mute) !important; }
-        .section_header:has(> .series_count) .series_count .number {
+        /* A quiet count (the user found a large one too loud), the same on
+           the listing pages and over a series' episodes. */
+        .section_header:has(> .series_count) .series_count { column-gap: 5px !important; }
+        .section_header:has(> .series_count) .series_count,
+        .detail_sort_area .episode_count {
             color: var(--wt-text-dim) !important;
-            font-size: 13px !important;
-            font-weight: 700 !important;
+            font-size: 15px !important;
+            font-weight: 500 !important;
         }
         .section_header:has(> .series_count) .series_count::before { display: none !important; }
-        .section_header:has(> .series_count) > .sort_area:has(.sort_by) .sort_by_area {
+        .section_header:has(> .series_count) .series_count .number {
+            color: var(--wt-text) !important;
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0 !important;
+        }
+
+        /* Sort switch: one look for the three markups that sort a list:
+           .section_header (listing pages), .detail_sort_area (a series'
+           episodes) and .sort_area._sorting (/canvas lists, a dropdown the
+           theme shows open; its resets are in the CANVAS block). It
+           fills its row in equal 40px options (the user's call: a compact
+           one left the row empty); the current one is a flat green tint. */
+        .section_header .sort_area:has(.sort_by),
+        .detail_sort_area .sort_area,
+        .sort_area._sorting .sort_box {
+            display: flex !important;
+            flex: 1 1 auto !important;
+            align-items: center !important;
+            gap: 4px !important;
+            box-sizing: border-box !important;
+            padding: 3px !important;
+            background: rgba(255,255,255,.05) !important;
+            border: 1px solid rgba(255,255,255,.12) !important;
+            border-radius: 12px !important;
+        }
+        .detail_sort_area { height: auto !important; padding: 0 0 12px !important; }  /* base: 34px, shorter than the switch */
+        .section_header:has(> .series_count) > .sort_area:has(.sort_by) { width: 100% !important; }
+        .detail_sort_area .sort_area { margin-left: 24px !important; }
+        .section_header .sort_area .sort_by_area { flex: 1 1 0 !important; margin: 0 !important; padding: 0 !important; }
+        .section_header .sort_area .sort_by_area + .sort_by_area::before,
+        .detail_sort_area .sort_area .sort_by::before,
+        .detail_sort_area .sort_area .sort_by::after { display: none !important; }
+        .section_header .sort_area .sort_by,
+        .detail_sort_area .sort_area .sort_by,
+        .sort_area._sorting .sort_box li a,
+        .sort_area._sorting .sort_box li a:hover {
             display: flex !important;
             flex: 1 1 0 !important;
-            min-width: 0 !important;
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-        .section_header:has(> .series_count) > .sort_area .sort_by {
-            flex: 1 1 auto !important;
-            width: 100% !important;
-            min-width: 0 !important;
-            height: 44px !important;
-        }
-        /* Options are wide equal segments (the header row has room), so the
-           switch reads as a real control rather than three small links. */
-        .section_header .sort_area .sort_by {
-            display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
             box-sizing: border-box !important;
-            padding: 0 22px !important;
-            border-radius: 999px !important;
-            color: var(--wt-text-body) !important;
-            font-size: 15px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            height: 40px !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 16px !important;
+            border-radius: 9px !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: var(--wt-text-dim) !important;
+            font-size: 14px !important;
             font-weight: 600 !important;
             line-height: 1 !important;
+            white-space: nowrap !important;
             text-decoration: none !important;
             transition: background-color .15s ease, color .15s ease !important;
         }
-        .section_header .sort_area .sort_by:hover,
-        .section_header .sort_area .sort_by:focus-visible {
+        .section_header .sort_area .sort_by:is(:hover, :focus-visible),
+        .detail_sort_area .sort_area .sort_by:is(:hover, :focus-visible),
+        .sort_area._sorting .sort_box li a:is(:hover, :focus-visible) {
             background: rgba(255,255,255,.09) !important;
             color: #fff !important;
         }
-        /* Current option: green-tinted chip with bright green text and a
-           green ring (the pager's "you are here"). A solid green fill with
-           black text looked harsh next to the idle options. */
         .section_header .sort_area .sort_by[aria-current="true"],
-        .section_header .sort_area .sort_by[aria-current="true"]:hover {
+        .section_header .sort_area .sort_by[aria-current="true"]:hover,
+        .detail_sort_area .sort_area .sort_by[aria-current="true"],
+        .detail_sort_area .sort_area .sort_by[aria-current="true"]:hover,
+        .sort_area._sorting .sort_box li a[aria-current="true"],
+        .sort_area._sorting .sort_box li a[aria-current="true"]:hover {
             background: rgba(0,213,100,.16) !important;
             color: var(--wt-accent-soft) !important;
-            font-weight: 700 !important;
-            box-shadow: inset 0 0 0 1px rgba(0,213,100,.5), 0 0 14px rgba(0,213,100,.15) !important;
         }
 
         /* Sort / filter dropdowns: trigger .sort_area .checked, panel
@@ -2229,6 +2294,7 @@
 
         /* End-of-chapter card: schedule chip → prompt (as the heading) →
            Like + Subscribe → hairline → share icons. */
+        .viewer_lst .wt-ep-nav + .viewer_info_area { margin-top: 24px !important; }
         .viewer_lst .viewer_info_area {
             max-width: 800px !important;
             margin: 40px auto 0 !important;
@@ -2711,6 +2777,114 @@
             box-shadow: 0 0 0 4px rgba(243,94,54,.18), 0 8px 22px rgba(243,94,54,.28) !important;
         }
 
+        /* Previous / next episode, between the comic and the end card, as
+           wide as both (built by addEpisodeNav(); the user's call: it is the
+           first thing a reader wants at the end). The strip's own arrows only page its
+           covers, so a mouse reader had to find the current cover and click
+           the one after it (the user's request). Next is the green key, the
+           thing most readers want here; previous is glass. The words are the
+           site's. [hidden] is the switch: only this rule shows the block, so
+           the light site never does. A lone card (first / last episode)
+           takes the full width. */
+        .wt-ep-nav[hidden] {
+            display: flex !important;
+            gap: 16px !important;
+            box-sizing: border-box !important;
+            max-width: 800px !important;
+            margin: 40px auto 0 !important;
+        }
+        .wt-ep-nav .wt-ep-link {
+            flex: 1 1 0 !important;
+            min-width: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            position: relative !important;
+            gap: 16px !important;
+            box-sizing: border-box !important;
+            height: 84px !important;
+            padding: 0 18px !important;
+            border-radius: 16px !important;
+            background: var(--wt-bg-elev) !important;
+            border: 1px solid rgba(255,255,255,.12) !important;
+            color: var(--wt-text) !important;
+            text-align: left !important;
+            text-decoration: none !important;
+            box-shadow: 0 12px 32px rgba(0,0,0,.35) !important;
+            transition: background-color .18s ease, border-color .18s ease !important;
+        }
+        .wt-ep-nav .wt-ep-next {
+            flex-direction: row-reverse !important;
+            background: var(--wt-key) !important;
+            border-color: var(--wt-key-edge) !important;
+            color: #fff !important;
+            text-align: right !important;
+        }
+        /* The arrow: a circle at the card's outer edge (the user's pick) and
+           the chevron on it, two pseudo-elements so the chevron can move
+           inside a still circle. */
+        .wt-ep-nav .wt-ep-link::before {
+            content: '' !important;
+            flex: none !important;
+            box-sizing: border-box !important;
+            width: 48px !important;
+            height: 48px !important;
+            border-radius: 50% !important;
+            background: rgba(255,255,255,.07) !important;
+            border: 1px solid rgba(255,255,255,.16) !important;
+            transition: background-color .18s ease, border-color .18s ease !important;
+        }
+        .wt-ep-nav .wt-ep-next::before {
+            background: rgba(255,255,255,.16) !important;
+            border-color: rgba(255,255,255,.28) !important;
+        }
+        .wt-ep-nav .wt-ep-link::after {
+            content: '' !important;
+            position: absolute !important;
+            top: calc(50% - 12px) !important;
+            left: 30px !important;
+            width: 24px !important;
+            height: 24px !important;
+            background: currentColor !important;
+            -webkit-mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
+            mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
+            transition: transform .18s ease !important;
+        }
+        .wt-ep-nav .wt-ep-next::after { left: auto !important; right: 30px !important; }
+        .wt-ep-nav .wt-ep-prev::after { transform: scaleX(-1) !important; }
+        .wt-ep-nav .wt-ep-text { flex: 1 1 auto !important; min-width: 0 !important; }
+        .wt-ep-nav .wt-ep-label,
+        .wt-ep-nav .wt-ep-title {
+            display: block !important;
+            overflow: hidden !important;
+            white-space: nowrap !important;
+            text-overflow: ellipsis !important;
+            color: inherit !important;
+        }
+        .wt-ep-nav .wt-ep-label {
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            line-height: 18px !important;
+            letter-spacing: .06em !important;
+            text-transform: uppercase !important;
+        }
+        .wt-ep-nav .wt-ep-prev .wt-ep-label { color: var(--wt-text-dim) !important; }
+        .wt-ep-nav .wt-ep-title { font-size: 18px !important; font-weight: 700 !important; line-height: 26px !important; }
+        .wt-ep-nav .wt-ep-prev:is(:hover, :focus-visible) {
+            background: var(--wt-bg-hover) !important;
+            border-color: rgba(255,255,255,.26) !important;
+        }
+        .wt-ep-nav .wt-ep-next:is(:hover, :focus-visible) { background: var(--wt-key-hover) !important; }
+        .wt-ep-nav .wt-ep-prev:is(:hover, :focus-visible)::before {
+            background: rgba(255,255,255,.16) !important;
+            border-color: rgba(255,255,255,.34) !important;
+        }
+        .wt-ep-nav .wt-ep-next:is(:hover, :focus-visible)::before {
+            background: rgba(255,255,255,.28) !important;
+            border-color: rgba(255,255,255,.5) !important;
+        }
+        .wt-ep-nav .wt-ep-prev:is(:hover, :focus-visible)::after { transform: scaleX(-1) translateX(3px) !important; }
+        .wt-ep-nav .wt-ep-next:is(:hover, :focus-visible)::after { transform: translateX(3px) !important; }
+
         /* Episode strip, under the comic (#bottomEpisodeList, a card) and in
            the toolbar's episode list (#topEpisodeList, a panel; see the
            toolbar block): the "Recommended series" card of /canvas home,
@@ -2776,7 +2950,8 @@
             font-weight: 700 !important;
             line-height: 30px !important;
             letter-spacing: .01em !important;
-            background: linear-gradient(var(--wt-accent), var(--wt-accent)) 0 50% / 4px 20px no-repeat !important;
+            /* 2px low: centred on the capitals, not on the line box. */
+            background: linear-gradient(var(--wt-accent), var(--wt-accent)) 0 calc(50% + 2px) / 4px 20px no-repeat !important;
         }
         /* Reading progress: a 120px bar, then "100 / 408" (the episode's
            place in the list / episodes in the list; tagEpisodeStrip()).
@@ -2882,23 +3057,23 @@
             opacity: 1 !important;
             border: 0 !important;
             border-radius: inherit !important;
-            background: linear-gradient(180deg, transparent 38%, rgba(8,10,12,.88)) !important;
+            background: linear-gradient(180deg, transparent 20%, rgba(8,10,12,.62) 55%, rgba(8,10,12,.92)) !important;
             box-shadow: inset 0 0 0 1px rgba(255,255,255,.1) !important;
         }
         :is(#bottomEpisodeList, #topEpisodeList) .episode_lst .subj {
             display: -webkit-box !important;
             -webkit-box-orient: vertical !important;
-            -webkit-line-clamp: 2 !important;
+            -webkit-line-clamp: 3 !important;  /* most titles whole (the user's call) */
             position: absolute !important;
             left: 0 !important;
             right: 0 !important;
             /* An offset, not padding: overflow clips at the padding edge,
-               so a third line showed through bottom padding. */
+               so a fourth line showed through bottom padding. */
             bottom: 8px !important;
             z-index: 2 !important;
             box-sizing: border-box !important;
             width: auto !important;
-            max-height: 2.5em !important;
+            max-height: 51px !important;
             margin: 0 !important;
             padding: 0 9px !important;
             overflow: hidden !important;
@@ -2907,7 +3082,8 @@
             color: #fff !important;
             font-size: 13px !important;
             font-weight: 600 !important;
-            line-height: 1.25 !important;
+            /* 17px: at 1.25 the box clipped the tails of g, y and p. */
+            line-height: 17px !important;
             letter-spacing: 0 !important;
             text-shadow: 0 1px 3px rgba(0,0,0,.8) !important;
         }
@@ -3002,8 +3178,8 @@
             position: absolute !important;
             inset: 0 !important;
             margin: auto !important;
-            width: 16px !important;
-            height: 16px !important;
+            width: 20px !important;
+            height: 20px !important;
             padding: 0 !important;
             font-size: 0 !important;
             text-indent: 0 !important;
@@ -3102,6 +3278,19 @@
             gap: 2px !important;
             margin: 0 !important;
             line-height: 1.2 !important;
+        }
+        /* The green bar of every section heading (the user's call), on all
+           four cards. */
+        .ranking_lst.viewer > .lst_area > .title_area h2::before {
+            content: '' !important;
+            position: relative !important;
+            top: 1px !important;  /* centred on the capitals, not on the line box */
+            flex: none !important;
+            width: 4px !important;
+            height: 18px !important;
+            margin-right: 8px !important;
+            border-radius: 2px !important;
+            background: var(--wt-accent) !important;
         }
         /* The header looks like one button, but the site binds the click on
            the link (a._rankingMoveBtn) alone: the chevron and the empty
@@ -4583,16 +4772,16 @@
             display: flex !important;
             flex-direction: column !important;
             gap: 2px !important;
-            padding: 10px 2px 0 !important;
+            padding: 10px 0 0 !important;
         }
         .aside.viewer .ranking_lst.viewer .lst_type1 .info_area .genre { font-size: 10px !important; line-height: 14px !important; }
         .aside.viewer .ranking_lst.viewer .lst_type1 .info_area .subj {
             font-size: 14px !important;
-            line-height: 18px !important;
+            line-height: 19px !important;
             white-space: normal !important;
             display: -webkit-box !important;
             -webkit-box-orient: vertical !important;
-            -webkit-line-clamp: 2 !important;
+            -webkit-line-clamp: 3 !important;
             overflow: hidden !important;
             transition: color .15s ease !important;
         }
@@ -4776,58 +4965,24 @@
            hover, and titles that turn green.
            ================================================================ */
 
-        /* Sort: the site's dropdown ("Sort by Date ▾") becomes the same
-           segmented switch as the Originals header. The option list is
-           shown permanently and the trigger hidden. The site ignores clicks
-           while its menu is closed, so a capture-phase listener (JS) reloads
-           the list with ?sortOrder=<data-sort>. */
+        /* Sort: the site's dropdown ("Sort by Date ▾") becomes the shared
+           sort switch (see "Sort switch"); these are its resets. The option
+           list is shown permanently and the trigger hidden. The site ignores
+           clicks while its menu is closed, so a capture-phase listener (JS)
+           reloads the list with ?sortOrder=<data-sort>. */
         .sort_area._sorting .checked { display: none !important; }
         .sort_area._sorting .sort_box {
-            display: inline-flex !important;
             position: static !important;
-            align-items: center !important;
-            gap: 2px !important;
             width: auto !important;
             height: auto !important;
             min-width: 0 !important;
             max-height: none !important;
             margin: 0 !important;
-            padding: 4px !important;
             overflow: visible !important;
-            background: rgba(255,255,255,.05) !important;
-            border: 1px solid rgba(255,255,255,.12) !important;
-            border-radius: 999px !important;
             box-shadow: none !important;
             animation: none !important;
         }
-        .sort_area._sorting .sort_box li { margin: 0 !important; padding: 0 !important; background: transparent !important; }
-        .sort_area._sorting .sort_box li a,
-        .sort_area._sorting .sort_box li a:hover {
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            box-sizing: border-box !important;
-            min-width: 150px !important;
-            height: 40px !important;
-            min-height: 0 !important;
-            padding: 0 20px !important;
-            border-radius: 999px !important;
-            color: var(--wt-text-body) !important;
-            font-size: 15px !important;
-            font-weight: 600 !important;
-            white-space: nowrap !important;
-            background: transparent !important;
-            box-shadow: none !important;
-            transition: background-color .15s ease, color .15s ease !important;
-        }
-        .sort_area._sorting .sort_box li a:hover { background: rgba(255,255,255,.09) !important; color: #fff !important; }
-        .sort_area._sorting .sort_box li a[aria-current="true"],
-        .sort_area._sorting .sort_box li a[aria-current="true"]:hover {
-            background: rgba(0,213,100,.16) !important;
-            color: var(--wt-accent-soft) !important;
-            font-weight: 700 !important;
-            box-shadow: inset 0 0 0 1px rgba(0,213,100,.5), 0 0 14px rgba(0,213,100,.15) !important;
-        }
+        .sort_area._sorting .sort_box li { flex: 1 1 0 !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }
         .sort_area._sorting .sort_box .ico_chk { display: none !important; }
 
         /* Genre list grid: one card, flat tiles. */
@@ -4881,23 +5036,14 @@
            margin on top of that made 28px. */
         .aside.challenge .ranking_lst.viewer { gap: 16px !important; }
         .aside.challenge .lst_area + .lst_area { margin-top: 0 !important; }
-        /* Sort: one full-width bar of three equal segments above the grid
-           card, instead of a small switch floating over its middle. */
+        /* Sort: above the grid card, over its full width. */
         .challenge_cont_area .sort_area._sorting {
             left: 0 !important;
             right: 0 !important;
-            top: -64px !important;
+            top: -63px !important;
             width: auto !important;
             padding: 0 !important;
         }
-        .challenge_cont_area .sort_area._sorting .sort_box {
-            display: flex !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-        }
-        .challenge_cont_area .sort_area._sorting .sort_box li { flex: 1 1 0 !important; }
-        .challenge_cont_area .sort_area._sorting .sort_box li a,
-        .challenge_cont_area .sort_area._sorting .sort_box li a:hover { width: 100% !important; min-width: 0 !important; height: 44px !important; }
         /* Tiles: square cover filling the column, then a meta row (genre
            left, likes right), the title and the author. The base padded
            the genre 19px down from the cover and spaced every line with
@@ -5011,15 +5157,6 @@
            a column beside plain rows read as a different, older list. */
         .aside.challenge .ranking_lst.viewer > .lst_area { padding: 16px 12px 12px !important; }
         .aside.challenge .ranking_lst.viewer > .lst_area > .title_area { margin: 0 4px 10px !important; }
-        .aside.challenge .ranking_lst.viewer > .lst_area > .title_area h2::before {
-            content: '' !important;
-            flex: none !important;
-            width: 4px !important;
-            height: 18px !important;
-            margin-right: 8px !important;
-            border-radius: 2px !important;
-            background: var(--wt-accent) !important;
-        }
         /* With the bar, a long genre in the filter pill (HEARTWARMING,
            SUPERNATURAL) cut the title to "Top CANVA". These headers are a
            plain <span>, not a link, so their "›" promised a click that did
@@ -7251,6 +7388,7 @@
            slab. Continue reading gets ▶; First episode gets ▶ when it is
            the only button and a "back to start" ⏮ when it sits under
            Continue reading as the secondary (outline) action. */
+        .aside.detail .aside_cta .btn_read,
         .aside.detail .aside_btn .btn_type7 {
             display: flex !important;
             align-items: center !important;
@@ -7273,6 +7411,7 @@
             box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px rgba(0,213,100,.2) !important;
             transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease, color .18s ease, filter .18s ease !important;
         }
+        .aside.detail .aside_cta .btn_read::before,
         .aside.detail .aside_btn .btn_type7::before {
             content: '' !important;
             flex: none !important;
@@ -7287,14 +7426,18 @@
         .aside.detail .aside_btn .btn_type7 .ico_arr21 { display: none !important; }
         /* The site shows / hides Continue reading with an inline display. */
         .aside.detail .aside_btn .btn_type7[style*="none"] { display: none !important; }
+        .aside.detail .aside_cta .btn_read:hover,
         .aside.detail .aside_btn .btn_type7:hover,
+        .aside.detail .aside_cta .btn_read:focus-visible,
         .aside.detail .aside_btn .btn_type7:focus-visible {
             border-color: var(--wt-accent-soft) !important;
             color: #fff !important;
             box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 4px rgba(0,213,100,.18), 0 12px 28px rgba(0,213,100,.3) !important;
             transform: translateY(-2px) !important;
         }
+        .aside.detail .aside_cta .btn_read:hover::before,
         .aside.detail .aside_btn .btn_type7:hover::before { transform: scale(1.15) !important; }
+        .aside.detail .aside_cta .btn_read:active,
         .aside.detail .aside_btn .btn_type7:active { transform: translateY(0) scale(.98) !important; }
         .aside.detail .aside_btn #continueRead:not([style*="none"]) ~ #_btnEpisode {
             height: 46px !important;
@@ -7318,6 +7461,54 @@
             color: #fff !important;
             box-shadow: none !important;
             filter: none !important;
+        }
+        /* Originals (rebuilt by the site in late 2026): .aside_cta at the top
+           of the card holds one read link, .btn_read ("Read Episode 1", or
+           "Continue reading": the script swaps text and address), and
+           Subscribe. CANVAS series keep .aside_btn above. The site fixes the
+           block at 317px, short of the card. The read link is the key
+           (rules above); Subscribe is glass, so the card has one main
+           action, and turns into a green tint with a tick once pressed. */
+        .aside.detail .aside_cta {
+            width: 100% !important;
+            row-gap: 10px !important;
+        }
+        .aside.detail .aside_cta .btn_subscribe {
+            box-sizing: border-box !important;
+            width: 100% !important;
+            height: 46px !important;
+            gap: 8px !important;
+            border-radius: 14px !important;
+            background: rgba(255,255,255,.05) !important;
+            border: 1px solid rgba(255,255,255,.16) !important;
+            color: var(--wt-text) !important;
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            transition: background-color .18s ease, border-color .18s ease, color .18s ease !important;
+        }
+        .aside.detail .aside_cta .btn_subscribe span { color: inherit !important; }
+        .aside.detail .aside_cta .btn_subscribe::before {
+            flex: none !important;
+            width: 18px !important;
+            height: 18px !important;
+            background: currentColor !important;
+            -webkit-mask: var(--wt-ico-plus) center / contain no-repeat !important;
+            mask: var(--wt-ico-plus) center / contain no-repeat !important;
+        }
+        .aside.detail .aside_cta .btn_subscribe:is(:hover, :focus-visible) {
+            background: rgba(255,255,255,.1) !important;
+            border-color: rgba(255,255,255,.3) !important;
+            color: #fff !important;
+        }
+        .aside.detail .aside_cta .btn_subscribe[aria-pressed="true"] {
+            background: rgba(0,213,100,.14) !important;
+            border-color: rgba(0,213,100,.4) !important;
+            color: var(--wt-accent-soft) !important;
+        }
+        .aside.detail .aside_cta .btn_subscribe[aria-pressed="true"]:is(:hover, :focus-visible) { background: rgba(0,213,100,.2) !important; }
+        .aside.detail .aside_cta .btn_subscribe[aria-pressed="true"]::before {
+            -webkit-mask-image: var(--wt-ico-check) !important;
+            mask-image: var(--wt-ico-check) !important;
         }
         /* Age-rating note ("This series is rated Mature (18+) ..."): a
            heads-up, so it uses the amber callout of the series NOTE banner
@@ -7576,8 +7767,10 @@
            - Family Portraits and the Seventh ...") pushed its row's date,
            likes and #N a few pixels right of every other row. The title
            now takes the free space and ends in an ellipsis, and the other
-           columns have fixed widths, right-aligned, so they line up down
-           the whole list. */
+           columns have fixed widths, so they line up down the whole list:
+           the date right-aligned, the likes left-aligned, so the flames
+           stand in one column and the numbers start after them (the
+           user's call). 78px holds "100,000". */
         .detail_body .detail_list_area .detail_list_link .subj {
             flex: 1 1 auto !important;
             width: auto !important;
@@ -7601,10 +7794,11 @@
             text-align: right !important;
         }
         .detail_body .detail_list_area .detail_list_link .like_area {
-            flex: 0 0 72px !important;
-            width: 72px !important;
-            padding-right: 14px !important;
-            text-align: right !important;
+            flex: 0 0 78px !important;
+            width: 78px !important;
+            padding-right: 8px !important;
+            text-align: left !important;
+            white-space: nowrap !important;
         }
         /* The site's heart sprite (a thin dark outline) is replaced by a
            flame: "how hot is this episode". A green heart competed with the
@@ -7739,6 +7933,15 @@
             mask: var(--wt-ico-megaphone) center / contain no-repeat !important;
         }
         .detail_body .detail_paywall [class^="ico_"] { flex: none !important; margin: 0 !important; vertical-align: middle !important; }
+        /* The badge became a grey megaphone of its own (.ico_notice) beside
+           ours. Visually hidden, so screen readers still get its "NOTE". */
+        .detail_body .detail_paywall .ico_notice {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            clip-path: inset(50%) !important;
+        }
         .detail_body .detail_paywall .ico_note,
         .detail_body .detail_paywall .ico_sale {
             filter: brightness(0) invert(.78) sepia(1) saturate(6) hue-rotate(-12deg) !important;
@@ -8456,6 +8659,21 @@
         .ranking_number_28:before { content: "28" !important; }
         .ranking_number_29:before { content: "29" !important; }
         .ranking_number_30:before { content: "30" !important; }
+        /* Places won or lost since last time (/rankings). The site's "down"
+           arrow is a grey sprite that vanished on dark; it is blue, not red
+           (the user found red too alarming), a cool pair to the green "up".
+           Both are drawn here, a little larger than the 10px sprites. */
+        .trending:is(.up, .down)::before {
+            width: 12px !important;
+            height: 9px !important;
+            margin-right: 2px !important;
+            background: var(--wt-accent) !important;
+            clip-path: polygon(50% 0, 100% 100%, 0 100%) !important;
+        }
+        .trending.down::before {
+            background: var(--wt-link) !important;
+            clip-path: polygon(0 0, 100% 0, 50% 100%) !important;
+        }
         /* m.webtoons.com home tab pills (Trending / Popular, categories):
            base CSS uses #f3f3f3 (inactive) and #000 (active). On the
            desktop home the .main_section rules below win. */
@@ -8794,8 +9012,8 @@
             position: absolute !important;
             inset: 0 !important;
             margin: auto !important;
-            width: 16px !important;
-            height: 16px !important;
+            width: 20px !important;
+            height: 20px !important;
             font-size: 0 !important;
             text-indent: 0 !important;
             background: currentColor !important;
@@ -10481,9 +10699,9 @@
     let dimOn = loadPref(KEY_DIM, false);
     let vignetteOn = loadPref(KEY_VIGNETTE, true);
     let topBtnOn = loadPref(KEY_TOP_BTN, true);
-    // ← / → for the previous / next episode in the reader: off until the
-    // reader turns it on (it changes what keys do while reading).
-    let arrowsOn = loadPref(KEY_ARROWS, false);
+    // ← / → for the previous / next episode in the reader: on by default
+    // (the user's call); a stored "off" stays off.
+    let arrowsOn = loadPref(KEY_ARROWS, true);
 
     // Windows contrast themes (forced colours): the OS already paints a
     // high-contrast palette, and under it the theme's mask icons and
@@ -10574,7 +10792,7 @@
             // Refresh the mirror, so the next page paints with these.
             vals.forEach((v, i) => { if (typeof v === 'boolean') { try { localStorage.setItem(MIRROR + keys[i], JSON.stringify(v)); } catch { /* storage blocked */ } } });
             const [t, d, v, b, , a] = vals;
-            if (typeof t === 'boolean' && t !== darkOn) { darkOn = t; applyTheme(); }
+            if (typeof t === 'boolean' && t !== darkOn) { darkOn = t; applyTheme(); if (themeActive()) domPass(); else undoDomTweaks(); }
             if (typeof d === 'boolean' && d !== dimOn) { dimOn = d; applyDim(); }
             if (typeof v === 'boolean' && v !== vignetteOn) { vignetteOn = v; applyVignette(); }
             if (typeof b === 'boolean' && b !== topBtnOn) { topBtnOn = b; applyTopButton(); }
@@ -10689,19 +10907,25 @@
         return e.code === want.code || key.toUpperCase() === want.letter;
     }
     // ← / → open the previous / next episode in the reader (the arrow-keys
-    // setting, off by default). Only on reader pages (www and m.), never
-    // while typing (comment box, search, any text field), never with a
+    // setting, on by default). Only on reader pages (www and m.), never
+    // while typing (comment box, search, any text field) or inside a widget
+    // that uses the arrows itself, never with a
     // modifier (Alt+← is the browser's Back), and once per press. It clicks
     // the site's own link (a._prevEpisode / a._nextEpisode, on both sites),
     // so the site's navigation runs; on the first / last episode that link
     // is a disabled <span> and the key does nothing. It works with the
     // theme on or off, like the reader dim.
+    const OWN_ARROWS = 'input, textarea, select, video, audio, em-gw-emoji-picker, [role="menu"], [role="listbox"], [role="tablist"], [role="radiogroup"], [role="slider"]';
     function episodeKey(e) {
         if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return false;
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return false;
         if (!/\/viewer\/?$/.test(location.pathname)) return false;
-        const t = e.target;
-        if (t && t.nodeType === 1 && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName))) return false;
+        // composedPath(), not e.target: for a field inside a shadow root (the
+        // emoji picker's search) the target is only the host element, and
+        // the key would leave the page and lose the comment being written.
+        const path = e.composedPath();
+        if (path[0] && path[0].isContentEditable) return false;
+        if (path.some(n => n.nodeType === 1 && n.matches(OWN_ARROWS))) return false;
         const link = document.querySelector(e.key === 'ArrowRight' ? 'a._nextEpisode' : 'a._prevEpisode');
         if (!link) return false;
         e.preventDefault();
@@ -10883,9 +11107,22 @@
     // where they look soft, so ask the same CDN for its 210px size. The
     // site re-renders Top Originals when its genre filter changes, which
     // is why this runs from the DOM pass, not once.
+    // The small cover stays until the large one has loaded: changing src
+    // straight away blanked it, and in a browser where the large request
+    // failed all ten covers stayed empty. data-wt-thumb holds the address
+    // already tried, so a failure isn't retried on every pass.
     function upgradeRankingThumbs() {
         document.querySelectorAll('.aside.viewer .lst_type1 img[src*="type=a92"]').forEach(img => {
-            img.src = img.src.replace('type=a92', 'type=a210');
+            const small = img.src;
+            if (img.dataset.wtThumb === small) return;
+            img.dataset.wtThumb = small;
+            const large = new Image();
+            large.onload = () => {
+                if (img.src !== small) return;  // re-rendered meanwhile
+                img.addEventListener('error', () => { if (img.src === large.src) img.src = small; }, { once: true });
+                img.src = large.src;
+            };
+            large.src = small.replace('type=a92', 'type=a210');
         });
     }
     // Reply toggles carry only translated text ("Replies 5", "Reply 1",
@@ -10929,17 +11166,56 @@
             if (box) box.toggleAttribute('data-wt-zero', ZERO_AMOUNT.test(a.textContent.trim()));
         });
     }
+    // Originals' weekday tabs say "MON": stamp the full name, which the CSS
+    // shows instead (attr()). It comes from the browser's own date names in
+    // the page's language, so there is no text to translate here.
+    const WEEKDAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
+    let weekdayName = null;
+    function tagWeekdays() {
+        if (weekdayName === false) return;
+        document.querySelectorAll('.snb_tab[data-update-schedule-item]:not([data-wt-day])').forEach(tab => {
+            const i = WEEKDAYS.indexOf(tab.dataset.updateScheduleItem);
+            if (i < 0) return;  // Completed
+            if (weekdayName === null) {
+                // The Thai edition says lang="th_TH", which Intl rejects by
+                // throwing. An unusable language keeps the site's short names.
+                const lang = document.documentElement.lang.replace(/_/g, '-');
+                try { weekdayName = new Intl.DateTimeFormat(lang, { weekday: 'long', timeZone: 'UTC' }); } catch { weekdayName = false; }
+            }
+            if (!weekdayName) return;
+            tab.dataset.wtDay = weekdayName.format(Date.UTC(2024, 0, 1 + i));  // 1 January 2024 was a Monday
+        });
+    }
+    // Originals / Categories: the list's series count goes on the selected
+    // tab, which frees the row for the sort switch. Inserted hidden; only
+    // the theme CSS shows it, and hides the original. Without a selected
+    // tab the count stays where it is.
+    function tagSeriesCount() {
+        const count = document.querySelector('.section_header > .series_count:not([data-wt-moved])');
+        const number = count && count.querySelector('.number + span') && count.querySelector('.number').textContent.trim();
+        const tab = number && document.querySelector('.snb_item.is_selected > .snb_tab');
+        if (!tab) return;
+        const badge = document.createElement('span');
+        badge.className = 'wt-tab-count';
+        badge.hidden = true;
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = number;
+        tab.append(badge);
+        count.dataset.wtMoved = '';
+    }
     // Episode strips (under the comic, and the toolbar's list): their header
     // shows the reading progress, and under the comic also the series title
     // (CSS attr()); the strips carry neither. The title is the site's own,
     // from the toolbar, so it is in the page's language; the progress is
     // numbers only. Counted once the page is parsed: while it loads, the
     // list is still growing.
+    const countedStrips = new WeakSet();
     function tagEpisodeStrip() {
         if (document.readyState === 'loading') return;
         for (const id of ['bottomEpisodeList', 'topEpisodeList']) {
             const strip = document.getElementById(id);
-            if (!strip || strip.dataset.wtPos) continue;
+            if (!strip || countedStrips.has(strip)) continue;
+            countedStrips.add(strip);
             if (id === 'bottomEpisodeList') {
                 const title = document.querySelector('#toolbar .subj_info .subj');
                 const text = title && (title.getAttribute('title') || title.textContent).trim();
@@ -10951,6 +11227,43 @@
             strip.dataset.wtPos = `${pos} / ${items.length}`;
             strip.dataset.wtProgress = String(Math.round(pos / items.length * 20));
         }
+    }
+    // Previous / next episode cards under the comic: real links (middle-click
+    // opens a tab) with the addresses and the translated names of the
+    // toolbar's ‹ ›, and the episode's title from the strip. On the first /
+    // last episode the site has no link for that side, so neither do we.
+    // Inserted hidden; only the theme CSS shows it.
+    function addEpisodeNav() {
+        if (document.readyState === 'loading') return;
+        const strip = document.getElementById('bottomEpisodeList');
+        if (!strip || document.getElementById('wtEpisodeNav')) return;
+        const cards = [['prev', 'a._prevEpisode'], ['next', 'a._nextEpisode']].map(([side, sel]) => {
+            const link = document.querySelector(sel);
+            if (!link || !link.href) return null;
+            const no = (link.search.match(/[?&]episode_no=(\d+)/) || [])[1];
+            const subj = no && strip.querySelector(`li[data-episode-no="${no}"] .subj`);
+            const a = document.createElement('a');
+            a.className = `wt-ep-link wt-ep-${side}`;
+            a.href = link.href;
+            const text = document.createElement('span');
+            text.className = 'wt-ep-text';
+            for (const [cls, words] of [['wt-ep-label', link.title || link.textContent], ['wt-ep-title', subj && subj.textContent]]) {
+                if (!words || !words.trim()) continue;
+                const line = document.createElement('span');
+                line.className = cls;
+                line.textContent = words.trim();
+                text.append(line, ' ');  // the space keeps the two apart for screen readers
+            }
+            a.append(text);
+            return a;
+        }).filter(Boolean);
+        if (!cards.length) return;
+        const nav = document.createElement('div');
+        nav.id = 'wtEpisodeNav';
+        nav.className = 'wt-ep-nav';
+        nav.hidden = true;
+        nav.append(...cards);
+        (document.querySelector('.viewer_lst > .viewer_info_area') || strip).before(nav);
     }
     // Creator bio (community app): its two-line clamp cuts letter by
     // letter, so a folded bio ended mid-word ("…for publishers such as
@@ -11046,7 +11359,10 @@
         upgradeRankingThumbs();
         tagGenreLabels();
         tagPatronAmount();
+        tagWeekdays();
+        tagSeriesCount();
         tagEpisodeStrip();
+        addEpisodeNav();
         trimBioCut();
         darkenEmojiPickers();
         darkenConsentBanner();
@@ -11055,8 +11371,8 @@
         if (document.readyState !== 'loading') clampSynopsis();
     }
     // Theme turned off: put the site's own markup back where the light site
-    // would show it. (data-wt-* attributes and the hidden synopsis button
-    // have no effect without the theme CSS.)
+    // would show it. (data-wt-* attributes, the hidden synopsis button
+    // and the hidden episode cards have no effect without the theme CSS.)
     function undoDomTweaks() {
         document.querySelectorAll('[data-wt-genre]').forEach(p => {
             const key = p.dataset.wtGenre;

@@ -93,7 +93,7 @@ The toggles are also in your userscript manager's menu (click its icon while on 
 
 **Edge shading** darkens the empty margins to the left and right of the page on wide windows, which frames the page. It never covers the page itself, so on narrower windows there is nothing to shade. It's on by default and is part of dark mode.
 
-**Arrow keys for episodes:** turn on **Turn on ← / → for previous / next episode** in the menu (or the Toonlight toolbar button), and the `←` and `→` keys open the previous and next episode while you read. It's off by default. The keys are ignored while you type a comment or search, and with `Alt` or `Shift` held, so `Alt + ←` still goes Back. It works on the mobile site too, and whether dark mode is on or off.
+**Changing episodes:** the `←` and `→` keys open the previous and next episode while you read. They're on by default; turn them off with **Turn off ← / → for previous / next episode** in the menu (or the Toonlight toolbar button). With a mouse, use the two large previous / next episode buttons under the comic (part of dark mode). The keys are ignored while you type a comment or search, and with `Alt` or `Shift` held, so `Alt + ←` still goes Back. It works on the mobile site too, and whether dark mode is on or off.
 
 **Scroll-to-top button:** the round arrow button in the episode reader can be hidden from the menu (**Hide scroll-to-top button in reader**; the entry then reads **Show scroll-to-top button in reader** to bring it back). It's shown by default, it stays hidden whether dark mode is on or off, and the `Home` key still jumps to the top.
 
@@ -106,7 +106,7 @@ The toggles are also in your userscript manager's menu (click its icon while on 
 - Under the last panel, Like and Subscribe are two equal green buttons. Liking an episode turns the button deep orange with a short burst of flames.
 - Under the comic, the series' other episodes sit in one card: large covers with each episode's title on them, the series name on top and a wide ‹ › pager. The rankings sit in a row of large, sharp covers above the comments.
 - In the top toolbar, previous / episode number / next is one tidy capsule with big buttons; the number opens and closes the episode list.
-- Optional: turn on the `←` / `→` keys for the previous and next episode (see [Using it](#using-it)).
+- The `←` and `→` keys open the previous and next episode (see [Using it](#using-it)).
 - On wide screens, the empty margins beside the page are gently shaded (edge shading, `Alt + Shift + V`).
 
 ### Comments
@@ -127,7 +127,7 @@ WEBTOON's comment section comes with a dark colour set that the site never switc
 
 ### Browsing
 
-- The page you're on lights up in the main menu like a green neon sign.
+- The page you're on is underlined in green in the main menu.
 - Home, Originals, Rankings and CANVAS get dark cards, readable genre colours, clear tabs and sort switches, and page numbers that are easy to spot.
 - If you're logged in, your name shows straight away, without a LOG IN button flashing first.
 
