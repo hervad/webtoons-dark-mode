@@ -17,25 +17,37 @@ This writes `dist/toonlight-<version>-chrome.zip` (Chrome and Edge), `dist/toonl
 > A hand-made dark theme for WEBTOON that never touches the comic art, from reader to comments. Not affiliated with NAVER WEBTOON.
 
 **Description** (paste only the text, not this guide; Chrome and Edge show plain text, so the bullets are `•` characters, which read well in all three stores):
-> Toonlight is a dark theme made for WEBTOON, and only WEBTOON. The comics stay exactly as the artist drew them.
+> Toonlight is a dark mode made only for WEBTOON (webtoons.com). The comics keep their original colours.
 >
-> General-purpose dark-mode tools have to work on every website, so they guess: they invert or recolour whatever they find. On WEBTOON that can catch cover art and stickers, let white pop-ups slip through and leave buttons grey on grey. Toonlight was made by hand for WEBTOON's own pages instead, and it never puts a filter or a colour change on a comic panel.
+> General dark-mode tools recolour whatever they find, cover art included. Toonlight was made by hand for WEBTOON's own pages, and it never puts a colour filter on a comic panel.
 >
 > What you get:
 >
-> • Reading: the panels sit on a dark page as one long card, with no seams or white gaps. An optional night dim (Alt+Shift+N) lowers only the panels' brightness.
-> • Comments: WEBTOON's comment section has a dark colour set that the site never switches on. Toonlight turns it on and finishes the job: one calm panel, coloured letter avatars, amber TOP comments, clear reply threads, and dark emoji and GIF pickers.
-> • Series pages: the title sits on the cover art. Unread episodes have a green dot and read ones are muted, so you can see where you stopped at a glance.
-> • Browsing: dark cards for Home, Originals, Rankings and CANVAS, readable genre colours, a large, clear main menu with the page you're on in green, and a long search bar in the header (Ctrl+K).
-> • Everywhere else: login, account settings, creator profiles, community feeds, search, pop-ups and the cookie banner.
-> • On phones: the mobile site (m.webtoons.com) is dark from top to bottom in Firefox for Android.
-> • No white flash while pages load. Text meets WCAG AA contrast, keyboard focus is visible, and "reduce motion" is respected.
-> • Turn it on or off with Alt+Shift+T or the toolbar button. The ← / → keys open the previous / next episode (you can switch that off in the toolbar popup).
-> • Private and light: no tracking, no data collection, no requests of its own.
+> • Reader: the panels form one strip without white gaps. Large buttons under the comic open the previous and next episode, and so do the ← / → keys.
+> • Reader dim: lowers only the brightness of the panels, for reading in a dark room.
+> • Comments: one calm panel with larger text, coloured letter avatars, TOP comments in amber, and dark emoji and GIF pickers.
+> • Series pages: unread episodes have a green dot and the ones you've read are muted, so you can see where you stopped.
+> • Browsing: dark cards, a large, clear menu, a search bar in the header (Ctrl+K), and a More categories button for rows that don't fit.
+> • Everything else: login, account pages, creator profiles, community posts, pop-ups and the cookie banner.
+> • Easy on the eyes: pages open dark, without a white flash. Text has readable contrast (WCAG AA), keyboard focus is visible, and "reduce motion" is respected.
+>
+> Shortcuts:
+>
+> • Alt+Shift+T: dark mode on or off
+> • Alt+Shift+N: reader dim
+> • Alt+Shift+V: edge shading, the darker margins beside the page
+> • ← / →: previous or next episode while you read
+>
+> All settings are also in the toolbar button, where you can switch off the arrow keys.
+>
+> Private: no tracking and no data collection. Your settings stay on your device.
 >
 > Toonlight is an independent project and is not affiliated with, endorsed by or sponsored by NAVER WEBTOON. WEBTOON is a trademark of NAVER WEBTOON.
 >
 > Source code and changelog: https://github.com/hervad/webtoons-dark-mode
+
+**Firefox only,** one more line after "Everything else" (Edge refuses a text that names another browser, and Chrome has no extensions on phones):
+> • On phones: the mobile site (m.webtoons.com) is dark too, in Firefox for Android.
 
 **Images:** the set is in `dist/store/`, all 24-bit PNG without alpha (Chrome refuses alpha). Before a release, check that they show the current look and that the popup shot lists every setting:
 
@@ -44,15 +56,15 @@ This writes `dist/toonlight-<version>-chrome.zip` (Chrome and Edge), `dist/toonl
 - `promo-large-1400x560.png`: Edge's large promo tile, used only if Microsoft features the item in a banner. It is all original: the moon icon, text in Inter (SIL OFL, which allows logo use), an abstract page sketch of plain shapes, WEBTOON only as plain grey text, and a "Not affiliated" line.
 - Store icon: `extension/icons/icon-128.png` (Chrome, AMO); Edge wants `store-logo-300.png` (300 × 300).
 
-They are build output and stay out of git (`dist/` is ignored); the README's smaller copies are in `docs/screenshots/`. `python -I tools/make-icons.py` redraws the 300 px logo; the screenshots and tiles come from local tools in `.claude/tools/` (`store-images.py`, `promo-large.py`, on the other machine). On the Fedora machine, `.claude/tools/store-popup.sh <out.png>` remakes `5-reader-popup.png` from the built `dist/chrome` popup (a stub supplies the menu labels; add a new setting's label to its `LABELS`), and `shot.mjs` with `W=1600 H=1000`, scaled to 1280 × 800, makes the reader shots (`2-reader-end.png`: the end card and the episode strip of Office Romance Contract episode 1).
+They are build output and stay out of git (`dist/` is ignored); the README's smaller copies are in `docs/screenshots/`. `python -I tools/make-icons.py` redraws the 300 px logo; the screenshots and tiles come from local tools in `.claude/tools/` (`store-images.py`, `promo-small.py`, `promo-large.py`, on the Windows machine). On the Fedora machine, `.claude/tools/store-popup.sh <out.png>` remakes `5-reader-popup.png` from the built `dist/chrome` popup (a stub supplies the menu labels; add a new setting's label to its `LABELS`), and `shot.mjs` with `W=1600 H=1000`, scaled to 1280 × 800, makes the reader shots (`2-reader-end.png`: the end card and the episode strip of Office Romance Contract episode 1).
 
 Captions, where a store asks:
 
 1. Series page: episode list, sidebar and synopsis
-2. The end of an episode: like, subscribe and the episode strip
+2. The end of an episode: previous and next buttons, Like, Subscribe and the other episodes
 3. Comments in one clean panel
 4. Originals: cover cards with genre colours
-5. The toolbar popup with the reader settings
+5. The comic in its own colours, with the settings in the toolbar button
 
 **URLs:**
 
@@ -84,8 +96,8 @@ Captions, where a store asks:
 3. **Privacy:**
    - Single purpose: "Applies a dark theme to the WEBTOON website (www.webtoons.com, m.webtoons.com and its login pages on account.webtoon.com). It restyles the site's pages (menus, lists, comments, sidebars) and never alters the comic images."
    - `storage` justification: "Saves the user's own theme settings on their device: dark mode on/off, reader dim on/off, edge shading on/off, whether the reader's scroll-to-top button is hidden, whether the ← / → keys open the previous / next episode, and a yes / no flag for whether the last page showed you as logged in (so that the LOG IN button doesn't flash; no name or account details). Nothing is sent anywhere."
-   - Host permission justification: "The extension's only function is to restyle webtoons.com, so its content script (a stylesheet plus a small script that applies it before the page first paints, avoiding a white flash) must run on www.webtoons.com, m.webtoons.com and account.webtoon.com. The last one holds WEBTOON's login and sign-up pages: there the script only switches on the site's own dark design and never reads the forms. It runs on no other site and makes no network requests."
-   - Remote code: **No** (check it; the form can come up with Yes selected).
+   - Host permission justification: "The extension's only function is to restyle webtoons.com, so its content script (a stylesheet plus a small script that applies it before the page first paints, avoiding a white flash) must run on www.webtoons.com, m.webtoons.com and account.webtoon.com. The last one holds WEBTOON's login and sign-up pages: there the script only switches on the site's own dark design and never reads the forms. It runs on no other site. Its only request loads the reader's small ranking covers in a sharper size from WEBTOON's own image server."
+   - Remote code: **No**, if the form asks (it can come up with Yes selected). On 2026-12-28 the question was no longer there.
    - Data usage: tick none of the data types; tick all three certifications.
    - Privacy policy URL: as above (required).
    - The yellow "Host Permission … in-depth review" warning is normal for any content script on a site; nothing to change.
@@ -108,11 +120,11 @@ Captions, where a store asks:
 3. **Properties:** category Accessibility; website and support URLs as above; mature content unticked.
 4. **Privacy:** the same single-purpose and `storage` texts as Chrome (Edge asks no host-permission question); remote code No; no data types; privacy policy URL; all three certifications.
 5. **Store listings → English (United States) → Edit details:** description, `store-logo-300.png`, both promo tiles, the five screenshots with captions, and search terms.
-   - **Description:** the text above **without the "On phones … Firefox for Android" bullet**. Edge refuses to save a description that names another browser ("Avoid referencing other browsers … such as Firefox"), and on desktop Edge m.webtoons.com redirects to www anyway.
+   - **Description:** the text above, **without the Firefox-only line**. Edge refuses to save a description that names another browser ("Avoid referencing other browsers … such as Firefox"), and on desktop Edge m.webtoons.com redirects to www anyway.
    - **Screenshots** can't be reordered: a replaced one (trash, then Add Image) goes to the end.
-   - **Search terms:** at most 7, at most 30 characters each, 21 words in total, added **one per Add Term**. Seven terms pasted as one comma list gave "Something went wrong"; an eighth term greys out Save draft. Current set: `dark mode`, `webtoons`, `dark theme`, `night mode`, `comics`, `manhwa`, `comic reader`. No other products' names (store policy).
+   - **Search terms:** at most 7, at most 30 characters each, 21 words in total, added **one per Add Term**. Seven terms pasted as one comma list gave "Something went wrong"; an eighth term greys out Save draft. Current set: `dark mode`, `webtoon`, `webtoons`, `dark theme`, `night mode`, `comics`, `manhwa`. No other products' names (store policy).
    - **Save draft**, then **Close**, then reload: the row must say Complete before Publish works.
-6. **Publish → Submit your extension:** answer **Yes** to "Does a tester need … other info": with No, the notes box is disabled, and Microsoft warns that submissions without notes may be flagged. Notes for certification:
+6. **Publish → Submit your extension:** answer **Yes** to "Does a tester need … other info": with No, the notes box is disabled, and Microsoft warns that submissions without notes may be flagged. Notes for certification (under 2,000 characters):
 
    ```text
    No account or setup needed. Open any page on https://www.webtoons.com (for example https://www.webtoons.com/en/originals or any series page and episode): the dark theme applies automatically on first run. The mobile site m.webtoons.com is themed too (it needs a phone user agent; on desktop it redirects to www).
@@ -127,7 +139,7 @@ Captions, where a store asks:
    - On by default (toolbar popup: "Turn off ← / → for previous / next episode"): the ← and → keys open the previous and next episode in the reader. They do nothing while typing in a field.
    - The toolbar button opens a popup with the same settings.
 
-   The extension only runs on www.webtoons.com, m.webtoons.com and account.webtoon.com (WEBTOON's login pages, where it only switches on the site's own dark design and never reads the forms). It uses the "storage" permission to save these settings locally, collects no data, loads no remote code and makes no network requests of its own. Source code: https://github.com/hervad/webtoons-dark-mode
+   The extension only runs on www.webtoons.com, m.webtoons.com and account.webtoon.com (WEBTOON's login pages, where it only switches on the site's own dark design and never reads the forms). It uses the "storage" permission to save these settings locally, collects no data, and loads no remote code. Its only request loads the reader's small ranking covers in a sharper size from WEBTOON's own image server. Source code: https://github.com/hervad/webtoons-dark-mode
    ```
 
 7. Review takes up to 7 business days. The listing URL appears on the Extension overview once it's published.
@@ -222,9 +234,9 @@ The README shows one count: **Chrome Web Store users** (shields.io `chrome-web-s
 
 - the `storage` justification (Chrome **Privacy**, Edge **Privacy**) names every saved setting;
 - the test steps in the Edge certification notes and the AMO reviewer notes;
-- the description (here first, then Chrome **Store listing**, Edge **Store listings → Edit details**, AMO **Edit Product Page → Describe Add-on**; Edge without the Firefox bullet);
+- the description (here first, then Chrome **Store listing**, Edge **Store listings → Edit details**, AMO **Edit Product Page → Describe Add-on**; only AMO gets the Firefox-only line);
 - the screenshots (`store-popup.sh` for the popup). Captions: Chrome has none; on AMO and Edge reuse the captions above. AMO listing text and images aren't reviewed and change at once; Chrome and Edge send them through review with the next submission.
 
-**When `PRIVACY.md` changes,** paste it again into AMO's privacy policy field. **When a site is added,** update the single purpose (Chrome and Edge), Chrome's host permission justification, the Edge certification notes, the AMO reviewer notes and the AlternativeTo description.
+**When `PRIVACY.md` changes,** paste it again into AMO's privacy policy field (**Manage Authors & License**, not Edit Product Page). **When a site is added,** update the single purpose (Chrome and Edge), Chrome's host permission justification, the Edge certification notes, the AMO reviewer notes and the AlternativeTo description.
 
 AMO's tags come from a fixed list; only `dark mode` fits.
