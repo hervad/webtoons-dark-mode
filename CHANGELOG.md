@@ -12,18 +12,22 @@ Builds 1.0.17–1.0.34 and 1.0.52–1.0.57 were published without an entry here;
 
 ### Added
 
-- **Reader:** two large buttons right under the comic open the previous and the next episode, each with that episode's title. Before, a mouse reader had to find the current episode among the covers and click the one after it.
+- **Reader:** two large buttons right under the comic open the previous and the next episode, each with that episode's title and a large arrow at its edge. Before, a mouse reader had to find the current episode among the covers and click the one after it.
 
 ### Changed
 
 - **Arrow keys for episodes** (`←` / `→`) are on by default. If you turned them off, they stay off.
 - **Reader:** the Trending & Popular and Top Originals headings have the green bar of the other section headings.
 - **Header:** the menu is calmer. The page you're on is white with a green line under it instead of a neon sign, the other items are grey, and the links and buttons on the right are quieter.
-- **Weekday and ranking tabs** fill the page's width. Days are written in full, and Completed is set apart from them. The selected tab sits on a green-tinted pill and shows how many series the list has.
-- **Sorting** looks the same everywhere: one full-width switch on Originals, Categories, CANVAS lists and a series' episode list. The covers start higher on the page.
+- **Weekday and ranking tabs** fill the page's width. Days are written in full, and Completed is set apart from them. The selected tab shows how many series the list has, in a small badge.
+- **Selected tabs, page numbers and sort options** are white on solid green everywhere, also Trending / Popular on the home page. Green text on dark green was hard to read.
+- **Sorting** looks the same everywhere: one full-width switch with bright labels on Originals, Categories, CANVAS lists and a series' episode list. The covers start higher on the page.
 - **Rankings:** the arrow of a series that lost places is blue. The grey one was hard to see.
 - **Reader:** episode and ranking titles show up to three lines instead of two.
+- **Series page:** the number of episodes is a heading of its own above the sort buttons.
+- **Series page:** the description and the app's QR code sit on raised tiles instead of straight on the card. The button that opens a long description is as wide as its tile.
 - **Series page:** the flames in the episode list line up in one column.
+- **Comments:** the ⋮ menu (Report / Cancel) is as narrow as its words.
 
 ### Fixed
 
@@ -31,7 +35,7 @@ Builds 1.0.17–1.0.34 and 1.0.52–1.0.57 were published without an entry here;
 - **Series page:** a series note ("… will return!") shows one megaphone, not two.
 - **Reader:** the covers in Trending & Popular and Top Originals could stay empty. The theme replaced each cover with a sharper one before that one had loaded; now the original stays until the sharper one is there.
 - **Weekday tabs:** days you had already opened were white and the others grey.
-- **Reader:** titles on the episode covers lost the bottoms of letters such as g and y, and headings sat a little below their green bar.
+- **Reader:** titles on the episode covers lost the bottoms of letters such as g and y, and headings, "CANVAS Weekly round-up" among them, sat a little below their green bar.
 - **Arrow keys:** `←` / `→` in the emoji picker's search no longer leave the page.
 - **Toonlight, Greasemonkey, Safari:** when the saved dark-mode setting arrives after the page has started, the page's labels now follow it at once.
 

@@ -200,8 +200,8 @@ The palette is the first block in the script. These are the main values:
 --wt-text-mute:     #979ea8;  /* least important text */
 --wt-text-read:     #9aa1ab;  /* titles of episodes you've read, focus ring */
 --wt-link:          #7cb6ff;  /* links on hover, text links */
---wt-accent:        #00d564;  /* WEBTOON green: selected tabs, highlights */
---wt-key:           linear-gradient(180deg, #157f45, #0f6a39);  /* green buttons */
+--wt-accent:        #00d564;  /* WEBTOON green: markers, hovered titles, highlights */
+--wt-key:           linear-gradient(180deg, #157f45, #0f6a39);  /* green buttons, selected tabs, pages and sort options */
 ```
 
 Some colours are fixed in the rules rather than in the palette, such as the amber of notices and top comments and the orange of the like flame, so not everything can be changed here.

@@ -56,7 +56,7 @@
 - **`routeBodyClass()` / `syncBodyClasses()`:** set `body.wt-viewer` (`…/viewer`), `wt-detail` (`…/list?title_no=`) or `wt-home` (`/<lang>/`, originals, genres, ranking, search) from the URL before first paint, on www only; a DOM check at DOMContentLoaded corrects them.
 - **`tuneContestBanners()`:** marks light `.contest_banner` creatives with `data-wt-light`.
 - **Click fixes listener:** one capture-phase `click` listener, active only while the theme is on. Reader toolbar: a click on `#toolbar ._btnOpenEpisodeList` while `#topEpisodeList.unfd` (open) clicks the site's own `._btnCloseEpisodeList` instead (the site binds `#N` to open only; the theme's ▾ promises a toggle). /canvas sort: a click on `.sort_area._sorting .sort_box a[data-sort]` loads the URL with `sortOrder=<data-sort>` and drops `page`. The site ignores option clicks while its own menu is closed.
-- **`clampSynopsis()`:** clamps a synopsis longer than 8 lines and adds a `hidden` `button.wt-summary-toggle` whose `aria-label` is in the page's language (`SYNOPSIS_LABEL`).
+- **`clampSynopsis()`:** clamps a synopsis longer than 9 lines (the tile's padding not counted) and adds a `hidden` `button.wt-summary-toggle` whose `aria-label` is in the page's language (`SYNOPSIS_LABEL`).
 - **DOM-pass helpers:**
 
   | Helper | What it does |
@@ -137,7 +137,7 @@ Before the October 2026 audit, every DOM change restyled the whole document (rea
   - Primary buttons are the **key**: white text on `--wt-key` (`#157f45 → #0f6a39`), hover `--wt-key-hover` (`#18874b → #127843`), edge `--wt-key-edge`.
   - White must be at least 4.5:1 on every stop (B5). No `brightness()` on key hovers.
   - Never black text on bright green (the user rejected it).
-  - Selected tabs, the pager's current page and sort switches are a green-**tinted** chip (`rgba(0,213,100,.14)`, `--wt-accent-soft` text, green ring), never solid green.
+  - Selected items (sub-nav tabs, the pager's current page, sort switches, home tabs) are the **key** too: white text on `--wt-key` with a `--wt-key-edge` ring, no glow (the user's call, December 2026: green text on a green tint was hard to read). The tint with `--wt-accent-soft` text stays for hovers and states such as Subscribed.
 - **Amber** (`#ffc233`; text on amber `#fff1d0`, hover `#ffd666`) means "heads up": NOTE, age-rating notes, the NOTICE chip, hiatus, TOP comments, the CANVAS reader age strip. Keep it off actions, except the user's picks: the profile Follow key, Redeem Free Coins and the comment send icon.
 - **Coral** is Patreon. The **orange flame** (`#ff6a24`, core `#ffd25e`) is likes. **Red** is destructive or a downvote.
 - **`::selection`** is blue `rgba(84,140,230,.5)` with white text (the user's call).
@@ -221,9 +221,9 @@ Each rule's comment holds its full spec. These are the constraints a session mus
 - **Sub-nav:**
   - The separator is `.snb_wrap::after` (`z-index: 10`), not `border-bottom`: `.snb_inner` paints over the parent's border.
   - Tab hover is a pill on `.snb_tab::before` (`inset: 12px -12px`, `z-index: -1`, the tab `isolation: isolate`).
-  - The selected tab keeps the pill in the green tint (the user's call): a line would repeat the header's.
+  - The selected tab's pill is the green key under white text (the user's call); a line would repeat the header's.
   - A row that fits (weekdays, rankings: `.snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll)`) spans the covers' 1200 px in equal tabs (the user's call). Weekdays show their full name (`data-wt-day`); Completed is set apart by a divider and a tick. A scrolling row (`.type_scroll`) clips, so it gets 12 px side padding for the first and last pill.
-  - The selected tab carries the list's series count (`.wt-tab-count`, from `tagSeriesCount()`).
+  - The selected tab carries the list's series count (`.wt-tab-count`, from `tagSeriesCount()`) in a dark badge of its own (`rgba(0,0,0,.35)`, white digits), so it doesn't read as part of the name (the user's call).
   - Colour rules start `.snb_item .snb_tab`: `a:visited` outranks a single class, which turned opened tabs white.
   - Never `font-size: inherit` on the active tab: its `<li>` is 12 px.
   - The scroll arrows (`.snb_wrap .snb_inner .btn_snb_*`) centre their 34 px disc from the midpoint (the button is narrower than the disc), and the site toggles their `display`.
@@ -243,7 +243,7 @@ Each rule's comment holds its full spec. These are the constraints a session mus
 - **Rank numbers:** `.ranking_number_N:before { content: "N" !important }` for N = 1–30, unscoped (home and /rankings). The sprite stops at 10, and /rankings goes to 30.
 - **Rank changes** (`.trending.up` / `.down`): drawn triangles, green up and blue (`--wt-link`) down; the site's grey one vanished on dark, and the user found red too alarming. Also on the mobile home page.
 - **Home section headers** (desktop only):
-  - 26 px title behind a green bar, `.button_view_all` a ghost pill, `.main_section_tab` glass pills with a tinted selected chip.
+  - 26 px title behind a green bar, `.button_view_all` a ghost pill, `.main_section_tab` glass pills, the selected one the green key.
   - The selector `:not(:has(> .series_count))` leaves the /originals header alone.
 - **/originals header** (`.section_header:has(> .series_count)`):
   - The shared sort switch over the full width; the count sits on the selected tab (the user's call, December 2026). With no selected tab the count stays above the switch, a quiet note (the user found a large one too loud).
@@ -257,7 +257,7 @@ Each rule's comment holds its full spec. These are the constraints a session mus
 - **Two DOM families** need parallel rules: home is `.discover_*`; genre lists are `.challenge_cont_area > .challenge_lst > ul > li > a.challenge_item`.
 - **List layout:** 800 px grid card + 24 px gutter + 296 px rail; the banner, Top CANVAS and Up & Coming are the rail's width, **16 px apart** (B8; `.aside.challenge .ranking_lst.viewer { gap: 16px }`). `.challenge_cont_area` needs `box-sizing: border-box` (or the rail drops below) and `overflow: visible` down the list; `.ban_area` needs `aspect-ratio: 1` (its image is absolute).
 - **Covers:** `.img_area` is the rounded, clipped box, never the anchor (that clipped the text). Hover is darken + green title, as on every listing page; a zoom + ring was rejected.
-- **Sort switch, one look for three markups** (the user's call, December 2026): `.section_header .sort_area` (listing pages), `.detail_sort_area .sort_area` (a series' episodes) and `.sort_area._sorting .sort_box` (/canvas lists). It fills its row in equal 40 px options (the user's call: a compact one left the row empty), a flat green tint on the current one; on a series page "N Episodes" stays at its left; edit the shared "Sort switch" rules. On /canvas it is the site's dropdown shown open (option `<ul>` always shown, trigger hidden) and the JS listener navigates; its resets stay in the CANVAS block. Scope it with `._sorting` so the `._filterArea` dropdown keeps its rules.
+- **Sort switch, one look for three markups** (the user's call, December 2026): `.section_header .sort_area` (listing pages), `.detail_sort_area .sort_area` (a series' episodes) and `.sort_area._sorting .sort_box` (/canvas lists). It fills its row in equal 40 px options (the user's call: a compact one left the row empty), the green key with white text on the current one and bright `--wt-text` 15 px on the others (the user's call: dim grey was hard to read); on a series page "N Episodes" is a 20 px section heading with the green bar on its own row above (the user's call: beside the buttons it looked out of place); edit the shared "Sort switch" rules. On /canvas it is the site's dropdown shown open (option `<ul>` always shown, trigger hidden) and the JS listener navigates; its resets stay in the CANVAS block. Scope it with `._sorting` so the `._filterArea` dropdown keeps its rules.
 - **Genre labels** on lists and the rail get their `g_*` class from `tagGenreLabels()`.
 - **Home:** `.discover_lst` is a 6-column grid; Popular By Category hides the other genres inline, so it needs the `[style*="none"]` guard. The cards grow outward (−24 px side margins) so the site's tiles keep their place, 24 px apart.
 - **"Recommended series":** never change the 1130 px `.discover_spot_rolling` width (the flicking JS pages by it). Prev / dots / next (`.paging`) are one capsule on the header row (the user's request). Hover only darkens the cover: no ring (a white ring read as one more line; the user's call). Its heading keeps the green bar like every section heading (the user's call); the current page dot is white.
@@ -275,7 +275,7 @@ Each rule's comment holds its full spec. These are the constraints a session mus
 ### Series page
 
 - **Layout:** `.detail_bg + .cont_box` stays transparent (or the artwork is hidden). `.aside.detail` is pinned at `box-sizing: border-box; width: 389px`: any wider and it drops under the list.
-- **Pager** (`div.paginate:not(.v2):not(.episode_lst *)`): stays `display: flex` (`block` turned the sprite `::before` into a full-width line); no `position` / `clear` rules; hover is `a:not([aria-current="true"])` so the current page keeps its pill; idle pages and arrows are 36 px glass pills with bright 600 digits (grey digits were easy to miss, the user's call); the hide rule is `> :not(.blind)` so the accessible names survive.
+- **Pager** (`div.paginate:not(.v2):not(.episode_lst *)`): stays `display: flex` (`block` turned the sprite `::before` into a full-width line); no `position` / `clear` rules; hover is `a:not([aria-current="true"])` so the current page keeps its pill (the green key, white digits); idle pages and arrows are 36 px glass pills with bright 600 digits (grey digits were easy to miss, the user's call); the hide rule is `> :not(.blind)` so the accessible names survive.
 - **Episode rows** (`li.detail_list_item > a.detail_list_link`):
   - Rows are faint tiles (`.025`) with no dividers.
   - The title is 19 px, capped at `30ch`. On hover it unwraps to 3 lines × 24 px, which fits beside the 73 px thumbnail, so the row never changes height.
@@ -288,8 +288,9 @@ Each rule's comment holds its full spec. These are the constraints a session mus
 - **Likes:** a flame drawn as **two masks** (`--wt-flame-mask` + `--wt-flame-core`), so `:visited` can grey it. Never a coloured image.
 - **Sidebar:**
   - **Status band:** `.day_info` turns amber when `:has(.txt_ico_hiatus)` (untested live).
-  - **Synopsis:** the site's face at 17 px, regular, flat on the card (a recessed panel was rejected).
+  - **Synopsis:** the site's face at 17 px, regular, on a raised tile (`#2c3035`, lighter than the card; the user's call: flat on the card looked dull, a darker recessed panel was rejected). The fill is opaque: a clamped text fades into it through `::after` (a mask would fade the tile), and the clamped tile has no bottom padding, or the seventh line shows in it. The toggle is the tile's full-width foot.
     - Only `.wt-summary-toggle[hidden] { display: block }` shows the toggle; its state is `aria-expanded`.
+  - **QR code** (`.aside_install_app`, Originals): the same raised tile, the code at its native 66 px on a white rounded card. Never filter it: phones need black on white.
   - **Buttons, Originals** (`.aside_cta`, rebuilt by the site in late 2026, at the top of the card): `.btn_read` is the green key with ▶ (the site's script swaps "Read Episode 1" for "Continue reading" in place); `.btn_subscribe` is glass with a mask +, and a green tint with a tick when `aria-pressed="true"`. The site fixes the block at 317 px, so it needs `width: 100%`.
   - **Read buttons, CANVAS** (`.aside_btn .btn_type7`, the old markup, still live there): a leading icon on `::before`; `.ico_arr21` hidden; labels stay the site's.
     - `#continueRead` needs the `[style*="none"]` guard.
@@ -315,7 +316,7 @@ Each rule's comment holds its full spec. These are the constraints a session mus
   - Only `.viewer_lst` needs `overflow: visible`.
 - **Toolbar:** `.tool_area` is 10000 (needs the `#container` fix); its icons are 36 px mask discs; `.paginate.v2` (prev / #N / next) is excluded from the page pager.
 - **Episode navigator (`.paginate.v2`):** one segmented capsule "‹ | #N ▾ | ›" (the user's call, October 2026, after pager / menu-button research). The container spans the 1400 px toolbar, so the capsule is `width: max-content`, 40 px tall (5 px down to centre it in the 51 px bar). Segments are wide so nobody has to aim (the user's call): arrows 88 × 38 px, `#N` at least 96 px, 20 px bold, `user-select: none` (each click selected the number). A second click on `#N` closes the list (the click fixes listener), and the ▾ turns up while it's open (`.paginate.v2:has(~ #topEpisodeList.unfd)`). The site's own margin on `#N` is reset (it put #N 6 px low; no `translateY` nudge). Chevrons are masks. Hover is a neutral tint, never green. The focus ring is inset (−3 px). A disabled end is `span.pg_prev.dim`, dimmed in place. Mobile's pager is plain `.paginate`, untouched. The CANVAS `.age_text` band is amber: change only its colours, the viewer's top padding is sized for it.
-- **Previous / next episode cards (`.wt-ep-nav`):** two 84 px links, 800 px wide together like the comic and the end card, between the two (the user's call, December 2026: the strip's ‹ › only page its covers). The arrow is a chevron (`::after`) on a 48 px circle (`::before`). Next is the green key, previous is glass; a lone card takes the full width. Labels are the site's own link `title`s. No cover images, no prefetch. Only `.wt-ep-nav[hidden] { display: flex }` shows it.
+- **Previous / next episode cards (`.wt-ep-nav`):** two 84 px links, 800 px wide together like the comic and the end card, between the two (the user's call, December 2026: the strip's ‹ › only page its covers). The arrow is a bare 44 px chevron (`::after`) at the outer edge, the text (14 / 22 px) centred in the rest (the user's call: a chevron in a circle read as a button inside the button). Next is the green key, previous is glass; a lone card takes the full width. Labels are the site's own link `title`s. No cover images, no prefetch. Only `.wt-ep-nav[hidden] { display: flex }` shows it.
 - **After the comic:** one block, declared after the generic WCC rules so it wins by source order. The end card (`.viewer_info_area`) is 800 px; the episode strip and `.induce_app_area` are 1200 px, on the comments grid.
 - **End card:** Like and Subscribe are equal 60 px keys. Liked is `.lnk_like.bx:is([aria-pressed="true"], :has(> .ico_like2.on))` (the site marks it with `.on` on the flame): solid `#c2410c → #9a3412`, white text, a flame burst.
 - **Share icons** (`.spi_area a[class^="ico_"]`): masks, with the per-network `--wt-share` / `--wt-brand` variables set unscoped. The end card, the series header and the toolbar all use them.
@@ -351,7 +352,7 @@ Each rule's comment holds its full spec. These are the constraints a session mus
   - **Thread:** a TOP comment's reply thread stays inside the block on a fainter wash with a dimmer left edge (`rgba(255,194,51,.45)`), the user's call. A full wash and a dark cut-out were both rejected.
 - **Reply threads:** one rail at x = 23 px, no elbows; each reply is a faint `.025` tile (bordered cards boxed the thread in).
 - **"More":** a full-width bar fused to the panel's bottom; inside a thread, a plain green row.
-- **Kebab menu:** one Radix panel of plain 40 px rows; `[data-highlighted]` is a `.12` tile plus a green left bar (items have `outline: none`); Cancel, the last item (translated label), sits under a hairline.
+- **Kebab menu:** one Radix panel of plain 40 px rows that hugs its longest label (16 px side padding, no `min-width`: the user found the empty sides too wide); `[data-highlighted]` is a `.12` tile plus a green left bar (items have `outline: none`); Cancel, the last item (translated label), sits under a hairline.
 - **Composer, logged out** (`.wcc_Editor__editor:has([contenteditable="false"])`): an input bar (bubble icon, the site's `attr(data-placeholder)` prompt, a green arrow). Clear `.wcc_Editor__replyContainer`'s `min-height: 9.75rem`.
 - **Composer, logged in:**
   - A card whose last two children, `__spoilerWrapper` and `__actionBar`, share the bottom row.
@@ -423,10 +424,11 @@ The tools are in `.claude/tools/`, which is gitignored, so they exist on this ma
 | Tool | Purpose |
 |---|---|
 | `shot.mjs <script\|-> <url> <outPrefix> [selector…]` | Screenshots page regions with the script injected at document-start (`-` = theme off). Env: `W`/`H`, `JS`, `HOVER`, `RANGE`, `TOP`, `VIEW=1`, `DUMP`, `PREFS="wt_vignette=false"`. |
+| `region-shots.mjs <old\|-> <new> <outDir> <jobs.json>` | Before / after close-ups of many page regions at once: one headless Chrome, 5 tabs. Per job: `name`, `url`, `sel`, and optionally `pad`, `dpr`, `press` (a real mouse press), `hover`, `js`, `dump`, `block` (URL patterns). About 3 s a shot. |
 | `style-diff.mjs <old.user.js> <new.user.js> <page>…` | Computed-style diff of every element and pseudo-element; it swaps the CSS in place on the same DOM. It proves a refactor is invisible, except for hover / focus. `name=URL@mobile` uses a phone viewport. |
-| `reader-checks.mjs <mode> <url> <outDir>` | The built add-on (`dist/firefox`) on a reader page in headless Firefox: covers (normal, failed, 403, genre change), episode cards, green bars, arrow keys. |
+| `reader-checks.mjs <mode> <url> <outDir>` | The built add-on (`dist/firefox`) on a reader page in headless Firefox: covers (normal, failed, 403, genre change), episode cards, green bars, arrow keys. `side`: a series page's sidebar. `ADDON=<dir>` tests another build than `dist/firefox`. |
 | `list-checks.mjs <script> <scratchDir>` | Tab rows, series count and sort switches on every language edition, with real clicks (about a minute). |
-| `js-checks.mjs <script>` | Live JS behaviour scenarios: storage paths including async GM, page-class timing, toggles. |
+| `js-checks.mjs <script>` | Live JS behaviour scenarios: storage paths including async GM, page-class timing, toggles. It takes 80 s; `HALF=0` and `HALF=1` side by side take 50 s. |
 | `perf.mjs [opts] <url>…` | Theme off vs on, plus `--variant` ablations: load, idle, scroll, full-restyle cost, selector stats. |
 | `perf-report.mjs [a.json] [b.json]` | Markdown tables from `perf.mjs` runs, or a comparison of two runs. |
 | `coverage.mjs` | Crawls the site to find which theme selectors still match; saves bundles and DOM snapshots. |
@@ -441,7 +443,11 @@ The tools are in `.claude/tools/`, which is gitignored, so they exist on this ma
 
 - For an "old" copy: `git show HEAD:webtoons-dark-mode.user.js > <scratch>/old.user.js`.
 - **Machines differ.** On the Fedora machine the browser is `chromium-browser`. It has the mobile tools above, a smaller `style-diff.mjs` (old vs new, then swapped back to old to drop animation noise; `KEEP=` lists containers that must not change), a compatible `shot.mjs` (plus `CLIP=`, `CSS=` to prototype, `HOVER="a >> b"`, `POSTJS` / `POSTDUMP`), `perf-swap.mjs` and `key-checks.mjs` (← / → episode keys and the theme shortcut, real key events). `perf.mjs`, `js-checks.mjs`, `coverage.mjs` and `ext-test.mjs` are on the other machine.
-- **On the Windows machine:** `shot.mjs`, `style-diff.mjs`, `js-checks.mjs`, `list-checks.mjs`, `reader-checks.mjs`, `perf.mjs`, `coverage.mjs`, `palette-contrast.mjs`, `ext-test.mjs`.
+- **On the Windows machine:** `shot.mjs`, `style-diff.mjs`, `js-checks.mjs`, `list-checks.mjs`, `reader-checks.mjs`, `perf.mjs`, `coverage.mjs`, `palette-contrast.mjs`, `ext-test.mjs`, `region-shots.mjs`.
+- **Firefox before the user's approval:** never build into `dist/`. Copy `extension/`, `tools/` and the userscript to a scratch folder, build there, and pass its `dist/firefox` as `ADDON`.
+- **Independent checks run side by side,** at most four browsers at a time (the user's call: no slow commands, and no skipped checks).
+- **Screenshot clips are page coordinates:** add `scrollY` to `getBoundingClientRect()`, or a scrolled page gives a blank image.
+- **The comment ⋮ menu** (Radix) opens on a real mouse press, not on `el.click()`. Block the comic images (`*webtoon-phinf*`) when a reader test only needs the comments; otherwise the page keeps the evaluation busy past its deadline.
 - **Cookie-banner clicks** in a tool need a whole-word match: `/^accept/` also clicked the series "Acception" and left the page.
 - **`lang` is not the address:** test language code against the page's real `<html lang>` (the Thai edition at `/th/` says `th_TH`).
 - **BiDi navigation:** wait for `interactive`, not `complete` (ad frames can keep a page from ever completing); every command needs a deadline.
@@ -517,13 +523,13 @@ There is no automated suite. Check the pages a change touches, logged out unless
   - every control is 40 px on one line;
   - WEBTOON SHOP / CREATORS hover.
 - [ ] Logged in: no LOG IN beside the name and no LOG IN flash, also after reading an episode. Logged out: LOG IN shows.
-- [ ] Sub-nav: one continuous separator, weekdays (full names, Completed behind a divider with a tick) and rankings in equal tabs over the covers' width, one grey for opened and unopened tabs, the selected tab on a green-tinted pill with the series count (also as the first and last tab of a scrolling row), a pill hover, centred scroll-arrow chevrons.
+- [ ] Sub-nav: one continuous separator, weekdays (full names, Completed behind a divider with a tick) and rankings in equal tabs over the covers' width, one grey for opened and unopened tabs, the selected tab on a solid green pill with white text and the series count in a dark badge (also as the first and last tab of a scrolling row), a pill hover, centred scroll-arrow chevrons.
 - [ ] Search is one panel with a visible × and no gap after a bold match. NOTICE is an amber chip. Footer social buttons turn brand-coloured.
 - [ ] Home / /originals:
   - cards darken and the title turns green on hover, with no lift;
   - green counts, coloured genres;
   - /originals has a full-width sort switch; /rankings shows ranks 1–30 with green up and blue down arrows.
-- [ ] Pager: 36 px glass pills with bright digits, centred chevrons, and the current page keeps its green pill on hover.
+- [ ] Pager: 36 px glass pills with bright digits, centred chevrons, and the current page keeps its solid green pill and white digit on hover.
 
 ### /canvas checks
 
@@ -535,8 +541,8 @@ There is no automated suite. Check the pages a change touches, logged out unless
 - [ ] Header text sits on the art with no box, readable on light (Office Romance Contract) and dark covers. A two-line title clears the share row. CANVAS (Crow Time): a content-width dark card.
 - [ ] Sidebar:
   - it stays beside the list;
-  - a long synopsis is clamped with a toggle (and theme off shows it in full, with no button);
-  - Originals: the read button and Subscribe fill the card, Subscribed is a green tint with a tick; the episode list has the count left and the sort switch filling the row;
+  - the synopsis and the QR code sit on raised tiles; a long synopsis is clamped with a full-width toggle at the tile's foot (and theme off shows it in full, with no button);
+  - Originals: the read button and Subscribe fill the card, Subscribed is a green tint with a tick; the episode list has the count as a heading with the green bar, and the full-width sort switch under it;
   - CANVAS: with Continue reading, First episode is an outline;
   - Patreon is coral;
   - no empty amber box (Crow Time) and no "$0" (Spicy Mints).
@@ -561,7 +567,7 @@ There is no automated suite. Check the pages a change touches, logged out unless
 - [ ] Rankings: two cards of 5 sharp covers above the comments, each heading behind the green bar; the genre filter re-renders sharp covers. Mature notice (Slack Wyrm): one even dim.
 - [ ] With the Chapter Preloader installed, its bubble is unchanged and nothing flickers.
 - [ ] ← / → episode keys (on by default, menu): they open the previous / next episode; nothing while typing a comment, in the emoji picker's search, or with Alt / Shift held.
-- [ ] Previous / next episode cards between the comic and the end card: right addresses and titles; one full-width card on the first / last episode; gone with the theme off.
+- [ ] Previous / next episode cards between the comic and the end card: right addresses and titles; one full-width card on the first / last episode; a large bare arrow at the outer edge, centred text; gone with the theme off.
 
 ### Comments checks
 

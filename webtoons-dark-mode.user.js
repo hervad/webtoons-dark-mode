@@ -978,16 +978,17 @@
         .snb_item.is_selected .snb_tab,
         .snb_tab[aria-current="true"],
         .snb_tab[aria-current="page"] {
-            color: var(--wt-accent-soft) !important;
+            color: #fff !important;
             transform: none !important;
         }
-        /* Selected: the pill, in the theme's green "you are here" tint. A
-           pill, not a line: the line marks the section in the header above. */
+        /* Selected: the pill as the green key, under white text (the user's
+           call: green text on a green tint was hard to read). A pill, not a
+           line: the line marks the section in the header above. */
         .snb_item.is_selected .snb_tab::before,
         .snb_item.is_selected:hover .snb_tab::before {
             opacity: 1 !important;
-            background: rgba(0,213,100,.14) !important;
-            box-shadow: inset 0 0 0 1px rgba(0,213,100,.35) !important;
+            background: var(--wt-key) !important;
+            box-shadow: inset 0 0 0 1px var(--wt-key-edge) !important;
         }
         /* A row that fits (weekdays, rankings) spans the covers' width in
            equal tabs, each one a click target as wide as its pill (the
@@ -1035,16 +1036,23 @@
             -webkit-mask: var(--wt-ico-check) center / contain no-repeat !important;
             mask: var(--wt-ico-check) center / contain no-repeat !important;
         }
-        /* The list's series count, on the selected tab (tagSeriesCount()).
+        /* The list's series count, on the selected tab (tagSeriesCount()):
+           a dark badge of its own, so it doesn't read as part of the name
+           (the user's call).
            [hidden] is the switch: only this rule shows it. */
         .snb_tab > .wt-tab-count[hidden] {
             display: block !important;
             order: 1 !important;
-            margin-left: 8px !important;
-            color: inherit !important;
+            flex: none !important;
+            margin-left: 10px !important;
+            padding: 0 7px !important;
+            border-radius: 7px !important;
+            background: rgba(0,0,0,.35) !important;
+            color: #fff !important;
             font-size: 13px !important;
-            font-weight: 600 !important;
-            opacity: .8 !important;
+            font-weight: 700 !important;
+            font-variant-numeric: tabular-nums !important;
+            line-height: 22px !important;
         }
         /* A scrolling row clips at its edge, so it gets room for the first
            and last pill. */
@@ -1216,11 +1224,10 @@
             overflow: hidden !important;
             clip-path: inset(50%) !important;
         }
-        /* A quiet count (the user found a large one too loud), the same on
-           the listing pages and over a series' episodes. */
+        /* A quiet count (the user found a large one too loud), where a
+           listing page has no selected tab to carry it. */
         .section_header:has(> .series_count) .series_count { column-gap: 5px !important; }
-        .section_header:has(> .series_count) .series_count,
-        .detail_sort_area .episode_count {
+        .section_header:has(> .series_count) .series_count {
             color: var(--wt-text-dim) !important;
             font-size: 15px !important;
             font-weight: 500 !important;
@@ -1233,12 +1240,38 @@
             letter-spacing: 0 !important;
         }
 
+        /* "18 Episodes" over a series' episode list is a section heading,
+           green bar included, on a row of its own above the sort switch (the
+           user's call: beside the buttons it looked out of place). The bar sits 1px low, centred on the capitals. */
+        .detail_sort_area .episode_count {
+            display: flex !important;
+            flex: 0 0 100% !important;
+            align-items: center !important;
+            gap: 10px !important;
+            color: var(--wt-text) !important;
+            font-size: 20px !important;
+            font-weight: 700 !important;
+            line-height: 28px !important;
+            white-space: nowrap !important;
+        }
+        .detail_sort_area .episode_count::before {
+            content: '' !important;
+            flex: none !important;
+            width: 4px !important;
+            height: 20px !important;
+            margin-top: 2px !important;
+            border-radius: 2px !important;
+            background: var(--wt-accent) !important;
+        }
+
         /* Sort switch: one look for the three markups that sort a list:
            .section_header (listing pages), .detail_sort_area (a series'
            episodes) and .sort_area._sorting (/canvas lists, a dropdown the
            theme shows open; its resets are in the CANVAS block). It
            fills its row in equal 40px options (the user's call: a compact
-           one left the row empty); the current one is a flat green tint. */
+           one left the row empty). The current one is the green key with
+           white text and the others are bright (the user's call: green on a
+           green tint and dim grey were both hard to read). */
         .section_header .sort_area:has(.sort_by),
         .detail_sort_area .sort_area,
         .sort_area._sorting .sort_box {
@@ -1252,9 +1285,9 @@
             border: 1px solid rgba(255,255,255,.12) !important;
             border-radius: 12px !important;
         }
-        .detail_sort_area { height: auto !important; padding: 0 0 12px !important; }  /* base: 34px, shorter than the switch */
+        .detail_sort_area { display: flex !important; flex-wrap: wrap !important; gap: 12px 0 !important; height: auto !important; padding: 0 0 12px !important; }  /* base: 34px, shorter than the switch */
         .section_header:has(> .series_count) > .sort_area:has(.sort_by) { width: 100% !important; }
-        .detail_sort_area .sort_area { margin-left: 24px !important; }
+        .detail_sort_area .sort_area { margin: 0 !important; }
         .section_header .sort_area .sort_by_area { flex: 1 1 0 !important; margin: 0 !important; padding: 0 !important; }
         .section_header .sort_area .sort_by_area + .sort_by_area::before,
         .detail_sort_area .sort_area .sort_by::before,
@@ -1277,8 +1310,8 @@
             border-radius: 9px !important;
             background: transparent !important;
             box-shadow: none !important;
-            color: var(--wt-text-dim) !important;
-            font-size: 14px !important;
+            color: var(--wt-text) !important;
+            font-size: 15px !important;
             font-weight: 600 !important;
             line-height: 1 !important;
             white-space: nowrap !important;
@@ -1297,8 +1330,9 @@
         .detail_sort_area .sort_area .sort_by[aria-current="true"]:hover,
         .sort_area._sorting .sort_box li a[aria-current="true"],
         .sort_area._sorting .sort_box li a[aria-current="true"]:hover {
-            background: rgba(0,213,100,.16) !important;
-            color: var(--wt-accent-soft) !important;
+            background: var(--wt-key) !important;
+            box-shadow: inset 0 0 0 1px var(--wt-key-edge) !important;
+            color: #fff !important;
         }
 
         /* Sort / filter dropdowns: trigger .sort_area .checked, panel
@@ -2798,16 +2832,15 @@
             min-width: 0 !important;
             display: flex !important;
             align-items: center !important;
-            position: relative !important;
-            gap: 16px !important;
+            gap: 10px !important;
             box-sizing: border-box !important;
             height: 84px !important;
-            padding: 0 18px !important;
+            padding: 0 14px !important;
             border-radius: 16px !important;
             background: var(--wt-bg-elev) !important;
             border: 1px solid rgba(255,255,255,.12) !important;
             color: var(--wt-text) !important;
-            text-align: left !important;
+            text-align: center !important;
             text-decoration: none !important;
             box-shadow: 0 12px 32px rgba(0,0,0,.35) !important;
             transition: background-color .18s ease, border-color .18s ease !important;
@@ -2817,39 +2850,21 @@
             background: var(--wt-key) !important;
             border-color: var(--wt-key-edge) !important;
             color: #fff !important;
-            text-align: right !important;
         }
-        /* The arrow: a circle at the card's outer edge (the user's pick) and
-           the chevron on it, two pseudo-elements so the chevron can move
-           inside a still circle. */
-        .wt-ep-nav .wt-ep-link::before {
-            content: '' !important;
-            flex: none !important;
-            box-sizing: border-box !important;
-            width: 48px !important;
-            height: 48px !important;
-            border-radius: 50% !important;
-            background: rgba(255,255,255,.07) !important;
-            border: 1px solid rgba(255,255,255,.16) !important;
-            transition: background-color .18s ease, border-color .18s ease !important;
-        }
-        .wt-ep-nav .wt-ep-next::before {
-            background: rgba(255,255,255,.16) !important;
-            border-color: rgba(255,255,255,.28) !important;
-        }
+        /* The arrow: a large bare chevron at the card's outer edge, the text
+           centred in the rest (the user's call: a small chevron in a circle
+           read as a button inside the button). */
         .wt-ep-nav .wt-ep-link::after {
             content: '' !important;
-            position: absolute !important;
-            top: calc(50% - 12px) !important;
-            left: 30px !important;
-            width: 24px !important;
-            height: 24px !important;
+            order: -1 !important;
+            flex: none !important;
+            width: 44px !important;
+            height: 44px !important;
             background: currentColor !important;
             -webkit-mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
             mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
             transition: transform .18s ease !important;
         }
-        .wt-ep-nav .wt-ep-next::after { left: auto !important; right: 30px !important; }
         .wt-ep-nav .wt-ep-prev::after { transform: scaleX(-1) !important; }
         .wt-ep-nav .wt-ep-text { flex: 1 1 auto !important; min-width: 0 !important; }
         .wt-ep-nav .wt-ep-label,
@@ -2861,27 +2876,19 @@
             color: inherit !important;
         }
         .wt-ep-nav .wt-ep-label {
-            font-size: 12px !important;
+            font-size: 14px !important;
             font-weight: 700 !important;
-            line-height: 18px !important;
-            letter-spacing: .06em !important;
+            line-height: 20px !important;
+            letter-spacing: .05em !important;
             text-transform: uppercase !important;
         }
         .wt-ep-nav .wt-ep-prev .wt-ep-label { color: var(--wt-text-dim) !important; }
-        .wt-ep-nav .wt-ep-title { font-size: 18px !important; font-weight: 700 !important; line-height: 26px !important; }
+        .wt-ep-nav .wt-ep-title { font-size: 22px !important; font-weight: 700 !important; line-height: 32px !important; }
         .wt-ep-nav .wt-ep-prev:is(:hover, :focus-visible) {
             background: var(--wt-bg-hover) !important;
             border-color: rgba(255,255,255,.26) !important;
         }
         .wt-ep-nav .wt-ep-next:is(:hover, :focus-visible) { background: var(--wt-key-hover) !important; }
-        .wt-ep-nav .wt-ep-prev:is(:hover, :focus-visible)::before {
-            background: rgba(255,255,255,.16) !important;
-            border-color: rgba(255,255,255,.34) !important;
-        }
-        .wt-ep-nav .wt-ep-next:is(:hover, :focus-visible)::before {
-            background: rgba(255,255,255,.28) !important;
-            border-color: rgba(255,255,255,.5) !important;
-        }
         .wt-ep-nav .wt-ep-prev:is(:hover, :focus-visible)::after { transform: scaleX(-1) translateX(3px) !important; }
         .wt-ep-nav .wt-ep-next:is(:hover, :focus-visible)::after { transform: translateX(3px) !important; }
 
@@ -4253,9 +4260,12 @@
            was 1.3:1 against the panel, too faint to show keyboard focus;
            the bar passes 3:1). The labels are translated, so rows are styled by
            position only: the last one (Cancel) is quieter. Labels are
-           centred: a short action list reads as a set of buttons. */
+           centred: a short action list reads as a set of buttons. The panel
+           hugs its longest label: a 168px floor left "Report" with 60px of
+           nothing on each side (the user's report). */
         .wcc_CommentOptionMenu__content {
-            min-width: 168px !important;
+            width: max-content !important;
+            min-width: 0 !important;
             padding: 6px !important;
             background: #2a2f36 !important;
             border: 1px solid rgba(255,255,255,.1) !important;
@@ -4270,7 +4280,7 @@
             box-sizing: border-box !important;
             min-height: 40px !important;
             margin: 0 !important;
-            padding: 0 12px !important;
+            padding: 0 16px !important;
             background: transparent !important;
             border: 0 !important;
             border-radius: 8px !important;
@@ -4840,6 +4850,7 @@
             flex: none !important;
             width: 4px !important;
             height: 20px !important;
+            margin-top: 2px !important;  /* centred on the capitals, not the line */
             border-radius: 2px !important;
             background: var(--wt-accent) !important;
         }
@@ -7301,10 +7312,21 @@
            regular), set for reading on dark: off-white at ~87% (pure white on dark "halates"),
            regular weight (light text looks heavier on dark, so never bold),
            generous leading. text-wrap: pretty avoids one-word last lines.
-           A recessed panel behind it was tried and dropped: it boxed the
-           text in and made the card heavier. */
+           It sits on a raised tile, the stat tiles' surface with a bright
+           top edge (the user's call: straight on the card it looked flat).
+           A darker, recessed panel was tried before and rejected: it made
+           the card heavier. The fill is opaque because a clamped text fades
+           into it (::after below). */
         .aside.detail .summary {
+            position: relative !important;
+            box-sizing: border-box !important;
             margin: 0 !important;
+            padding: 14px 16px 16px !important;
+            background: #2c3035 !important;
+            border: 1px solid rgba(255,255,255,.08) !important;
+            border-top-color: rgba(255,255,255,.18) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 14px rgba(0,0,0,.22) !important;
             color: #e4e7eb !important;
             font-size: 17px !important;
             font-weight: 400 !important;
@@ -7321,29 +7343,48 @@
            button to expand (the usual streaming-app pattern). Without it a
            long synopsis stretched the sidebar far past the episode list.
            clampSynopsis() (JS) adds .wt-clamp only when the text runs past
-           8 lines, so short synopses never get a pointless toggle. The
+           9 lines, so short synopses never get a pointless toggle. The
            button is inserted with the hidden attribute and only this rule
            shows it, so with the theme off it stays hidden. Line-clamp only
-           hides the text visually; screen readers still get all of it. */
+           hides the text visually; screen readers still get all of it.
+           No bottom padding while clamped: overflow clips at the padding
+           edge, so the seventh line would show in it. The fade is a layer
+           in the tile's colour; a mask would fade the tile itself. */
+        .aside.detail .summary.wt-clamp {
+            border-bottom: 0 !important;
+            border-radius: 12px 12px 0 0 !important;
+        }
+        .aside.detail .summary.wt-clamp:not(.wt-open)::after {
+            content: '' !important;
+            position: absolute !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            height: 2.6em !important;
+            background: linear-gradient(180deg, rgba(44,48,53,0), #2c3035) !important;
+            pointer-events: none !important;
+        }
         .aside.detail .summary.wt-clamp:not(.wt-open) {
+            padding-bottom: 0 !important;
             display: -webkit-box !important;
             -webkit-box-orient: vertical !important;
             -webkit-line-clamp: 6 !important;
             overflow: hidden !important;
             cursor: pointer !important;
-            -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 2.4em), transparent) !important;
-            mask-image: linear-gradient(180deg, #000 calc(100% - 2.4em), transparent) !important;
         }
+        /* The toggle is the tile's foot, as wide as the text above it. */
         .aside.detail .wt-summary-toggle[hidden] {
             display: block !important;
             position: relative !important;
-            width: 44px !important;
-            height: 26px !important;
-            margin: 8px auto 0 !important;
+            box-sizing: border-box !important;
+            width: 100% !important;
+            height: 36px !important;
+            margin: 0 !important;
             padding: 0 !important;
-            border-radius: 999px !important;
-            background: rgba(255,255,255,.06) !important;
-            border: 1px solid rgba(255,255,255,.12) !important;
+            border-radius: 0 0 12px 12px !important;
+            background: #2c3035 !important;
+            border: 1px solid rgba(255,255,255,.08) !important;
+            box-shadow: 0 4px 14px rgba(0,0,0,.22) !important;
             color: var(--wt-text-dim) !important;
             cursor: pointer !important;
             transition: background-color .15s ease, border-color .15s ease, color .15s ease !important;
@@ -7368,10 +7409,51 @@
         .aside.detail .wt-summary-toggle:hover,
         .aside.detail .wt-summary-toggle:focus-visible,
         .aside.detail .summary.wt-clamp:not(.wt-open):hover + .wt-summary-toggle {
-            background: rgba(0,213,100,.14) !important;
-            border-color: rgba(0,213,100,.5) !important;
+            background: #26463a !important;
+            border-color: rgba(0,213,100,.4) !important;
             color: var(--wt-accent-soft) !important;
         }
+        /* "Read N new episodes": a tile like the synopsis, the QR code on a
+           white card with even margins (the user's call: bare on the card it
+           looked flat). Never filter the code: phones need black on white. */
+        .aside.detail .aside_install_app {
+            display: flex !important;
+            align-items: center !important;
+            gap: 14px !important;
+            box-sizing: border-box !important;
+            width: 100% !important;
+            height: auto !important;
+            margin: 16px 0 0 !important;
+            padding: 14px !important;
+            background: #2c3035 !important;
+            border: 1px solid rgba(255,255,255,.08) !important;
+            border-top-color: rgba(255,255,255,.18) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 14px rgba(0,0,0,.22) !important;
+        }
+        .aside.detail .aside_install_app .qr_area {
+            flex: none !important;
+            box-sizing: content-box !important;
+            width: 66px !important;
+            height: 66px !important;
+            margin: 0 !important;
+            padding: 6px !important;
+            background: #fff !important;
+            border: 0 !important;
+            border-radius: 10px !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,.35) !important;
+        }
+        .aside.detail .aside_install_app .img_qrcode { display: block !important; width: 66px !important; height: 66px !important; margin: 0 !important; }
+        .aside.detail .aside_install_app .txt_area { flex: 1 1 0 !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; }
+        .aside.detail .aside_install_app .tit {
+            display: block !important;
+            margin: 0 0 4px !important;
+            color: var(--wt-text) !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            line-height: 22px !important;
+        }
+        .aside.detail .aside_install_app .desc { margin: 0 !important; color: var(--wt-text-dim) !important; font-size: 13px !important; line-height: 18px !important; }
         .aside.detail .aside_btn {
             margin: 22px 0 0 !important;
             padding-top: 20px !important;
@@ -8699,8 +8781,8 @@
            green selected tab. Now: a large title behind a green bar (like
            the CANVAS headings), "View all" a ghost pill with a chevron, and
            the tabs follow the theme's selection language: quiet glass pills
-           that clearly light up on hover, the selected one a green-tinted
-           chip with a ring (the pager / sort switch look). Desktop only:
+           that clearly light up on hover, the selected one the
+           green key with white text (the pager / sort switch look). Desktop only:
            m.webtoons.com's headers are direct children of
            .main_content_wrap, 42px tall, where the large title wrapped
            into the carousel below. */
@@ -8790,18 +8872,20 @@
         }
         .main_section .main_section_tab .button[aria-selected="true"],
         .webtoon_list_wrap .main_section_tab .button[aria-selected="true"] {
-            background: rgba(0,213,100,.16) !important;
-            border-color: rgba(0,213,100,.6) !important;
-            color: var(--wt-accent-soft) !important;
+            background: var(--wt-key) !important;
+            background-origin: border-box !important;
+            border-color: var(--wt-key-edge) !important;
+            color: #fff !important;
             font-weight: 700 !important;
-            box-shadow: 0 0 16px rgba(0,213,100,.18) !important;
+            box-shadow: none !important;
         }
         .main_section .main_section_tab .button[aria-selected="true"]:hover,
         .webtoon_list_wrap .main_section_tab .button[aria-selected="true"]:hover {
-            background: rgba(0,213,100,.24) !important;
-            border-color: var(--wt-accent) !important;
-            color: var(--wt-accent) !important;
-            box-shadow: 0 0 0 3px rgba(0,213,100,.14), 0 0 18px rgba(0,213,100,.22) !important;
+            background: var(--wt-key-hover) !important;
+            background-origin: border-box !important;
+            border-color: var(--wt-key-edge) !important;
+            color: #fff !important;
+            box-shadow: none !important;
         }
         /* Stats glyphs (.ico_view / .ico_view2 / .ico_subscribe / .ico_grade /
            .ico_grade2) are intentionally NOT filtered: the sprite at those
@@ -8908,9 +8992,9 @@
         div.paginate:not(.v2):not(.episode_lst *) .pg_next::after  { transform: rotate(45deg) !important;  margin: 0 3px 0 0 !important; }
         /* Page pager, refined. The current page was a solid neon-green chip
            with near-black digits, which read as a warning label rather than
-           "you are here". It now follows the dark-theme selected-tab
-           pattern: a green-tinted pill with bright green bold digits, a
-           green ring and a soft glow. The other pages are buttons too:
+           "you are here"; bright green digits on a green tint were hard to
+           read. It is the green key with white bold digits, like every
+           selected tab and sort option (the user's call). The other pages are buttons too:
            bright semibold digits on a glass pill with a hairline (plain
            grey digits were easy to miss; the user asked for them brighter),
            lighter on hover. 36px pills, an easy target. */
@@ -8947,10 +9031,10 @@
         div.paginate:not(.v2):not(.episode_lst *) strong,
         div.paginate:not(.v2):not(.episode_lst *) .on,
         div.paginate:not(.v2):not(.episode_lst *) [aria-current="true"] {
-            color: var(--wt-accent-soft) !important;
-            background-color: rgba(0,213,100,.2) !important;
+            color: #fff !important;
+            background: var(--wt-key) !important;
             font-weight: 800 !important;
-            box-shadow: inset 0 0 0 1.5px var(--wt-accent), 0 0 16px rgba(0,213,100,.28) !important;
+            box-shadow: inset 0 0 0 1px var(--wt-key-edge) !important;
         }
 
         /* Reader toolbar episode navigator (.paginate.v2: previous, "#N",
@@ -11040,11 +11124,11 @@
     }, true);
 
     // Series synopsis: collapse long ones to 6 lines (CSS .wt-clamp) with a
-    // chevron toggle. Only text longer than 8 lines is clamped. The button
+    // chevron toggle. Only text longer than 9 lines is clamped. The button
     // carries no visible text: the same markup serves every language
     // edition. Its state is exposed through aria-expanded, its name in the
     // page's language.
-    const SYNOPSIS_MIN_LINES = 8;
+    const SYNOPSIS_MIN_LINES = 9;
     const SYNOPSIS_LABEL = {
         en: 'Show full synopsis', es: 'Mostrar la sinopsis completa', fr: 'Afficher le résumé complet',
         de: 'Vollständige Zusammenfassung anzeigen', id: 'Tampilkan sinopsis lengkap',
@@ -11054,7 +11138,8 @@
         const s = document.querySelector('.aside.detail .summary');
         if (!s || s.dataset.wtClamp) return;
         const lh = parseFloat(getComputedStyle(s).lineHeight);
-        if (!lh || s.scrollHeight <= lh * SYNOPSIS_MIN_LINES) return;
+        const { paddingTop, paddingBottom } = getComputedStyle(s);  // the tile's, not text
+        if (!lh || s.scrollHeight - parseFloat(paddingTop) - parseFloat(paddingBottom) <= lh * SYNOPSIS_MIN_LINES) return;
         s.dataset.wtClamp = '1';
         if (!s.id) s.id = 'wtSynopsis';
         s.classList.add('wt-clamp');
