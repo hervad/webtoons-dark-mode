@@ -84,6 +84,7 @@ On first run the userscript follows your system setting: dark if your device is 
 | Turn dark mode on / off | `Alt + Shift + T` | `Ctrl + Alt + D` |
 | Dim comic panels for night reading | `Alt + Shift + N` | `Ctrl + Alt + Shift + D` |
 | Edge shading on / off | `Alt + Shift + V` | `Ctrl + Alt + Shift + V` |
+| Go to the search bar (dark mode on) | `Ctrl + K` (`⌘ K` on a Mac) | |
 
 On a Mac, `Alt` is the `Option` key. The backup shortcuts exist because `Alt + Shift` switches keyboard layouts on Windows computers with more than one input language. On keyboard layouts where `Ctrl + Alt + D` types a letter (such as Đ or ð), the script leaves that key alone so you can still type it; use `Alt + Shift + T` there.
 
@@ -105,7 +106,7 @@ The toggles are also in your userscript manager's menu (click its icon while on 
 - **Night dim** (`Alt + Shift + N`) lowers the brightness of the panels only, for reading in a dark room.
 - Under the last panel, Like and Subscribe are two equal green buttons. Liking an episode turns the button deep orange with a short burst of flames.
 - Under the comic, the series' other episodes sit in one card: large covers with each episode's title on them, the series name on top and a wide ‹ › pager. The rankings sit in a row of large, sharp covers above the comments, with every genre one click away, and the creator has a card of their own right after the comic.
-- In the top toolbar, previous / episode number / next is one tidy capsule with big buttons; the number opens and closes the episode list. The arrow under it shows that it opens. The series name is a button back to the series page, with the episode's name beside it.
+- In the top toolbar, previous / episode number / next is one tidy capsule with big buttons; the number opens and closes the episode list. The arrow beside it shows that it opens. The series name is a button back to the series page, with the episode's name beside it.
 - Two large buttons right under the comic open the previous and the next episode.
 - The `←` and `→` keys open the previous and next episode (see [Using it](#using-it)).
 - On wide screens, the empty margins beside the page are gently shaded (edge shading, `Alt + Shift + V`).
@@ -129,7 +130,8 @@ WEBTOON's comment section comes with a dark colour set that the site never switc
 ### Browsing
 
 - The main menu is large and clear, with an icon for each page and the page you're on in solid green. The links on the right, your account menu included, match it.
-- Long rows of categories open with one button, so every category is in view at once.
+- A long, light search bar sits under those links, in place of the small search icon. Click it or press `Ctrl + K`.
+- Long rows of categories show whole names only, and **More categories** opens the rest right below the row.
 - Rows of covers that scroll sideways all have the same wide ‹ › buttons beside the title, so they don't sit on the covers.
 - Home, Originals, Rankings and CANVAS get dark cards, readable genre colours, clear tabs and sort switches, and page numbers that are easy to spot.
 - If you're logged in, your name shows straight away, without a LOG IN button flashing first.
@@ -169,7 +171,8 @@ A little JavaScript handles the parts CSS can't:
 - It marks the page as reader, series or listing from its address, so page-specific styles apply from the first frame.
 - It touches up a few things Webtoons adds to the page later: letter avatars for commenters (built from the name shown on the page, never stored), reply counts on the Replies buttons, genre colours on CANVAS lists, a fold-out button for long synopses, a stray gap in search results, the "$0" Patreon amount when a creator doesn't share earnings, and the emoji picker's category bar. This runs at most once per screen refresh, and only when something new appears on the page.
 - In the reader, it moves the creator's card from the comments to right after the comic. Turning dark mode off puts it back.
-- On long category rows, it turns the site's arrow into a button that opens the whole row.
+- On long category rows, it turns the site's arrow into a **More categories** button that opens the ones that don't fit, in the page's language.
+- It keeps the site's own search field open in the header, and makes the search button and `Ctrl + K` work with it.
 - On CANVAS lists, it turns the sort menu into a switch: choosing an option reloads the list in that order, as the site's own menu does.
 - In the reader, it loads the ranking covers in a sharper size (see Privacy).
 - It remembers whether you were logged in, so LOG IN doesn't flash before your name.

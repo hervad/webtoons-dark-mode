@@ -22,7 +22,7 @@ Screenshots: [github.com/hervad/webtoons-dark-mode](https://github.com/hervad/we
 
 **Series pages.** The title sits right on the cover art, readable on light and dark covers alike. Every episode is its own row: unread ones have a green dot and the ones you've read are muted, so you can see where you stopped at a glance. Like counts get a little flame, and long synopses fold behind a button.
 
-**Browsing.** The main menu is large and clear, with an icon for each page and the page you're on in solid green, and long rows of categories open with one button. Home, Originals, Rankings and CANVAS get dark cards, readable genre colours and clear tabs. If you're logged in, your name shows straight away, without a LOG IN button flashing first.
+**Browsing.** The main menu is large and clear, with an icon for each page and the page you're on in solid green, a long search bar sits in the header, and **More categories** opens the ones that don't fit in the row. Home, Originals, Rankings and CANVAS get dark cards, readable genre colours and clear tabs. If you're logged in, your name shows straight away, without a LOG IN button flashing first.
 
 **Everything else.** Login and sign-up, account settings, My Comments, subscriptions, creator profiles, community feeds, the CANVAS Creator Dashboard, search, pop-ups, the mature-content notice, the age check and the cookie banner.
 
@@ -50,6 +50,7 @@ On first run the theme follows your system setting: dark if your device is in da
 - **Turn dark mode on / off:** `Alt + Shift + T` (backup: `Ctrl + Alt + D`)
 - **Dim comic panels for night reading:** `Alt + Shift + N` (backup: `Ctrl + Alt + Shift + D`)
 - **Edge shading on / off:** `Alt + Shift + V` (backup: `Ctrl + Alt + Shift + V`)
+- **Go to the search bar (dark mode on):** `Ctrl + K` (`⌘ K` on a Mac)
 
 On a Mac, `Alt` is the `Option` key. The backup shortcuts exist because `Alt + Shift` switches keyboard layouts on Windows computers with more than one input language. On layouts where `Ctrl + Alt + D` types a letter (such as Đ or ð), the script leaves that key alone so you can still type it.
 

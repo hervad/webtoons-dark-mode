@@ -20,7 +20,7 @@ Thanks for helping! Bug reports with a page URL and a screenshot are the most us
 - The comment above a rule says **why** it exists (what broke without it), not what it does.
 - Colours come from the `--wt-*` tokens in `palette`. Text must reach WCAG AA contrast (4.5:1) on the surface it sits on.
 - Motion added by the theme needs an entry in the `prefers-reduced-motion` block at the top of `theme`, and every selector there starts with `html`.
-- Never inject text into the page: the same markup serves every language edition, so restyle the site's own (translated) strings.
+- Don't inject text into the page: the same markup serves every language edition, so restyle the site's own (translated) strings. The few words of our own come from a table with all seven languages (see `siteText()`).
 - The site often shows / hides elements with an inline `display`. A rule that forces `display` needs a `[style*="none"] { display: none !important }` guard.
 
 ## Performance rules
