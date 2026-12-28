@@ -15,6 +15,7 @@
 // @grant        GM_unregisterMenuCommand
 // @grant        GM.getValue
 // @grant        GM.setValue
+// @grant        GM.registerMenuCommand
 // @noframes
 // @license      MIT
 // @homepage     https://github.com/hervad/webtoons-dark-mode
@@ -158,14 +159,8 @@
             --wt-logo-google:     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path fill='%23EA4335' d='M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z'/><path fill='%234285F4' d='M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z'/><path fill='%23FBBC05' d='M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z'/><path fill='%2334A853' d='M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z'/></svg>");
             --wt-logo-mail:       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6e6e6' stroke-width='2' stroke-linejoin='round'><rect x='3' y='5' width='18' height='14' rx='2.5'/><path d='M4 7l8 6.2L20 7' stroke-linecap='round'/></svg>");
             --wt-logo-x:          url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23e6e6e6' d='M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z'/></svg>");
-            /* Login popup: the site's mail / Apple sprites are black glyphs (masks). */
-            --wt-ico-mail:        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'><rect x='3' y='5' width='18' height='14' rx='2.5'/><path d='M4 7l8 6.2L20 7' stroke-linecap='round'/></svg>");
-            --wt-ico-apple:       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z'/></svg>");
-            --wt-ico-eye:         url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'><path d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>");
-            --wt-ico-eye-off:     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><path d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/><path d='M4 4l16 16'/></svg>");
             /* Amber "heads up" badge at the top of the mature-content notice (coloured image). */
             --wt-notice-badge:    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'><circle cx='28' cy='28' r='27' fill='%23ffc233' fill-opacity='.13' stroke='%23ffc233' stroke-opacity='.45' stroke-width='1.5'/><rect x='25.5' y='15' width='5' height='17' rx='2.5' fill='%23ffc233'/><circle cx='28' cy='39.5' r='3' fill='%23ffc233'/></svg>");
-            /* Five-petal flower beside the selected top-menu item (coloured image). */
         }
     `;
 
@@ -213,12 +208,13 @@
             html .age_gate_area ._btn_enter:active,
             html .viewer_lst .spi_area .bx:hover,
             html .viewer_lst .spi_area .bx:focus-visible,
-            html .viewer_lst .spi_area .bx:active,
+            html .viewer_lst .spi_area .lnk_like.bx:active,
+            html .viewer_lst .spi_area .lnk_favorites.bx:active,
             html .viewer_lst .spi_area .lnk_like.bx:hover,
             html .viewer_lst .spi_area .lnk_favorites.bx:hover,
             html .viewer_lst .spi_area .lnk_like.bx:focus-visible,
             html .viewer_lst .spi_area .lnk_favorites.bx:focus-visible,
-            html .cont_box .viewer_lst .spi_area .lnk_favorites.bx.on:hover,
+            html .cont_box .viewer_lst .spi_area .lnk_favorites.bx.on:is(:hover, :focus-visible, :active),
             html .viewer_lst .spi_area > li > a[class^="ico_"]:hover,
             html .viewer_lst .spi_area > li > a[class^="ico_"]:focus-visible,
             html .viewer_lst .spi_area .lnk_like.bx:hover .ico_like2,
@@ -241,9 +237,6 @@
             html .aside.detail .wt-summary-toggle::before { transition: none !important; }
             html .ly_creator,
             html .ly_wrap .ly_box:has(> .ly_adult),
-            html .ly_wrap._loginLayer ._loginComponentParent { animation: none !important; }
-            html :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns:is(:hover, :focus-visible)::after { transform: rotate(45deg) !important; }
-            html .login_wrap .login_content_wrap,
             html .agreement { animation: none !important; }
             html .wcc_Editor__editor:has([contenteditable="false"]):hover::after,
             html .wcc_CommentMore__more:hover::after,
@@ -275,6 +268,10 @@
             html .wt-ep-nav .wt-ep-prev:is(:hover, :focus-visible)::after { transform: scaleX(-1) !important; }
             html .wt-ep-nav .wt-ep-next:is(:hover, :focus-visible)::after { transform: none !important; }
             html .sort_box { animation: none !important; }
+            html .sort_area .checked .ico_chk::after { transition: none !important; }
+            html .ranking_lst.viewer .sort_area._filterArea .checked::after { transition: none !important; }
+            html .discover_spot .paging .ico_discover_pg,
+            html .viewer .challenge_spot_inner .paging .ico_pg { transition: background-color .2s ease !important; }
             html .sort_box a:hover { padding-left: 14px !important; }
         }
 
@@ -322,8 +319,9 @@
         /* Header / global nav — border-color and box-shadow only on the outer
            header shell, NOT on the .lnb nav list (causes nav item artifacts).
            The menu rules are desktop only: on m.webtoons.com .gnb / .lnb are
-           the mobile header (no #header), and the desktop sizing pushed its
-           MY tab off-screen. :where() keeps the specificity of the old
+           the mobile header, outside any #header, and the desktop sizing
+           pushed its MY tab off-screen. (Only the mobile reader's bar has
+           id="header", so the #header rules do reach that one.) :where() keeps the specificity of the old
            unscoped selectors, so the hover pill still loses to the lit item. */
         /* A soft green light behind the logo: the flat grey bar looked dead
            (the user's words). Static. No line along the foot: the bar is
@@ -506,8 +504,10 @@
         #header .header_right #btnLoginInfo * { color: inherit !important; }
         /* No room for the icons on the right: the longest languages, and
            narrow windows. The caret stays. */
-        html:is([lang^="es"], [lang^="fr"]) #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo) { padding-left: 11px !important; }
-        html:is([lang^="es"], [lang^="fr"]) #header .header_right #btnLoginInfo { max-width: 148px !important; }
+        @media (min-width: 1440px) {
+            html:is([lang^="es"], [lang^="fr"]) #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo) { padding-left: 11px !important; }
+            html:is([lang^="es"], [lang^="fr"]) #header .header_right #btnLoginInfo { max-width: 148px !important; }
+        }
         html:is([lang^="es"], [lang^="fr"]) #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo)::before { display: none !important; }
         @media (max-width: 1439px) {
             #header .header_right :is(.link_menu, .link_publish, #btnLogin, #btnLoginInfo) { padding-left: 8px !important; font-size: 14px !important; }
@@ -871,14 +871,11 @@
         .discover_spot li:hover img {
             filter: brightness(.7) !important;
         }
-        /* Hover darken extended to: viewer bottom episode strip + viewer sidebar
-           "Trending & Popular" / "Top Originals" rankings. */
-        .episode_lst li .thmb img, .episode_lst li img,
-        .ranking_lst li img, .aside .ranking_lst li img {
+        /* The same hover on the reader's episode strip. */
+        .episode_lst li .thmb img, .episode_lst li img {
             transition: filter .2s ease !important;
         }
-        .episode_lst li:hover .thmb img, .episode_lst li:hover img,
-        .ranking_lst li:hover img, .aside .ranking_lst li:hover img {
+        .episode_lst li:hover .thmb img, .episode_lst li:hover img {
             filter: brightness(.7) !important;
         }
 
@@ -963,24 +960,6 @@
             box-sizing: border-box !important;
             box-shadow: 0 12px 32px rgba(0,0,0,.35) !important;
             margin: 0 !important;
-        }
-        /* Flat ranking rows inside Top CANVAS / Up & Coming — no per-row
-           border or background ("volume"). Hover only turns the title green. */
-        .aside.challenge .lst_type1 > li,
-        .ranking_lst.viewer .lst_type1 > li {
-            border: 0 !important;
-            background: transparent !important;
-            padding: 6px 0 !important;
-            margin: 0 !important;
-            transition: color .15s ease !important;
-        }
-        .aside.challenge .lst_type1 > li:hover,
-        .ranking_lst.viewer .lst_type1 > li:hover {
-            background: transparent !important;
-        }
-        .aside.challenge .lst_type1 > li:hover .subj,
-        .ranking_lst.viewer .lst_type1 > li:hover .subj {
-            color: var(--wt-accent) !important;
         }
         /* Ranking-card header arrow (.ico_arr1 in each card's .title_area):
            strip the sprite and reset the box. The "Ranking sidebar cards"
@@ -1392,6 +1371,8 @@
             flex-wrap: wrap !important;
             overflow: hidden !important;
         }
+        /* That overflow would cut the focus ring's top and bottom. */
+        .snb_inner.type_scroll[data-wt-more] > .snb .snb_tab:focus-visible { outline-offset: -4px !important; }
         .snb_inner.type_scroll[data-wt-more] > .snb::after {
             content: '' !important;
             flex: 0 0 224px !important;
@@ -1550,7 +1531,8 @@
         /* Pair genre with the heart/view stat on one row. Wraps both children
            in a flex row when both exist. Uses :has() so cards with only one
            child fall back gracefully. */
-        .webtoon_list .info_text:has(.genre + .view_count) {
+        .webtoon_list .info_text:has(> .genre + .view_count),
+        .webtoon_list .info_text:has(> .info_text_inner > .genre + .view_count) {
             display: grid !important;
             grid-template-columns: 1fr auto !important;
             grid-template-areas:
@@ -1574,18 +1556,19 @@
         .section_header .series_count {
             display: flex !important;
             align-items: baseline !important;
-            column-gap: 7px !important;
+            column-gap: 5px !important;
             color: var(--wt-text-dim) !important;
             font-size: 15px !important;
+            font-weight: 500 !important;
             line-height: 1 !important;
         }
         .section_header .section_title + .series_count::before { background-color: rgba(255,255,255,.18) !important; }
         .section_header .series_count .number {
-            color: #fff !important;
-            font-size: 26px !important;
-            font-weight: 800 !important;
+            color: var(--wt-text) !important;
+            font-size: 15px !important;
+            font-weight: 700 !important;
             font-style: normal !important;
-            letter-spacing: -.01em !important;
+            letter-spacing: 0 !important;
             font-variant-numeric: tabular-nums !important;
         }
         .section_header .series_count span { color: var(--wt-text-dim) !important; }
@@ -1607,21 +1590,7 @@
             overflow: hidden !important;
             clip-path: inset(50%) !important;
         }
-        /* A quiet count (the user found a large one too loud), where a
-           listing page has no selected tab to carry it. */
-        .section_header:has(> .series_count) .series_count { column-gap: 5px !important; }
-        .section_header:has(> .series_count) .series_count {
-            color: var(--wt-text-dim) !important;
-            font-size: 15px !important;
-            font-weight: 500 !important;
-        }
         .section_header:has(> .series_count) .series_count::before { display: none !important; }
-        .section_header:has(> .series_count) .series_count .number {
-            color: var(--wt-text) !important;
-            font-size: 15px !important;
-            font-weight: 700 !important;
-            letter-spacing: 0 !important;
-        }
 
         /* "18 Episodes" and the sort options over a series' episode list are
            one joined bar in three equal parts (the user's call: a heading
@@ -1812,8 +1781,6 @@
             z-index: 10000 !important;
         }
         .sort_area._filterArea .checked {
-            padding: 5px 14px !important;
-            font-size: 11px !important;
             letter-spacing: .04em !important;
             min-width: 90px !important;
             max-width: 140px !important;
@@ -1828,16 +1795,10 @@
         .sort_area._filterArea .checked .ico_chk::after { display: none !important; content: none !important; }
         .sort_area._filterArea .sort_box._filterLayer {
             right: 0 !important;
-            top: calc(100% + 4px) !important;
-            min-width: 160px !important;
-            max-height: 280px !important;
-            overflow-y: auto !important;
             /* High z-index so the panel paints above the ranking-number
                sprites (.ico_nN) AND the body::before vignette gradient
                (z-index 9999). 10001 clears both unconditionally. */
             z-index: 10001 !important;
-            background: var(--wt-bg-elev) !important;
-            background-color: var(--wt-bg-elev) !important;
             isolation: isolate !important;
         }
         /* Make the .title_area inside the Top CANVAS card a flex row so the
@@ -1992,8 +1953,8 @@
         .genre.g_martial_arts, .g_martial_arts, a.g_martial_arts { color: #c08555 !important; }
         .genre.g_graphic_novel, .g_graphic_novel, a.g_graphic_novel { color: #7a83e8 !important; }
         .genre.g_others, .g_others, a.g_others { color: #9ea3ab !important; }
-        .genre.g_informative { color: #7fc6a0 !important; }
-        .genre.g_lgbtq { color: #ff7ed0 !important; }
+        .genre.g_informative, .g_informative, a.g_informative { color: #7fc6a0 !important; }
+        .genre.g_lgbtq, .g_lgbtq, a.g_lgbtq { color: #ff7ed0 !important; }
 
         /* Notice strip above the footer (filled in by the site's JS). Base: a
            51px full-width white band. Now a centred pill on the page
@@ -2541,12 +2502,9 @@
             flex-direction: column !important;
             padding: 0 !important;
         }
-        /* Viewer info / ad / patron section top separators — hidden entirely
-           so the column under the panels reads as one continuous dark surface
-           (no faint horizontal lines below the comic). */
-        .viewer_lst .viewer_info_area,
-        .viewer_lst .viewer_ad_area,
-        .viewer_patron_area {
+        /* No separator lines around the ad area under the comic. (The end
+           card and the Patreon card draw their own borders, further down.) */
+        .viewer_lst .viewer_ad_area {
             border-top: none !important;
             border-bottom: none !important;
         }
@@ -2619,12 +2577,13 @@
 
         /* WCC's outermost wrapper (wcc_App__root): without it the dark
            comment items sat on a white widget. */
-        .wcc_App__root, [class*="wcc_App__loader"] {
+        .wcc_App__root, .wcc_App__loader {
             background: var(--wt-bg) !important;
             color: var(--wt-text) !important;
         }
-        /* Kebab-case wcc loaders (don't match [class*="wcc_"] -- they use dashes) */
-        [class*="wcc-comment-list-loader"], [class*="wcc-sort-order-loader"] {
+        /* WCC's loaders, named with dashes. */
+        .wcc-comment-list-loader, .wcc-comment-list-loader-diff,
+        .wcc-sort-order-loader, .wcc-sort-order-loader-diff {
             background: transparent !important;
             color: var(--wt-text-dim) !important;
         }
@@ -2632,10 +2591,9 @@
         .wcc_Editor__root, .wcc_Editor__content,
         .wcc_Editor__editor, .wcc_Editor__scrollArea,
         .wcc_Editor__actionBar, .wcc_Editor__toolbar,
-        [class*="wcc_Editor__attachment"], .wcc_Editor__creatorPost,
-        [class*="wcc_Editor__modifyContainer"], .wcc_Editor__replyContainer,
-        .wcc_Editor__spoilerWrapper, [class*="wcc_Editor__mobileShortened"],
-        .wcc_Editor__bottomLeftCornerIcon {
+        .wcc_Editor__attachment, .wcc_Editor__creatorPost,
+        .wcc_Editor__modifyContainer, .wcc_Editor__replyContainer,
+        .wcc_Editor__spoilerWrapper, .wcc_Editor__mobileShortened {
             background: var(--wt-bg-elev) !important;
             color: var(--wt-text) !important;
             border-color: var(--wt-border) !important;
@@ -2650,8 +2608,6 @@
            (filters were flattening the icons to solid white blobs). */
         .wcc_Editor__actionBar button,
         .wcc_Editor__toolbar button,
-        .wcc_Editor__bottomLeftCornerIcon,
-        .wcc_Editor__bottomLeftCornerIcon button,
         [class*="TextEditor_"] button,
         [class*="TextEditor_"] [role="button"] {
             color: var(--wt-text-dim) !important;
@@ -2659,7 +2615,6 @@
         }
         .wcc_Editor__actionBar button:hover,
         .wcc_Editor__toolbar button:hover,
-        .wcc_Editor__bottomLeftCornerIcon button:hover,
         [class*="TextEditor_"] button:hover,
         [class*="TextEditor_"] [role="button"]:hover {
             color: var(--wt-text) !important;
@@ -2674,27 +2629,31 @@
         .wcc_SpoilerGuard__viewAll { color: var(--wt-link) !important; }
 
         /* WCC widget root surfaces -- list, individual rows, body, header */
-        [class*="wcc_CommentList__"], [class*="wcc_CommentLoader__"],
-        [class*="wcc_CommentView__"], [class*="wcc_CommentEmpty__"] {
+        .wcc_CommentList__list, .wcc_CommentLoader__root, .wcc_CommentView__replyLoader,
+        .wcc_CommentEmpty__root, .wcc_CommentEmpty__message {
             background-color: var(--wt-bg) !important;
             color: var(--wt-text) !important;
         }
-        /* Comment text body */
-        [class*="wcc_CommentBody__"] {
+        /* Comment text body, and the series cards inside it */
+        .wcc_CommentBody__root, .wcc_CommentBody__deleted, .wcc_CommentBody__blinded,
+        .wcc_CommentBody__emptyBody, .wcc_CommentBody__badges, .wcc_CommentBody__writer,
+        .wcc_CommentBody__single, .wcc_CommentBody__contentTagList, .wcc_CommentBody__contentTagItem,
+        .wcc_CommentBody__contentTagWrapper, .wcc_CommentBody__contentTagImageWrapper,
+        .wcc_CommentBody__contentTagInfo, .wcc_CommentBody__contentTitle {
             background: transparent !important;
             color: var(--wt-text) !important;
         }
-        [class*="wcc_CommentBody__deleted"], [class*="wcc_CommentBody__blinded"],
-        [class*="wcc_CommentBody__emptyBody"] {
+        .wcc_CommentBody__deleted, .wcc_CommentBody__blinded,
+        .wcc_CommentBody__emptyBody {
             color: var(--wt-text-mute) !important;
         }
         /* Creator badge in the comment header. */
         .wcc_CommentHeader__creatorBadge,
-        [class*="wcc_CommentHeader__ownerSign"]     { color: var(--wt-accent) !important; }
+        .wcc_CommentHeader__ownerSign { color: var(--wt-accent) !important; }
 
         /* Sort-order tabs (TOP / NEWEST): the tab look is in the comments
            block below; this is only the idle colour. */
-        .wcc_SortOrderTabs__root, .wcc_SortOrderTab__root {
+        .wcc_SortOrderTabs__root {
             color: var(--wt-text-dim) !important;
         }
 
@@ -2709,84 +2668,80 @@
         .wcc_CommentOptionMenu__trigger {
             background: transparent !important;
             border: 0 !important;
-            border-radius: 6px !important;
         }
-        .wcc_ContentTagPopover__button:hover,
-        .wcc_CommentOptionMenu__trigger:hover { background: var(--wt-bg-hover) !important; }
-        [class*="wcc_CommentReaction__active"] { color: var(--wt-accent) !important; }
-        [class*="wcc_CommentReaction__disabled"] { color: var(--wt-text-mute) !important; }
+        .wcc_ContentTagPopover__button { border-radius: 6px !important; }
+        .wcc_ContentTagPopover__button:hover { background: var(--wt-bg-hover) !important; }
+        .wcc_CommentReaction__active { color: var(--wt-accent) !important; }
+        .wcc_CommentReaction__disabled { color: var(--wt-text-mute) !important; }
 
         /* "Best comment" badge + super-like badge */
-        [class*="wcc_BestBadge__root"] {
+        .wcc_BestBadge__root {
             background-color: var(--wt-bg-elev2) !important;
             color: var(--wt-accent) !important;
             border: 1px solid var(--wt-border) !important;
         }
-        [class*="wcc_SuperLikeBadge__root"] {
+        .wcc_SuperLikeBadge__root {
             background-color: var(--wt-bg-elev2) !important;
             color: var(--wt-accent) !important;
         }
 
         /* Reply folder + unfold buttons */
-        .wcc_ReplyFolder__root, .wcc_ReplyUnfold__root,
-        .wcc_ReplyUnfold__unfold {
+        .wcc_ReplyFolder__root, .wcc_ReplyUnfold__root {
             background: transparent !important;
             color: var(--wt-link) !important;
         }
         .wcc_ReplyUnfold__arrow { color: var(--wt-text-dim) !important; }
 
         /* "More comments" loader / pagination */
-        .wcc_CommentMore__root, .wcc_CommentMore__more,
-        [class*="wcc_CommentMore__prev"], [class*="wcc_CommentMore__progress"],
-        [class*="wcc_CommentMore__noEditor"], [class*="wcc_CommentMore__reply"] {
+        .wcc_CommentMore__root, .wcc_CommentMore__prev, .wcc_CommentMore__progress,
+        .wcc_CommentMore__noEditor, .wcc_CommentMore__reply {
             background: transparent !important;
             color: var(--wt-text-dim) !important;
         }
-        .wcc_CommentMore__more:hover,
-        [class*="wcc_CommentMore__prev"]:hover { color: var(--wt-text) !important; }
+        .wcc_CommentMore__prev:hover { color: var(--wt-text) !important; }
         .wcc_CommentMore__arrow { color: var(--wt-text-dim) !important; }
 
         /* Alert / report / option-menu popups */
-        [class*="wcc_AlertPopup__overlay"],
-        [class*="wcc_CommentReportPopup__overlay"] {
+        .wcc_AlertPopup__overlay,
+        .wcc_CommentReportPopup__overlay {
             background: rgba(0,0,0,.7) !important;
         }
-        [class*="wcc_AlertPopup__content"],
-        [class*="wcc_CommentReportPopup__content"],
-        .wcc_CommentOptionMenu__content,
-        .wcc_CommentOptionMenu__menu {
+        .wcc_CommentOptionMenu__content { color: var(--wt-text) !important; }
+        .wcc_AlertPopup__content,
+        .wcc_CommentReportPopup__content {
             background-color: var(--wt-bg-elev) !important;
             color: var(--wt-text) !important;
             border: 1px solid var(--wt-border) !important;
             box-shadow: 0 8px 24px rgba(0,0,0,.5) !important;
         }
-        [class*="wcc_AlertPopup__title"],
-        [class*="wcc_CommentReportPopup__title"] { color: var(--wt-text) !important; }
+        .wcc_AlertPopup__title,
+        .wcc_CommentReportPopup__title { color: var(--wt-text) !important; }
         /* Popup buttons — --wt-bg-hover (not --wt-bg-elev2) keeps visible
            contrast against the popup card's --wt-bg-elev background. */
-        [class*="wcc_AlertPopup__content"] button,
-        [class*="wcc_CommentReportPopup__content"] button,
-        [class*="wcc_AlertPopup__cancel"],
-        [class*="wcc_CommentReportPopup__cancel"],
-        [class*="wcc_CommentReportPopup__reason"] {
+        .wcc_AlertPopup__content button,
+        .wcc_CommentReportPopup__content button,
+        .wcc_AlertPopup__cancel,
+        .wcc_CommentReportPopup__cancel,
+        .wcc_CommentReportPopup__reason {
             background: var(--wt-bg-hover) !important;
             color: var(--wt-text) !important;
             border: 1px solid var(--wt-border) !important;
         }
-        [class*="wcc_AlertPopup__content"] button:hover,
-        [class*="wcc_CommentReportPopup__content"] button:hover {
+        .wcc_AlertPopup__content button:hover,
+        .wcc_CommentReportPopup__content button:hover {
             background: var(--wt-bg-elev2) !important;
             border-color: var(--wt-text-dim) !important;
         }
 
         /* Empty state */
-        [class*="wcc_CommentEmpty__message"] { color: var(--wt-text-dim) !important; }
+        .wcc_CommentEmpty__message { color: var(--wt-text-dim) !important; }
 
         /* ================================================================
            Reader — everything after the last comic panel.
            One card language for the whole area (same surface, hairline and
-           radius as the sidebar cards): end-of-chapter card → episode strip
-           card → creator note + comments card | sidebar cards → round-up.
+           radius as the ranking cards): previous / next cards → creator card →
+           end-of-chapter card → episode strip → ranking cards in a row →
+           comments → round-up.
            Declared after the generic WCC rules above so equal-specificity
            selectors here win by source order. Layout-sensitive parts (the
            strip's JS-measured carousel) get visual changes only — no size,
@@ -2794,9 +2749,9 @@
            ================================================================ */
 
         /* Layout: the end card lines up with the comic (800px); the episode
-           strip and the app banner sit on the 1200px grid that the comments
-           + sidebar row below uses, so every edge continues a line above or
-           below it. All three share one surface: --wt-bg-elev, a hairline
+           strip and the app banner sit on the 1200px grid that the ranking
+           cards and the comments below use, so every edge continues a line
+           above or below it. All three share one surface: --wt-bg-elev, a hairline
            with a brighter top edge, 16px radius, one soft shadow. */
 
         /* End-of-chapter card: schedule chip → prompt (as the heading) →
@@ -2893,12 +2848,6 @@
                springy; the press itself is fast (see :active). */
             transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease, transform .28s cubic-bezier(.34,1.56,.64,1) !important;
         }
-        /* Press: the button sinks and shrinks a little and its glow
-           tightens, quickly, like a physical key. */
-        .viewer_lst .spi_area .bx:active {
-            transform: translateY(1px) scale(.96) !important;
-            transition-duration: .08s !important;
-        }
         .viewer_lst .spi_area > li:first-child { margin-right: 4px !important; }
         .viewer_lst .spi_area .ico_like2,
         .viewer_lst .spi_area .ico_plus3 { margin: 0 !important; flex: none !important; }
@@ -2906,6 +2855,8 @@
         /* Like: the flame of the episode list ("how hot is this episode")
            on a warm orange outline; the count stays bright. */
         .viewer_lst .spi_area .lnk_like.bx {
+            position: relative !important;
+            overflow: visible !important;
             background: linear-gradient(180deg, rgba(255,106,36,.16), rgba(255,106,36,.06)) !important;
             border-color: rgba(255,122,60,.55) !important;
             color: #fff !important;
@@ -2915,9 +2866,6 @@
             position: relative !important;
             width: 26px !important;
             height: 26px !important;
-            background: #ff6a24 !important;
-            -webkit-mask: var(--wt-flame-mask) center / contain no-repeat !important;
-            mask: var(--wt-flame-mask) center / contain no-repeat !important;
         }
         .viewer_lst .spi_area .lnk_like.bx .ico_like2::after {
             content: '' !important;
@@ -2962,7 +2910,6 @@
             animation: wt-flame-pop .45s cubic-bezier(.34,1.56,.64,1) !important;
         }
         .viewer_lst .spi_area .lnk_like.bx:is([aria-pressed="true"], :has(> .ico_like2.on)) .ico_like2::after { background: #ffd25e !important; }
-        .viewer_lst .spi_area .lnk_like.bx { position: relative !important; overflow: visible !important; }
         .viewer_lst .spi_area .lnk_like.bx:is([aria-pressed="true"], :has(> .ico_like2.on))::before {
             content: '' !important;
             position: absolute !important;
@@ -3070,6 +3017,15 @@
         .cont_box .viewer_lst .spi_area .lnk_favorites.bx.on .ico_plus3 {
             -webkit-mask-image: var(--wt-ico-check) !important;
             mask-image: var(--wt-ico-check) !important;
+        }
+        /* Press: Like and Subscribe sink and shrink a little, quickly, like
+           a physical key. After the hover rules, which also apply while the
+           mouse button is down: written before them, it never showed. */
+        .viewer_lst .spi_area .lnk_like.bx:active,
+        .viewer_lst .spi_area .lnk_favorites.bx:active,
+        .cont_box .viewer_lst .spi_area .lnk_favorites.bx.on:active {
+            transform: translateY(1px) scale(.96) !important;
+            transition-duration: .08s !important;
         }
         /* Share icons: the site's sprite is a set of brand-coloured discs —
            greyed out they looked disabled, in colour they shouted over the
@@ -3861,6 +3817,7 @@
         .ranking_lst.viewer .lst_type1 { border: 0 !important; }
         .ranking_lst.viewer .lst_type1 > li {
             height: auto !important;
+            margin: 0 !important;
             padding: 0 !important;
             border: 0 !important;
             background: transparent !important;
@@ -4188,7 +4145,6 @@
             border-color: var(--wt-accent) !important;
             box-shadow: 0 0 0 3px rgba(0,213,100,.15) !important;
         }
-        .wcc_Editor__actionBar { border-top: 1px solid rgba(255,255,255,.06) !important; }
         /* Logged in: the composer is a card like the comments panel below
            it (same surface, hairline with a brighter top edge, 16px radius,
            soft shadow): a roomy text area in the comments' reading size, the
@@ -4362,8 +4318,8 @@
            active (the user's call), a faint disc otherwise. */
         .TextEditor_SendIcon-module__background { color: rgba(255,255,255,.16) !important; }
         .TextEditor_SendIcon-module__border { color: rgba(255,255,255,.08) !important; }
-        [class*="TextEditor_SendIcon-module__activeBackground"],
-        [class*="TextEditor_SendIcon-module__activeBorder"] { color: #ffc233 !important; }
+        .TextEditor_SendIcon-module__activeBackground,
+        .TextEditor_SendIcon-module__activeBorder { color: #ffc233 !important; }
         /* Emoji picker: emoji-mart (forked as <em-gw-emoji-picker>, a shadow
            root) paints from --rgb-* / --color-border custom properties that
            inherit through the shadow boundary; unset, it was a white panel
@@ -4377,7 +4333,7 @@
             --color-border-over: rgba(255,255,255,.16) !important;
             --shadow: none !important;
         }
-        [class*="TextEditor_Popover-module__content"] {
+        .TextEditor_Popover-module__content {
             background: var(--wt-bg-elev) !important;
             border: 1px solid rgba(255,255,255,.1) !important;
             border-radius: 14px !important;
@@ -4389,14 +4345,15 @@
            generic button rule, and the picker's footer was a light strip.
            One rounded search field with a green focus ring, underline
            tabs like Top / Newest, and a footer on the panel's surface. */
-        [class*="wcc_ContentTagPopover__content"] {
+        .wcc_ContentTagPopover__content {
             overflow: hidden !important;
             background: var(--wt-bg-elev) !important;
             border: 1px solid rgba(255,255,255,.1) !important;
             border-radius: 14px !important;
             box-shadow: 0 16px 40px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.35) !important;
         }
-        :is([class*="TextEditor_GifContent-module__inputWrapper"], [class*="wcc_ContentTagContent__inputWrapper"]) {
+        .TextEditor_GifContent-module__inputWrapper,
+        .wcc_ContentTagContent__inputWrapper {
             box-sizing: border-box !important;
             height: 40px !important;
             background: rgba(255,255,255,.06) !important;
@@ -4408,11 +4365,15 @@
             gap: 8px !important;
             padding: 0 12px !important;
         }
-        :is([class*="TextEditor_GifContent-module__inputWrapper"], [class*="wcc_ContentTagContent__inputWrapper"]):focus-within {
+        .TextEditor_GifContent-module__inputWrapper:focus-within,
+        .wcc_ContentTagContent__inputWrapper:focus-within {
             border-color: var(--wt-accent) !important;
             box-shadow: 0 0 0 3px rgba(0,213,100,.16) !important;
         }
-        :is([class*="TextEditor_GifContent-module__input"], [class*="wcc_ContentTagContent__searchInput"]):not([class*="Wrapper"]):not([class*="Overlay"]) {
+        /* [class]: outranks the later [role="dialog"] input rule (both
+           pickers are dialogs), which drew a second box in the field. */
+        input.TextEditor_GifContent-module__input[class],
+        input.wcc_ContentTagContent__searchInput[class] {
             height: 100% !important;
             margin: 0 !important;
             padding: 0 !important;
@@ -4423,14 +4384,15 @@
             color: var(--wt-text) !important;
             font-size: 15px !important;
         }
-        :is([class*="TextEditor_GifContent-module__searchIcon"], [class*="wcc_ContentTagContent__searchIcon"]) { flex: none !important; margin: 0 !important; color: var(--wt-text-mute) !important; }
+        .TextEditor_GifContent-module__searchIcon,
+        .wcc_ContentTagContent__searchIcon { flex: none !important; margin: 0 !important; color: var(--wt-text-mute) !important; }
         /* The series picker's magnifier is stroked #343434 (invisible on
            dark), which left an empty gap before the placeholder. */
-        :is([class*="TextEditor_GifContent-module__searchIcon"], [class*="wcc_ContentTagContent__searchIcon"]) :is(circle, path, line)[stroke] { stroke: currentColor !important; }
-        :is([class*="TextEditor_GifContent-module__searchIcon"], [class*="wcc_ContentTagContent__searchIcon"]) path[fill]:not([fill="none"]) { fill: currentColor !important; }
-        [class*="wcc_ContentTagTab__root"] { gap: 18px !important; border-bottom: 1px solid rgba(255,255,255,.07) !important; }
-        [class*="wcc_ContentTagTab__item"] + [class*="wcc_ContentTagTab__item"] { margin-left: 0 !important; }
-        button[class*="wcc_ContentTagTab__button"] {
+        :is(.TextEditor_GifContent-module__searchIcon, .wcc_ContentTagContent__searchIcon) :is(circle, path, line)[stroke] { stroke: currentColor !important; }
+        :is(.TextEditor_GifContent-module__searchIcon, .wcc_ContentTagContent__searchIcon) path[fill]:not([fill="none"]) { fill: currentColor !important; }
+        .wcc_ContentTagTab__root { gap: 18px !important; border-bottom: 1px solid rgba(255,255,255,.07) !important; }
+        .wcc_ContentTagTab__item + .wcc_ContentTagTab__item { margin-left: 0 !important; }
+        button.wcc_ContentTagTab__button {
             height: 36px !important;
             padding: 0 2px !important;
             background: transparent !important;
@@ -4443,22 +4405,22 @@
             letter-spacing: .06em !important;
             transition: color .15s ease, box-shadow .15s ease !important;
         }
-        button[class*="wcc_ContentTagTab__button"]:hover { background: transparent !important; color: #fff !important; }
-        button[class*="wcc_ContentTagTab__selected"] { color: #fff !important; box-shadow: inset 0 -2px 0 var(--wt-accent) !important; }
-        [class*="wcc_ContentTagContent__indicator"] {
+        button.wcc_ContentTagTab__button:hover { background: transparent !important; color: #fff !important; }
+        button.wcc_ContentTagTab__selected { color: #fff !important; box-shadow: inset 0 -2px 0 var(--wt-accent) !important; }
+        .wcc_ContentTagContent__indicator {
             background: var(--wt-bg-elev) !important;
             border-top: 1px solid rgba(255,255,255,.07) !important;
             color: var(--wt-text-mute) !important;
         }
-        [class*="wcc_ContentTagContent__selectedCount"] { color: var(--wt-accent) !important; }
-        button[class*="wcc_ContentTagList__button"] { background: transparent !important; border: 0 !important; border-radius: 10px !important; }
-        button[class*="wcc_ContentTagList__button"]:hover:not(:disabled) { background: rgba(255,255,255,.06) !important; }
-        [class*="wcc_ContentTagList__thumbnail"] { border-radius: 8px !important; }
-        [class*="wcc_ContentTagList__title"] { color: var(--wt-text) !important; }
-        [class*="wcc_ContentTagList__text"] { color: var(--wt-text-mute) !important; }
-        [class*="TextEditor_EmotionToolbar-module__tabTrigger"] { color: var(--wt-text-mute) !important; }
-        [class*="TextEditor_EmotionToolbar-module__tabTrigger"][data-state="active"] { color: #fff !important; }
-        [class*="TextEditor_EmotionToolbar-module__tabIndicator"] { background-color: var(--wt-accent) !important; }
+        .wcc_ContentTagContent__selectedCount, .wcc_ContentTagContent__selectedCountDisplay { color: var(--wt-accent) !important; }
+        button.wcc_ContentTagList__button { background: transparent !important; border: 0 !important; border-radius: 10px !important; }
+        button.wcc_ContentTagList__button:hover:not(:disabled) { background: rgba(255,255,255,.06) !important; }
+        .wcc_ContentTagList__thumbnail { border-radius: 8px !important; }
+        .wcc_ContentTagList__title { color: var(--wt-text) !important; }
+        .wcc_ContentTagList__text { color: var(--wt-text-mute) !important; }
+        .TextEditor_EmotionToolbar-module__tabTrigger { color: var(--wt-text-mute) !important; }
+        .TextEditor_EmotionToolbar-module__tabTrigger[data-state="active"] { color: #fff !important; }
+        .TextEditor_EmotionToolbar-module__tabIndicator { background-color: var(--wt-accent) !important; }
         /* Logged out, the composer is a read-only box saying "Please log in
            to leave a comment / reply" (its editable area is
            contenteditable=false) — clicking it opens the login. It is an
@@ -4863,7 +4825,7 @@
         }
         /* "More": a small underlined grey label at 13px, glued to the
            clipped text. The theme's green text button, under the text. */
-        [class*="wcc_TextContent__more"] {
+        .wcc_TextContent__more {
             display: inline-block !important;
             margin: 6px 0 0 !important;
             color: var(--wt-accent-soft) !important;
@@ -4872,7 +4834,7 @@
             line-height: 1.4 !important;
             text-decoration: none !important;
         }
-        [class*="wcc_TextContent__more"]:hover {
+        .wcc_TextContent__more:hover {
             color: var(--wt-accent) !important;
             text-decoration: underline !important;
             text-underline-offset: 3px !important;
@@ -4928,12 +4890,12 @@
         .wcc_CommentReaction__action svg { width: 17px !important; margin: 0 !important; }
         .wcc_CommentReaction__action svg path { fill: currentColor !important; }
         .wcc_CommentReaction__action:has(.wcc_UpvoteIcon__root):hover,
-        [class*="wcc_CommentReaction__active"]:has(.wcc_UpvoteIcon__root) {
+        .wcc_CommentReaction__active:has(.wcc_UpvoteIcon__root) {
             background: rgba(0,213,100,.1) !important;
             color: var(--wt-accent) !important;
         }
         .wcc_CommentReaction__action:has(.wcc_DownvoteIcon__root):hover,
-        [class*="wcc_CommentReaction__active"]:has(.wcc_DownvoteIcon__root) {
+        .wcc_CommentReaction__active:has(.wcc_DownvoteIcon__root) {
             background: rgba(240,104,104,.1) !important;
             color: var(--wt-accent-like) !important;
         }
@@ -5569,23 +5531,6 @@
             text-transform: uppercase !important;
             line-height: 16px !important;
         }
-        .challenge_cont_area a.challenge_item .grade_area {
-            grid-area: stat !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 4px !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            line-height: 16px !important;
-        }
-        .challenge_cont_area a.challenge_item .grade_area .ico_like3 { margin: 2px 0 0 !important; }  /* centred on the word's capital */
-        .challenge_cont_area a.challenge_item .grade_num {
-            margin: 0 !important;
-            font-size: 13px !important;
-            font-weight: 600 !important;
-            font-style: normal !important;
-            font-variant-numeric: tabular-nums !important;
-        }
         .challenge_cont_area a.challenge_item .subj {
             grid-area: subj !important;
             margin: 4px 0 0 !important;
@@ -5610,21 +5555,6 @@
             font-size: 13px !important;
             line-height: 18px !important;
         }
-        .challenge_cont_area .discover_badge_area { top: 8px !important; left: 8px !important; }
-        .challenge_cont_area .discover_badge_area .badge_discover {
-            display: inline-flex !important;
-            align-items: center !important;
-            width: auto !important;
-            height: 22px !important;
-            padding: 0 8px !important;
-            border-radius: 999px !important;
-            background: #14171b !important;
-            border: 1px solid rgba(0,213,100,.45) !important;
-            color: var(--wt-accent-soft) !important;
-            font-size: 11px !important;
-            font-weight: 700 !important;
-            line-height: 1 !important;
-        }
         /* Rail cards (Top CANVAS / Up & Coming), in the theme's card
            language: a heading behind the green bar like every section
            title, and the rows as the series page's episode tiles (a faint
@@ -5646,7 +5576,6 @@
             letter-spacing: .02em !important;
         }
         .aside.challenge .ranking_lst.viewer > .lst_area > .title_area .sort_area._filterArea .checked::after { right: 8px !important; }
-        .aside.challenge .ranking_lst.viewer .lst_type1 > li { padding: 0 !important; }
         .aside.challenge .ranking_lst.viewer .lst_type1 > li + li { margin-top: 6px !important; }
         .aside.challenge .ranking_lst.viewer .lst_type1 > li > a {
             position: relative !important;
@@ -5760,7 +5689,7 @@
             grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
             gap: 4px !important;
         }
-        .aside.challenge .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer { width: 264px !important; min-width: 0 !important; }
+        .aside.challenge .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer { width: 264px !important; }
         .aside.challenge .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer.on { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
         .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer li { margin: 0 !important; min-width: 0 !important; }
         .ranking_lst.viewer .sort_area._filterArea .sort_box._filterLayer a {
@@ -5863,9 +5792,10 @@
             border-radius: 14px !important;
             background: rgba(0,213,100,.1) !important;
         }
-        /* Thin grey text went unread (the user's call: more visible). */
-        .canvas_guidetext_wrap .canvas_guidetext {
-            color: var(--wt-text) !important;
+        .canvas_guidetext_wrap .canvas_guidetext { color: var(--wt-text) !important; }
+        /* Thin grey text went unread (the user's call: more visible). Not on
+           a phone, where 19px broke the line in two. */
+        html:not([data-wt-mobile]) .canvas_guidetext_wrap .canvas_guidetext {
             font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
             font-size: 19px !important;
             font-weight: 600 !important;
@@ -5885,7 +5815,8 @@
            stays, also on "Recommended series", though its hover and page
            dot have no green). */
         .discover_spot_inner h3.tit::before,
-        .discover_cont_area h2.tit::before {
+        .discover_cont_area h2.tit::before,
+        .account_wrap .account_tit::before {
             content: '' !important;
             flex: none !important;
             width: 4px !important;
@@ -6238,7 +6169,9 @@
             transition: color .15s ease !important;
         }
         .discover_cont_area a.discover_item:hover .subj { color: var(--wt-accent) !important; }
-        .discover_cont_area a.discover_item .grade_area {
+        /* The counts and the cover chip are the same on the genre lists. */
+        .discover_cont_area a.discover_item .grade_area,
+        .challenge_cont_area a.challenge_item .grade_area {
             grid-area: stat !important;
             display: inline-flex !important;
             align-items: center !important;
@@ -6247,14 +6180,24 @@
             padding: 0 !important;
             line-height: 16px !important;
         }
-        .discover_cont_area a.discover_item .grade_area .ico_like3 { margin: 2px 0 0 !important; }  /* centred on the word's capital */
+        .discover_cont_area a.discover_item .grade_area .ico_like3,
+        .challenge_cont_area a.challenge_item .grade_area .ico_like3 { margin: 2px 0 0 !important; }  /* centred on the word's capital */
         .discover_cont_area .grade_area,
         .discover_cont_area .grade_num { color: var(--wt-accent) !important; font-style: normal !important; font-weight: 600 !important; }
-        .discover_cont_area a.discover_item .grade_num { margin: 0 !important; font-size: 13px !important; font-variant-numeric: tabular-nums !important; }
+        .discover_cont_area a.discover_item .grade_num,
+        .challenge_cont_area a.challenge_item .grade_num {
+            margin: 0 !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            font-style: normal !important;
+            font-variant-numeric: tabular-nums !important;
+        }
         /* Subscriber count on the cover: a small dark pill. The base 32px
            circle squeezed "214K" into a coin. */
-        .discover_cont_area .discover_badge_area { top: 8px !important; left: 8px !important; }
-        .discover_cont_area .discover_badge_area .badge_discover {
+        .discover_cont_area .discover_badge_area,
+        .challenge_cont_area .discover_badge_area { top: 8px !important; left: 8px !important; }
+        .discover_cont_area .discover_badge_area .badge_discover,
+        .challenge_cont_area .discover_badge_area .badge_discover {
             display: inline-flex !important;
             align-items: center !important;
             width: auto !important;
@@ -6269,7 +6212,8 @@
            A blurred glass chip on every cover made each its own backdrop
            layer and nearly doubled compositing work while scrolling. */
         .discover_cont_area .badge_discover,
-        .discover_spot .badge_discover {
+        .discover_spot .badge_discover,
+        .challenge_cont_area .discover_badge_area .badge_discover {
             background: #14171b !important;
             border: 1px solid rgba(0,213,100,.45) !important;
             color: var(--wt-accent-soft) !important;
@@ -6328,6 +6272,19 @@
             background: color-mix(in srgb, currentColor 18%, transparent) !important;
             box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 55%, transparent) !important;
         }
+        /* On a wash of its own colour a name loses contrast: these fell to
+           3.6-4.4:1 on the selected pill. A little lighter here (the user's
+           call), 4.5:1 or more; the other language editions list more genres
+           than the English one. */
+        .popular_genre_area .genre_menu a.g_romance { color: #fd7eab !important; }
+        .popular_genre_area .genre_menu a.g_fantasy { color: #c891f5 !important; }
+        .popular_genre_area .genre_menu a.g_others { color: #a4a9b0 !important; }
+        .popular_genre_area .genre_menu a.g_action { color: #72a9ff !important; }
+        .popular_genre_area .genre_menu a.g_horror { color: #f48888 !important; }
+        .popular_genre_area .genre_menu a.g_super_hero { color: #ae9cff !important; }
+        .popular_genre_area .genre_menu a.g_romantic_fantasy { color: #e87ef7 !important; }
+        .popular_genre_area .genre_menu a.g_thriller { color: #f189ab !important; }
+        .popular_genre_area .genre_menu a.g_sf { color: #92abd0 !important; }
 
         /* Footer */
         #footer {
@@ -6481,7 +6438,8 @@
            black, then brightness, sepia and saturate tint it gold (see
            below). The same filter on the dark .badge_up* sprite turned it
            light, so it is left as it is. */
-        [class^="badge_new"], [class^="badge_up"] {
+        .badge_new:not(.ico), .badge_new2:not(.ico),
+        .badge_up:not(.ico), .badge_up2:not(.ico) {
             opacity: 1 !important;
             border-radius: 4px !important;
             box-shadow: 0 2px 8px rgba(0,0,0,.45) !important;
@@ -6493,7 +6451,7 @@
            box-shadow is dropped and redrawn with drop-shadow() after the
            tint: a box-shadow goes through the filter chain too, and the
            inverted shadow became a bright green glow around the chip. */
-        [class^="badge_new"] {
+        .badge_new:not(.ico), .badge_new2:not(.ico) {
             box-shadow: none !important;
             filter: grayscale(1) invert(1) contrast(3) brightness(.62) sepia(1) saturate(4) drop-shadow(0 2px 6px rgba(0,0,0,.45)) !important;
         }
@@ -6584,49 +6542,11 @@
         .recently_cont .episode:empty { display: none !important; }
         .recently_area.unfd [class$="_line"] { border-left-color: var(--wt-border) !important; }
 
-        /* Mobile login page (m.webtoons.com): .login_sns .btn_sns rows had
-           no fill and a #e0e0e0 border. Scoped: m.webtoons.com draws its
-           reader share icons as .btn_sns sprites too, and an unscoped
-           background wiped them into grey squares. */
-        .login_sns .btn_sns {
-            background: var(--wt-bg-elev2) !important;
-            color: var(--wt-text) !important;
-            border: 1px solid var(--wt-border) !important;
-        }
-        .login_sns .btn_sns:hover {
-            background: var(--wt-bg-hover) !important;
-        }
-        /* Login popup. Markup: .ly_dim._loginDimLayer (the site's own dim
-           layer, z-index 2990) + .ly_wrap._loginDimLayer._loginLayer (the
-           full-screen layer) > .ly_box._loginComponentParent >
-           .login_content_wrap (title_area, ul.sns_list > li.item >
-           a.btn_sns, p.cookie_setting_info) + button.button_login_close.
-           The .ly_wrap is the one dim, blurred backdrop, so the site's
-           .ly_dim is hidden (stacked under it the page sank to ~4%
-           brightness while the header stayed at 28%), and the box is one
-           dialog card, like the mature-content notice. The Email, Apple and X icons were black
-           sprites (invisible on dark) and are redrawn as light masks; Google,
-           Facebook and LINE keep their brand-coloured sprites. The labels
-           start on one line after the icons (centred labels of different
-           lengths left ragged edges), a chevron on the right marks each row
-           as a choice, and the title and notes wrap evenly. The words are
-           the site's (translated). */
-        .ly_dim._loginDimLayer { display: none !important; }
-        /* z-index: the header (10000) painted over the backdrop. */
-        .ly_wrap._loginLayer {
-            z-index: 10002 !important;
-            background: rgba(5,6,8,.72) !important;
-            -webkit-backdrop-filter: blur(4px) !important;
-            backdrop-filter: blur(4px) !important;
-            border: 0 !important;
-            box-shadow: none !important;
-        }
-        .ly_wrap._loginLayer ._loginComponentParent,
-        .login_wrap .login_content_wrap {
-            box-sizing: border-box !important;
-            width: 412px !important;
-            max-width: calc(100vw - 32px) !important;
-            padding: 0 !important;
+        /* The dialog card, shared by the sign-up consent card and the
+           logged-out My page. (Login and sign-up themselves moved to
+           account.webtoon.com, which has a dark design of its own.) */
+        .agreement,
+        .login_area .loginbox {
             background:
                 radial-gradient(90% 50% at 50% 0%, rgba(0,213,100,.1), rgba(0,213,100,0) 70%),
                 var(--wt-bg-elev) !important;
@@ -6634,318 +6554,13 @@
             border-top-color: rgba(255,255,255,.18) !important;
             border-radius: 20px !important;
             box-shadow: 0 24px 64px rgba(0,0,0,.6), 0 4px 14px rgba(0,0,0,.35) !important;
-            text-align: left !important;
-            animation: wt-pop-in .18s ease-out !important;
-        }
-        .ly_wrap._loginLayer .login_content_wrap {
-            box-sizing: border-box !important;
-            width: auto !important;
-            height: auto !important;
-            padding: 44px 32px 28px !important;
-            background: transparent !important;
-            border: 0 !important;
-            box-shadow: none !important;
-        }
-        /* /member/login (and the dashboard's login redirect) is the same
-           markup without the layer: #wrap.login_wrap > #content >
-           .login_content_wrap, which is the card there. */
-        .login_wrap .login_content_wrap {
-            padding: 44px 32px 28px !important;
-            margin: auto !important;
-        }
-        .login_wrap .footer_simple .foot_link .link { color: var(--wt-text-dim) !important; }
-        .login_wrap .footer_simple .foot_copyright { color: var(--wt-text-mute) !important; }
-        .login_wrap .footer_simple .foot_copyright::before { background-color: rgba(255,255,255,.15) !important; }
-        :is(.ly_wrap._loginLayer, .login_wrap) .title_area { margin: 0 0 26px !important; text-align: center !important; }
-        :is(.ly_wrap._loginLayer, .login_wrap) .title_area .title {
-            margin: 0 !important;
-            color: #fff !important;
-            font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
-            font-size: 24px !important;
-            font-weight: 700 !important;
-            line-height: 30px !important;
-            letter-spacing: -.01em !important;
-            text-wrap: balance !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .title_area .desc {
-            margin: 10px 0 0 !important;
-            color: var(--wt-text-body) !important;
-            font-size: 15px !important;
-            line-height: 1.5 !important;
-            text-wrap: balance !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 10px !important;
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .item { height: auto !important; margin: 0 !important; padding: 0 !important; }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns {
-            display: flex !important;
-            align-items: center !important;
-            gap: 14px !important;
-            box-sizing: border-box !important;
-            width: 100% !important;
-            height: 50px !important;
-            margin: 0 !important;
-            padding: 0 18px !important;
-            border-radius: 12px !important;
-            background: rgba(255,255,255,.05) !important;
-            border: 1px solid rgba(255,255,255,.12) !important;
-            color: var(--wt-text) !important;
-            font-size: 15px !important;
-            font-weight: 600 !important;
-            line-height: 1 !important;
-            text-align: left !important;
-            text-decoration: none !important;
-            transition: background-color .15s ease, border-color .15s ease, color .15s ease !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns::before {
-            position: static !important;
-            flex: none !important;
-            margin: 0 !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns:is(._btnLoginEmail, .apple, .twitter)::before {
-            width: 22px !important;
-            height: 22px !important;
-            background: #fff !important;
-            -webkit-mask: var(--wt-login-ico) center / 20px no-repeat !important;
-            mask: var(--wt-login-ico) center / 20px no-repeat !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns._btnLoginEmail { --wt-login-ico: var(--wt-ico-mail); }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns.apple { --wt-login-ico: var(--wt-ico-apple); }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns.twitter { --wt-login-ico: var(--wt-ico-x); }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns.twitter::before {
-            -webkit-mask-size: 17px !important;
-            mask-size: 17px !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns::after {
-            content: '' !important;
-            flex: none !important;
-            width: 7px !important;
-            height: 7px !important;
-            margin: 0 4px 0 auto !important;
-            border-top: 2px solid currentColor !important;
-            border-right: 2px solid currentColor !important;
-            color: var(--wt-text-mute) !important;
-            transform: rotate(45deg) !important;
-            transition: transform .15s ease, color .15s ease !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns:hover,
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns:focus-visible {
-            background: rgba(255,255,255,.1) !important;
-            border-color: rgba(255,255,255,.26) !important;
-            color: #fff !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns:hover::after,
-        :is(.ly_wrap._loginLayer, .login_wrap) .sns_list .btn_sns:focus-visible::after {
-            color: #fff !important;
-            transform: translateX(3px) rotate(45deg) !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .cookie_setting_info {
-            margin: 22px 0 0 !important;
-            color: var(--wt-text-mute) !important;
-            font-size: 12px !important;
-            line-height: 1.55 !important;
-            text-align: center !important;
-            text-wrap: balance !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .cookie_setting_info .link {
-            color: var(--wt-accent-soft) !important;
-            text-decoration: underline !important;
-            text-underline-offset: 2px !important;
-        }
-        /* Email step (.login_content_wrap.defaultLoginComponent: label +
-           .input_box > input per field, Back / Log In, two info links).
-           The box kept a 548px min-height (a void under the links), every
-           field drew two frames (the box and the generic input rule), the
-           eye toggle and the Sign Up chevron were dark sprites, and Log In
-           was a grey box. Now: one rounded field per input with a green
-           focus ring, a light eye mask (slashed while the password is
-           hidden, aria-pressed="false"), Back as glass and Log In as the
-           green read button. */
-        :is(.ly_wrap._loginLayer, .login_wrap) .login_content_wrap { min-height: 0 !important; color: var(--wt-text) !important; }
-        :is(.ly_wrap._loginLayer, .login_wrap) .input_area + .input_area { margin-top: 18px !important; }
-        :is(.ly_wrap._loginLayer, .login_wrap) .input_label {
-            display: block !important;
-            margin: 0 0 8px !important;
-            color: var(--wt-text-dim) !important;
-            font-size: 12px !important;
-            font-weight: 700 !important;
-            line-height: 16px !important;
-            letter-spacing: .08em !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .input_box {
-            display: flex !important;
-            align-items: center !important;
-            gap: 8px !important;
-            box-sizing: border-box !important;
-            width: auto !important;
-            height: 48px !important;
-            padding: 0 6px 0 14px !important;
-            border-radius: 12px !important;
-            background: rgba(255,255,255,.05) !important;
-            border: 1px solid rgba(255,255,255,.14) !important;
-            transition: border-color .15s ease, box-shadow .15s ease !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .input_box:focus-within {
-            border-color: var(--wt-accent) !important;
-            box-shadow: 0 0 0 3px rgba(0,213,100,.16) !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .input_box .input {
-            flex: 1 1 auto !important;
-            width: auto !important;
-            min-width: 0 !important;
-            height: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            background: transparent !important;
-            border: 0 !important;
-            outline: none !important;
-            box-shadow: none !important;
-            color: var(--wt-text) !important;
-            font-size: 15px !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .btn_show {
-            position: relative !important;
-            flex: none !important;
-            width: 34px !important;
-            height: 34px !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            border: 0 !important;
-            border-radius: 50% !important;
-            background: transparent !important;
-            color: var(--wt-text-dim) !important;
-            transition: background-color .15s ease, color .15s ease !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .btn_show::before {
-            content: '' !important;
-            position: absolute !important;
-            inset: 0 !important;
-            margin: auto !important;
-            width: 18px !important;
-            height: 18px !important;
-            background: currentColor !important;
-            -webkit-mask: var(--wt-ico-eye-off) center / contain no-repeat !important;
-            mask: var(--wt-ico-eye-off) center / contain no-repeat !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .btn_show[aria-pressed="true"]::before {
-            -webkit-mask-image: var(--wt-ico-eye) !important;
-            mask-image: var(--wt-ico-eye) !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .btn_show:hover,
-        :is(.ly_wrap._loginLayer, .login_wrap) .btn_show:focus-visible {
-            background: rgba(255,255,255,.1) !important;
-            color: #fff !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .txt_warning { margin: 6px 0 0 !important; color: #ff8a8a !important; font-size: 13px !important; }
-        :is(.ly_wrap._loginLayer, .login_wrap) .btn_area {
-            display: grid !important;
-            grid-template-columns: 1fr 1fr !important;
-            gap: 10px !important;
-            margin: 26px 0 0 !important;
-            padding: 0 !important;  /* base: 28px on top */
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .login_btn {
-            width: auto !important;
-            height: 48px !important;
-            margin: 0 !important;
-            border-radius: 14px !important;
-            background: rgba(255,255,255,.06) !important;
-            border: 1px solid rgba(255,255,255,.16) !important;
-            color: var(--wt-text) !important;
-            font-size: 16px !important;
-            font-weight: 700 !important;
-            transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, filter .18s ease !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .login_btn:hover,
-        :is(.ly_wrap._loginLayer, .login_wrap) .login_btn:focus-visible {
-            background: rgba(255,255,255,.11) !important;
-            border-color: rgba(255,255,255,.3) !important;
-            color: #fff !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .login_btn.type_green {
-            background: var(--wt-key) !important;
-            border-color: var(--wt-key-edge) !important;
-            color: #fff !important;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px rgba(0,213,100,.2) !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .login_btn.type_green:hover,
-        :is(.ly_wrap._loginLayer, .login_wrap) .login_btn.type_green:focus-visible {
-            color: #fff !important;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 4px rgba(0,213,100,.18), 0 12px 28px rgba(0,213,100,.3) !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .info_area {
-            margin: 22px 0 0 !important;
-            color: var(--wt-text-mute) !important;
-            font-size: 14px !important;
-            line-height: 20px !important;
-            text-align: center !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .info_area .info + .info { margin-top: 8px !important; }
-        :is(.ly_wrap._loginLayer, .login_wrap) .info_area .link_pw { color: var(--wt-text-body) !important; }
-        :is(.ly_wrap._loginLayer, .login_wrap) .info_area .link_pw:hover { color: #fff !important; text-decoration: underline !important; text-underline-offset: 3px !important; }
-        :is(.ly_wrap._loginLayer, .login_wrap) .info_area .link_signup {
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 6px !important;
-            margin-left: 6px !important;
-            padding: 0 !important;
-            color: var(--wt-accent-soft) !important;
-            font-weight: 700 !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .info_area .link_signup::after {
-            content: '' !important;
-            width: 6px !important;
-            height: 6px !important;
-            margin: 0 !important;
-            background: none !important;
-            border-top: 2px solid currentColor !important;
-            border-right: 2px solid currentColor !important;
-            transform: rotate(45deg) !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .info_area .link_signup:hover { color: var(--wt-accent) !important; }
-        :is(.ly_wrap._loginLayer, .login_wrap) .button_login_close {
-            top: 16px !important;
-            right: 16px !important;
-            width: 34px !important;
-            height: 34px !important;
-            padding: 0 !important;
-            border: 0 !important;
-            border-radius: 50% !important;
-            background: rgba(255,255,255,.06) !important;
-            color: var(--wt-text-dim) !important;
-            font-size: 0 !important;
-            text-indent: 0 !important;
-            overflow: hidden !important;
-            transition: background-color .15s ease, color .15s ease !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .button_login_close::before {
-            content: '' !important;
-            position: absolute !important;
-            inset: 0 !important;
-            margin: auto !important;
-            width: 12px !important;
-            height: 12px !important;
-            background: currentColor !important;
-            -webkit-mask: var(--wt-ico-close) center / contain no-repeat !important;
-            mask: var(--wt-ico-close) center / contain no-repeat !important;
-        }
-        :is(.ly_wrap._loginLayer, .login_wrap) .button_login_close:hover,
-        :is(.ly_wrap._loginLayer, .login_wrap) .button_login_close:focus-visible {
-            background: rgba(255,255,255,.14) !important;
-            color: #fff !important;
         }
 
         /* ================================================================
            Signed-in and sign-up pages that the base CSS paints white: the
            sign-up consent card (.agreement, after a first SNS login), the
-           e-mail sign-up form (/member/join: .cont_box2 .inner_wrap >
-           .sign_up_area), the account settings and delete pages
-           (.account_wrap > .account_area), My Comments (.my_comments) and
+           account settings and delete pages (.account_wrap >
+           .account_area), My Comments (.my_comments) and
            the coin / redeem / invite / collection panels. The theme's text
            colours are light, so on the white boxes the text all but
            vanished. Each box becomes the theme's card; the controls get
@@ -6953,13 +6568,6 @@
            ================================================================ */
         .agreement_wrap #container { background: var(--wt-bg) !important; }
         .agreement {
-            background:
-                radial-gradient(90% 50% at 50% 0%, rgba(0,213,100,.1), rgba(0,213,100,0) 70%),
-                var(--wt-bg-elev) !important;
-            border: 1px solid rgba(255,255,255,.1) !important;
-            border-top-color: rgba(255,255,255,.18) !important;
-            border-radius: 20px !important;
-            box-shadow: 0 24px 64px rgba(0,0,0,.6), 0 4px 14px rgba(0,0,0,.35) !important;
             animation: wt-pop-in .18s ease-out !important;
         }
         .agreement .title {
@@ -7020,15 +6628,6 @@
            theme's light text vanished on it. The login card instead, the
            message in white, and the two links as buttons: the first (back
            to WEBTOON) the green key, the second a glass outline. */
-        .login_area .loginbox {
-            background:
-                radial-gradient(90% 50% at 50% 0%, rgba(0,213,100,.1), rgba(0,213,100,0) 70%),
-                var(--wt-bg-elev) !important;
-            border: 1px solid rgba(255,255,255,.1) !important;
-            border-top-color: rgba(255,255,255,.18) !important;
-            border-radius: 20px !important;
-            box-shadow: 0 24px 64px rgba(0,0,0,.6), 0 4px 14px rgba(0,0,0,.35) !important;
-        }
         .login_area .loginbox_tx {
             color: #fff !important;
             font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
@@ -7072,10 +6671,8 @@
             box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 4px rgba(0,213,100,.18), 0 12px 28px rgba(0,213,100,.3) !important;
         }
 
-        /* E-mail sign-up form (/member/join). Underlined fields: the
-           generic input rule boxed them into dark bars. */
-        .cont_box2 .tit { color: #fff !important; font-weight: 700 !important; }
-        .cont_box2 .inner_wrap,
+        /* Account card. Underlined fields: the generic input rule boxed
+           them into dark bars. */
         .account_area {
             background: var(--wt-bg-elev) !important;
             border: 1px solid rgba(255,255,255,.08) !important;
@@ -7083,9 +6680,6 @@
             border-radius: 16px !important;
             box-shadow: 0 12px 32px rgba(0,0,0,.35) !important;
         }
-        .sign_up_area .sub_tit { color: var(--wt-text-dim) !important; }
-        .cont_box2 .placeholder { color: var(--wt-text-mute) !important; }
-        .cont_box2 .input_area .input_box,
         .account_area .input_account {
             background: transparent !important;
             border: 0 !important;
@@ -7096,36 +6690,11 @@
             color: var(--wt-text) !important;
             transition: border-color .15s ease !important;
         }
-        .cont_box2 .input_area .input_box:focus,
         .account_area .input_account:focus { border-bottom-color: var(--wt-accent) !important; }
-        .cont_box2 .warning_txt, .account_area .email_warning,
+        .account_area .email_warning,
         .account_area .login_info .txt_warning { color: #ff8a8a !important; }
-        .sign_up_area .consent_area .chk_area .lb_chkbox { color: var(--wt-text-dim) !important; }
-        .sign_up_area .consent_area .chk_area .lb_chkbox::before { background-color: transparent !important; filter: invert(1) brightness(.8) !important; }
-        .sign_up_area .consent_area .dsc_area,
-        .sign_up_area .consent_area .txt_short_notice,
-        .sign_up_area .txt_agree, .sign_up_area .txt_marketing { color: var(--wt-text-dim) !important; }
-        .sign_up_area .consent_area a,
-        .sign_up_area .txt_agree a, .sign_up_area .txt_marketing a,
         .account_area .lk_detail, .account_area .link,
         .account_area .email_description .link { color: var(--wt-accent-soft) !important; }
-        .sign_up_area .consent_area .dsc_area .dsc_agree { color: #ff8a8a !important; }
-        .cont_box2 .btn_type9 {
-            border: 1px solid var(--wt-key-edge) !important;
-            border-radius: 14px !important;
-            background: var(--wt-key) !important;
-            color: #fff !important;
-            font-weight: 700 !important;
-        }
-        .cont_box2 .btn_type9.disabled {
-            background: rgba(255,255,255,.06) !important;
-            border-color: rgba(255,255,255,.12) !important;
-            color: var(--wt-text-mute) !important;
-        }
-        .sign_up_area .bg_line { background: rgba(255,255,255,.1) !important; }
-        .sign_up_area .bg_line .line_txt { background: var(--wt-bg-elev) !important; color: var(--wt-text-mute) !important; }
-        .cont_box2 .footer_simple .foot_link .link { color: var(--wt-text-dim) !important; }
-        .cont_box2 .footer_simple .foot_copyright { color: var(--wt-text-mute) !important; }
 
         /* Account settings / delete (/account). Section titles get the
            theme's heading (green bar, bold); the text in the cards is
@@ -7140,15 +6709,6 @@
             font-size: 20px !important;
             font-weight: 700 !important;
             letter-spacing: .01em !important;
-        }
-        .account_wrap .account_tit::before {
-            content: '' !important;
-            flex: none !important;
-            width: 4px !important;
-            height: 20px !important;
-            margin-top: 2px !important;  /* centred on the capitals */
-            border-radius: 2px !important;
-            background: var(--wt-accent) !important;
         }
         .account_wrap .account_tit .ico_info3 { margin: 0 !important; filter: invert(.8) !important; }
         .account_area { color: var(--wt-text) !important; font-size: 17px !important; }
@@ -7316,8 +6876,8 @@
         }
         .account_area .lk_patreon:hover,
         .account_area .lk_patreon:focus-visible {
-            background: #f35e36 !important;
-            border-color: #f35e36 !important;
+            background: #cd4720 !important;  /* white on the brand's #f35e36 is only 3.3:1 */
+            border-color: #cd4720 !important;
             color: #fff !important;
             box-shadow: 0 0 0 4px rgba(243,94,54,.18), 0 8px 22px rgba(243,94,54,.28) !important;
         }
@@ -7424,6 +6984,10 @@
             border: 1px solid rgba(255,255,255,.16) !important;
             font-size: 16px !important;
             font-weight: 700 !important;
+        }
+        .my_wrap .sub_title_wrap button.link_select_all:is(:hover, :focus-visible) {
+            background: rgba(255,255,255,.11) !important;
+            border-color: rgba(255,255,255,.3) !important;
         }
         .my_wrap .sub_title_wrap .edit_area button {
             height: 44px !important;
@@ -8213,7 +7777,7 @@
             font-weight: 600 !important;
             text-transform: none !important;
             box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px rgba(0,213,100,.2) !important;
-            transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease, color .18s ease, filter .18s ease !important;
+            transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease, color .18s ease !important;
         }
         .aside.detail .aside_cta .btn_read::before,
         .aside.detail .aside_btn .btn_type7::before {
@@ -8250,7 +7814,6 @@
             color: var(--wt-text) !important;
             font-weight: 600 !important;
             box-shadow: none !important;
-            filter: none !important;
         }
         .aside.detail .aside_btn #continueRead:not([style*="none"]) ~ #_btnEpisode::before {
             -webkit-mask-image: var(--wt-ico-restart) !important;
@@ -8264,7 +7827,6 @@
             border-color: rgba(255,255,255,.3) !important;
             color: #fff !important;
             box-shadow: none !important;
-            filter: none !important;
         }
         /* Originals (rebuilt by the site in late 2026): .aside_cta at the top
            of the card holds one read link, .btn_read ("Read Episode 1", or
@@ -8442,8 +8004,8 @@
         }
         .aside.detail .aside_patron .btn_patron:hover,
         .aside.detail .aside_patron .btn_patron:focus-visible {
-            background: #f35e36 !important;
-            border-color: #f35e36 !important;
+            background: #cd4720 !important;  /* white on the brand's #f35e36 is only 3.3:1 */
+            border-color: #cd4720 !important;
             color: #fff !important;
             box-shadow: 0 0 0 4px rgba(243,94,54,.18), 0 8px 22px rgba(243,94,54,.28) !important;
         }
@@ -8699,7 +8261,8 @@
             border-color: #6b7380 !important;
             background-color: #272b30 !important;
         }
-        .detail_body .detail_list_area .detail_list_item:hover .detail_list_link:visited .subj::before {
+        .detail_body .detail_list_area .detail_list_item:hover .detail_list_link:visited .subj::before,
+        .detail_body .detail_list_area .detail_list_link:visited:focus-visible .subj::before {
             background-color: #2e3237 !important;
         }
         /* Hover on a READ row: the :visited rules above have the same
@@ -8716,10 +8279,9 @@
 
         /* "Read N new episodes on the app" QR strip at the top of the
            episode list (the paywall NOTE strip is the amber banner below). */
-        .detail_body .detail_install_app { color: var(--wt-text-dim) !important; }
         /* The app strip opens the card: its top border was a stray line
            along the card's top edge. */
-        .detail_body .detail_install_app { border-top: 0 !important; }
+        .detail_body .detail_install_app { color: var(--wt-text-dim) !important; border-top: 0 !important; }
         .detail_body .detail_install_app strong { color: var(--wt-text) !important; }
         .detail_body .detail_install_app em,
         .detail_body .detail_paywall .lk_more { color: var(--wt-accent) !important; }
@@ -9271,7 +8833,8 @@
             pointer-events: none !important;
             background: radial-gradient(closest-side, rgba(8,10,12,.5), rgba(8,10,12,.32) 55%, rgba(8,10,12,0)) !important;
         }
-        :is(.detail_header .info:not(.challenge), .detail_header.challenge .info) .genre {
+        .detail_header .info:not(.challenge) .genre,
+        .detail_header.challenge .info .genre {
             display: inline-flex !important;
             align-items: center !important;
             margin: 0 !important;
@@ -9298,7 +8861,7 @@
             letter-spacing: -.015em !important;
             text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 2px 10px rgba(0,0,0,.45), 0 4px 28px rgba(0,0,0,.45) !important;
         }
-        /* The site breaks long titles onto two lines with a <br>. A smaller
+        /* The site breaks long Originals titles onto two lines with a <br>. A smaller
            size there keeps the title clear of the share row below. */
         .detail_header .info .subj:has(br) { font-size: 38px !important; line-height: 1.08 !important; }
         /* Verified badge: the site's margin hung it 3-4px below the name. */
@@ -9654,11 +9217,10 @@
             flex-wrap: wrap !important;
             align-items: center !important;
             justify-content: center !important;
-            gap: 4px !important;
+            gap: 6px !important;
             height: auto !important;
             margin: 24px 0 4px !important;
         }
-        div.paginate:not(.v2):not(.episode_lst *) .pg_page + .pg_page { margin-left: 0 !important; }
         div.paginate a, div.paginate strong, div.paginate span,
         div.paginate.v2 [class^="pg_"] {
             color: var(--wt-text) !important;
@@ -9712,8 +9274,7 @@
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
-            width: 32px !important;
-            margin: 0 !important;
+            width: 36px !important;
         }
         /* Disabled first/last-page arrows (<span class="pg_prev off">). */
         div.paginate .pg_prev.off, div.paginate .pg_next.off {
@@ -9744,7 +9305,6 @@
            bright semibold digits on a glass pill with a hairline (plain
            grey digits were easy to miss; the user asked for them brighter),
            lighter on hover. 36px pills, an easy target. */
-        div.paginate:not(.v2):not(.episode_lst *) { gap: 6px !important; }
         div.paginate:not(.v2):not(.episode_lst *) a,
         div.paginate:not(.v2):not(.episode_lst *) strong,
         div.paginate:not(.v2):not(.episode_lst *) .pg_prev,
@@ -9756,8 +9316,6 @@
             font-size: 15px !important;
             font-variant-numeric: normal !important;
         }
-        div.paginate:not(.v2):not(.episode_lst *) .pg_prev,
-        div.paginate:not(.v2):not(.episode_lst *) .pg_next { width: 36px !important; }
         div.paginate:not(.v2):not(.episode_lst *) a,
         div.paginate:not(.v2):not(.episode_lst *) .pg_prev,
         div.paginate:not(.v2):not(.episode_lst *) .pg_next {
@@ -10130,6 +9688,10 @@
             color: #fff !important;
             outline: none !important;
         }
+        /* The tile alone is 1.2:1, too faint to show the keyboard focus: a
+           green bar on the left edge, like the comment menu. */
+        [data-radix-popper-content-wrapper] button.${cm.PopoverItem}_button:focus-visible,
+        .${cm.PeriodFilter}_list .${cm.PeriodFilter}_item:focus-visible { box-shadow: inset 3px 0 0 var(--wt-accent) !important; }
 
         /* Profile: a creator card, like the reader's (green corner glow,
            ringed avatar), centred as the site has it. */
@@ -10234,7 +9796,8 @@
             justify-content: center !important;
             gap: 4px !important;
             box-sizing: border-box !important;
-            min-width: 150px !important;
+            flex: 1 1 0 !important;
+            min-width: 0 !important;
             height: 76px !important;
             margin: 0 !important;
             padding: 0 22px !important;
@@ -10261,15 +9824,7 @@
             letter-spacing: .08em !important;
             text-transform: uppercase !important;
         }
-        /* Follow: an amber key (the user's choice), a 48px pill. The class
-           test ends in "__" so a "following" state class doesn't match. */
-        #app.${cm.BaseLayout}_container .${cm.HomeProfile}_actions {
-            display: flex !important;
-            justify-content: center !important;
-            align-items: center !important;
-            gap: 10px !important;
-            margin-top: 20px !important;
-        }
+        /* Follow: an amber key (the user's choice), a 48px pill. */
         #app.${cm.BaseLayout}_container button.${cm.ProfileActionButton}_button {
             display: inline-flex !important;
             align-items: center !important;
@@ -10372,7 +9927,7 @@
         }
         /* Social link: a <button> that opens a list, or with a single link
            the <a> itself (left bare by a button-only rule).
-           A 44px disc in the network's own colour (the
+           A 30px disc beside the name, in the network's own colour (the
            icon is the site's white glyph). A faint glass disc beside the
            amber key was easy to miss (the user's call); other networks get
            a brighter glass disc. Hover adds a soft ring. */
@@ -10381,8 +9936,8 @@
             align-items: center !important;
             justify-content: center !important;
             box-sizing: border-box !important;
-            width: 44px !important;
-            height: 44px !important;
+            width: 30px !important;
+            height: 30px !important;
             border-radius: 50% !important;
             background: var(--wt-sns, rgba(255,255,255,.12)) !important;
             /* From the outer edge: from the padding box the gradient
@@ -10390,7 +9945,7 @@
                and a yellow one along the top. */
             background-origin: border-box !important;
             border: 1px solid rgba(255,255,255,.28) !important;
-            box-shadow: 0 6px 16px rgba(0,0,0,.35) !important;
+            box-shadow: 0 3px 10px rgba(0,0,0,.35) !important;
             transition: filter .15s ease, box-shadow .15s ease, border-color .15s ease !important;
         }
         #app.${cm.BaseLayout}_container .${cm.SocialLinkTrigger}_icon:has(img[alt="INSTAGRAM"]) { --wt-sns: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); border-color: rgba(255,255,255,.2) !important; }
@@ -10430,11 +9985,6 @@
             grid-column: 3 !important;
             margin: 19px 0 0 10px !important;
             line-height: 0 !important;
-        }
-        #app.${cm.BaseLayout}_container .${cm.HomeProfile}_actions .${cm.SocialLinkTrigger}_icon {
-            width: 30px !important;
-            height: 30px !important;
-            box-shadow: 0 3px 10px rgba(0,0,0,.35) !important;
         }
         /* Patreon: creators with a Patreon get a third action,
            a.HomeProfile_patreonButton (the site's white Patreon glyph). With
@@ -10479,7 +10029,6 @@
             min-width: 0 !important;
             margin-top: 20px !important;
         }
-        #app.${cm.BaseLayout}_container .${cm.CreatorBriefMetric}_wrap { flex: 1 1 0 !important; min-width: 0 !important; }
 
         /* "Series" / "Feed": section headings behind the green bar, both
            with their text on one left edge (the card content's), so the
@@ -10712,36 +10261,26 @@
         #app.${cm.BaseLayout}_container .${cm.FeedPost}_date { color: var(--wt-text-read) !important; font-size: 13px !important; }
         /* On the feeds the time follows the name, glued to its badge. */
         #app.${cm.BaseLayout}_container .${cm.FeedPost}_date { margin-left: 8px !important; }
-        /* ⋮: a round ghost button, lit while open. */
+        /* ⋮: a glass disc with bright dots (the user asked for it brighter),
+           lit while open. The dots are painted from the app's own grey
+           (fill="var(--gw-icon-05)"), so the button's colour alone never
+           reached them. */
         #app.${cm.BaseLayout}_container button.${cm.MoreActionMenu}_button {
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
-            width: 34px !important;
-            height: 34px !important;
-            border-radius: 50% !important;
-            color: var(--wt-text-mute) !important;
-            transition: background-color .15s ease, color .15s ease !important;
-        }
-        #app.${cm.BaseLayout}_container button.${cm.MoreActionMenu}_button:hover,
-        #app.${cm.BaseLayout}_container button.${cm.MoreActionMenu}_button[data-state="open"] {
-            background: rgba(255,255,255,.1) !important;
-            color: #fff !important;
-        }
-        /* The ⋮ was barely visible: its dots are painted from the app's
-           own grey (fill="var(--gw-icon-05)"), so the button's colour never
-           reached them. A glass disc with bright dots, a size up (the
-           user asked for it brighter); white on hover. */
-        #app.${cm.BaseLayout}_container button.${cm.MoreActionMenu}_button {
             width: 36px !important;
             height: 36px !important;
+            border-radius: 50% !important;
             background: rgba(255,255,255,.07) !important;
             border: 1px solid rgba(255,255,255,.14) !important;
             color: var(--wt-text) !important;
+            transition: background-color .15s ease, color .15s ease !important;
         }
         #app.${cm.BaseLayout}_container button.${cm.MoreActionMenu}_button svg { width: 24px !important; height: 24px !important; }
         #app.${cm.BaseLayout}_container button.${cm.MoreActionMenu}_button svg path { fill: currentColor !important; }
         #app.${cm.BaseLayout}_container button.${cm.MoreActionMenu}_button:is(:hover, [data-state="open"]) {
+            color: #fff !important;
             background: rgba(255,255,255,.16) !important;
             border-color: rgba(255,255,255,.3) !important;
         }
@@ -11331,6 +10870,12 @@
            #00dc64 is 1.8:1; this deeper green is 5:1 (the text is 7px). */
         html[data-wt-mobile] .wrap_badge .ico_badge.num { color: #00803a !important; }
 
+        /* The strip with the spinner while the home page loads your series. */
+        html[data-wt-mobile] .my_loading_wrap {
+            background: transparent !important;
+            border-bottom-color: var(--wt-border) !important;
+        }
+
         /* ---------- Mobile: sheets ---------- */
         /* Series info sheet (the (i) button): a full-height white sheet. */
         html[data-wt-mobile] .ly_detail {
@@ -11349,6 +10894,13 @@
         html[data-wt-mobile] .ly_detail .profile_box .credit { color: var(--wt-text-read) !important; }
         html[data-wt-mobile] .ly_detail .details_area .desc_rate { color: var(--wt-text-dim) !important; }
         html[data-wt-mobile] .ly_detail .desc { color: var(--wt-text-body) !important; }
+        /* Tags ("Drama", "Secret Crush"), on the series page and in the
+           sheet: the site's light grey chips, and its other works' tiles. */
+        html[data-wt-mobile] .detail_info_wrap .info_area .tag,
+        html[data-wt-mobile] .ly_detail .tag_area .tag,
+        html[data-wt-mobile] .ly_detail .work_list .link_work { background-color: rgba(255,255,255,.09) !important; }
+        html[data-wt-mobile] .detail_info_wrap .info_area .tag,
+        html[data-wt-mobile] .ly_detail .tag_area .tag { color: var(--wt-text-body) !important; }
         html[data-wt-mobile] .ly_detail .sub_title_area .link_report {
             border-color: var(--wt-border) !important;
             color: var(--wt-text-dim) !important;
@@ -11408,34 +10960,13 @@
         }
         html[data-wt-mobile] .viewer_patron .bar { background: rgba(255,255,255,.2) !important; }
 
-        /* ---------- Mobile: login ---------- */
-        /* Email / Apple / X rows: black glyph sprites on the dark rows,
-           redrawn as the desktop login popup's light masks. */
-        html[data-wt-mobile] .login_sns .btn_sns._btnToEmailLogin::before,
-        html[data-wt-mobile] .login_sns .btn_sns.apple::before,
-        html[data-wt-mobile] .login_sns .btn_sns.twitter::before {
-            background: var(--wt-text) !important;
-            -webkit-mask: var(--wt-login-ico) center / 20px no-repeat !important;
-            mask: var(--wt-login-ico) center / 20px no-repeat !important;
-        }
-        html[data-wt-mobile] .login_sns .btn_sns._btnToEmailLogin { --wt-login-ico: var(--wt-ico-mail); }
-        html[data-wt-mobile] .login_sns .btn_sns.apple { --wt-login-ico: var(--wt-ico-apple); }
-        html[data-wt-mobile] .login_sns .btn_sns.twitter { --wt-login-ico: var(--wt-ico-x); }
-        /* "See other options": a text button with a chevron, not a box. */
-        html[data-wt-mobile] .login_box .btn_expand {
-            background: transparent !important;
-            border: 0 !important;
-            color: var(--wt-text-dim) !important;
-        }
-        html[data-wt-mobile] .login_box .btn_expand::after { filter: invert(.9) !important; }
-        /* Email login: the "EMAIL ADDRESS" / "PASSWORD" label strips. */
+        /* ---------- Mobile: account ---------- */
+        /* Label strips above the fields. */
         html[data-wt-mobile] .account_dsc {
             background: var(--wt-bg-elev) !important;
             border-bottom-color: var(--wt-border) !important;
             color: var(--wt-text-read) !important;
         }
-        html[data-wt-mobile] .login_email .btn_pw { color: var(--wt-link) !important; }
-        html[data-wt-mobile] .login_btn_wrap .info .ico_login_arr { filter: invert(.9) !important; }
 
         /* ---------- Mobile: green calls to action ---------- */
         /* The site's bright #00dc64 buttons (Read Episode 1, Download, Log
@@ -11615,37 +11146,53 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchLoginState, { once: true });
     else watchLoginState();
-    if (asyncGM) {
-        // Greasemonkey 4 / Userscripts: the stored settings arrive after the
-        // first paint; adopt them if the localStorage mirror was stale.
-        const keys = [KEY_THEME, KEY_DIM, KEY_VIGNETTE, KEY_TOP_BTN, KEY_LOGGED_IN, KEY_ARROWS];
+    // Adopts stored settings that differ from the ones in use.
+    const SETTINGS = [KEY_THEME, KEY_DIM, KEY_VIGNETTE, KEY_TOP_BTN, KEY_ARROWS];
+    function adoptSettings([t, d, v, b, a]) {
+        if (typeof t === 'boolean' && t !== darkOn) { darkOn = t; applyTheme(); if (themeActive()) domPass(); else undoDomTweaks(); }
+        if (typeof d === 'boolean' && d !== dimOn) { dimOn = d; applyDim(); }
+        if (typeof v === 'boolean' && v !== vignetteOn) { vignetteOn = v; applyVignette(); }
+        if (typeof b === 'boolean' && b !== topBtnOn) { topBtnOn = b; applyTopButton(); }
+        if (typeof a === 'boolean') arrowsOn = a;
+        registerMenu();
+    }
+    function readAsyncSettings() {
+        const keys = [...SETTINGS, KEY_LOGGED_IN];
         Promise.all(keys.map(k => GM.getValue(k))).then((vals) => {
             // Refresh the mirror, so the next page paints with these.
             vals.forEach((v, i) => { if (typeof v === 'boolean') { try { localStorage.setItem(MIRROR + keys[i], JSON.stringify(v)); } catch { /* storage blocked */ } } });
-            const [t, d, v, b, , a] = vals;
-            if (typeof t === 'boolean' && t !== darkOn) { darkOn = t; applyTheme(); if (themeActive()) domPass(); else undoDomTweaks(); }
-            if (typeof d === 'boolean' && d !== dimOn) { dimOn = d; applyDim(); }
-            if (typeof v === 'boolean' && v !== vignetteOn) { vignetteOn = v; applyVignette(); }
-            if (typeof b === 'boolean' && b !== topBtnOn) { topBtnOn = b; applyTopButton(); }
-            if (typeof a === 'boolean') arrowsOn = a;
-            registerMenu();
+            adoptSettings(vals);
         }).catch(() => {});
     }
+    // Greasemonkey 4 / Userscripts: the stored settings arrive after the first
+    // paint; adopt them if the localStorage mirror was stale.
+    if (asyncGM) readAsyncSettings();
+    // Back / Forward can show a page as it was left, without running the script
+    // again: one left dark stayed dark after the theme was turned off on the
+    // next page. Only then are the settings read again.
+    window.addEventListener('pageshow', (e) => {
+        if (!e.persisted) return;
+        if (asyncGM) readAsyncSettings();
+        else adoptSettings(SETTINGS.map(k => loadPref(k)));
+    });
 
     // Guard: put our <style> elements back if something removes them (not
-    // seen on the current site; cheap, it only runs on <head> child changes).
+    // seen on the current site; cheap, it only runs when a child of <html> or
+    // <head> changes). At document-start there is no <head> yet, so the
+    // styles are children of <html>; injected later, they are in <head>.
     // Never sync the body classes from here: head changes can arrive while
     // the previous page's DOM is still in place.
-    function watchHead() {
-        if (!document.head || ON_ACCOUNT) return;
-        new MutationObserver(() => {
+    function watchStyles() {
+        if (ON_ACCOUNT) return;
+        const guard = new MutationObserver(() => {
             if (themeActive() && !document.getElementById('wt-dark-style')) applyTheme();
             if (dimOn && !document.getElementById('wt-dim-style')) applyDim();
             if (!topBtnOn && !document.getElementById('wt-topbtn-style')) applyTopButton();
-        }).observe(document.head, { childList: true });
+        });
+        for (const parent of [document.documentElement, document.head]) if (parent) guard.observe(parent, { childList: true });
     }
-    if (document.head) watchHead();
-    else document.addEventListener('DOMContentLoaded', watchHead, { once: true });
+    if (document.head) watchStyles();
+    else document.addEventListener('DOMContentLoaded', watchStyles, { once: true });
 
     function toggleTheme() {
         darkOn = !darkOn;
@@ -11690,10 +11237,14 @@
     // entry lands at the bottom of the list. Without GM_unregisterMenuCommand
     // labels can't change, so they stay neutral ("Toggle …") instead of going
     // stale or piling up duplicates.
+    // Greasemonkey 4 has only GM.registerMenuCommand and can't remove an entry.
     const canRelabel = typeof GM_unregisterMenuCommand === 'function';
+    const addMenuEntry = typeof GM_registerMenuCommand === 'function' ? GM_registerMenuCommand
+        : typeof GM !== 'undefined' && GM && typeof GM.registerMenuCommand === 'function' ? (label, run) => GM.registerMenuCommand(label, run)
+        : null;
     let menuIds = [];
     function registerMenu() {
-        if (typeof GM_registerMenuCommand !== 'function') return;
+        if (!addMenuEntry) return;
         if (menuIds.length) {
             if (!canRelabel) return;
             menuIds.forEach(id => GM_unregisterMenuCommand(id));
@@ -11710,7 +11261,7 @@
         ];
         if (ON_ACCOUNT) entries = entries.slice(0, 1);  // the login pages: only the theme
         menuIds = entries.map(([on, whenOn, whenOff, neutral, action]) =>
-            GM_registerMenuCommand(canRelabel ? (on ? whenOn : whenOff) : neutral, action));
+            addMenuEntry(canRelabel ? (on ? whenOn : whenOff) : neutral, action));
     }
     registerMenu();
 
@@ -12005,9 +11556,14 @@
     function clampSynopsis() {
         const s = document.querySelector('.aside.detail .summary');
         if (!s || s.dataset.wtClamp) return;
-        const lh = parseFloat(getComputedStyle(s).lineHeight);
-        const { paddingTop, paddingBottom } = getComputedStyle(s);  // the tile's, not text
-        if (!lh || s.scrollHeight - parseFloat(paddingTop) - parseFloat(paddingBottom) <= lh * SYNOPSIS_MIN_LINES) return;
+        const { lineHeight, paddingTop, paddingBottom } = getComputedStyle(s);  // the padding is the tile's, not text
+        const lh = parseFloat(lineHeight);
+        if (!lh || s.scrollHeight - parseFloat(paddingTop) - parseFloat(paddingBottom) <= lh * SYNOPSIS_MIN_LINES) {
+            // Short: don't measure it again on every pass, once fonts and
+            // styles are in.
+            if (lh && document.readyState === 'complete') s.dataset.wtClamp = '0';
+            return;
+        }
         s.dataset.wtClamp = '1';
         if (!s.id) s.id = 'wtSynopsis';
         s.classList.add('wt-clamp');
@@ -12240,6 +11796,9 @@
     // is only rendered once expanded, so nothing is lost; the original text
     // is kept so turning the theme off can put it back.
     const bioCuts = new Map();  // text node → { original, trimmed }
+    // Thai, Chinese and Japanese put no spaces between words: "the last word"
+    // would be the whole sentence, so there the cut stays where the app made it.
+    const NO_WORD_SPACES = /[\p{Script=Thai}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]\S*$/u;
     function trimBioCut() {
         if (!ON_COMMUNITY) return;
         for (const t of bioCuts.keys()) if (!t.isConnected) bioCuts.delete(t);
@@ -12249,6 +11808,7 @@
             if (!t || t.nodeType !== 3) return;
             const seen = bioCuts.get(t);
             if (seen && seen.trimmed === t.data) return;
+            if (NO_WORD_SPACES.test(t.data)) return;
             // Cut on a word boundary already: only tidy the trailing space.
             const trimmed = /\s$/.test(t.data)
                 ? t.data.replace(/[\s,;:]+$/, '')
@@ -12368,6 +11928,9 @@
         requestAnimationFrame(() => { passQueued = false; domPass(); });
     }).observe(document.documentElement, { childList: true, subtree: true });
     document.addEventListener('DOMContentLoaded', domPass);
+    // Injected late (document-start is only a best effort in some managers):
+    // the page is parsed and that event is over, so do both now.
+    if (document.readyState !== 'loading') { syncBodyClasses(); domPass(); }
 
     console.info(`[webtoons-dark-mode] v${VERSION} fully loaded — Alt+Shift+T / Ctrl+Alt+D: theme | Alt+Shift+N / Ctrl+Alt+Shift+D: dim | Alt+Shift+V / Ctrl+Alt+Shift+V: vignette`);
 })();

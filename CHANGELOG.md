@@ -26,7 +26,7 @@ Builds 1.0.17–1.0.34 and 1.0.52–1.0.57 were published without an entry here;
 - **CANVAS:** the "Popular By Category" tabs fill the row too, and the line that introduces CANVAS is a slim banner of its own, bright and easy to read.
 - **Recently viewed**, the panel on the right edge, shows larger covers with the episode number on them, all centred, and no empty grey tiles.
 - **Home page and CANVAS:** "View all" and "more" are plain bold links with an arrow, instead of a button inside a card.
-- **Weekday and ranking tabs** fill the page's width. On Rankings, the genres are a bar inside the card with the covers. Days are written in full, and Completed is set apart from them. The selected tab shows how many series the list has, in a small badge.
+- **Weekday and ranking tabs** fill the page's width. On Rankings, the genres are a bar inside the card with the covers. Days are written in full, and Completed is set apart from them. On Originals and Categories, the selected tab shows how many series the list has, in a small badge.
 - **Tabs under the header:** the one you're on is a bold white name with a green line close under it. The names are larger, light up green when you point at them, and stand close to the covers, without the grey line and the empty space.
 - **The home page's tabs, page numbers and sort options:** the selected one is white on solid green. Here and in the tabs under the header, the others are bright instead of grey. Green text on dark green was hard to read.
 - **Sorting** looks the same everywhere: one full-width switch with bright labels on Originals, Categories, CANVAS lists and a series' episode list, where it shares its bar with the number of episodes. The covers and episodes start higher on the page.
@@ -58,6 +58,20 @@ Builds 1.0.17–1.0.34 and 1.0.52–1.0.57 were published without an entry here;
 - **Series page:** a series note ("… will return!") shows one megaphone, not two.
 - **Reader:** the covers in Trending & Popular and Top Originals could stay empty. The theme replaced each cover with a sharper one before that one had loaded; now the original stays until the sharper one is there.
 - **Weekday tabs:** days you had already opened were white and the others grey.
+- **CANVAS:** the Romance, Fantasy, Action and other genre names on the "Popular By Category" tabs are lighter, so they are easy to read on their coloured background.
+- **Search page:** the number of series is a quiet note, as in the other lists.
+- **Creator pages:** series in the Informative and LGBTQ+ genres have their genre's colour, and the creator's social button shows a ring when you point at it.
+- **Reader:** Like and Subscribe under the episode now move when you press them.
+- **My series and Favourites:** Select All lights up when you point at it.
+- **"Become a Patron":** the button turns a darker coral when you point at it, so its white text stays readable.
+- **Keyboard:** the focus ring is no longer cut off in a long row of categories, and the menus on creator pages mark the entry you're on.
+- **Reduced motion:** a few movements that ignored the setting are off now.
+- **Thai, Chinese and Japanese creator bios:** a folded bio is no longer cut down to its first words.
+- **Phones:** the tags on a series page ("Drama", "Secret Crush") are dark like the rest of the page, not light grey.
+- **Back button:** if you change a setting and go back, the earlier page has the new setting too. It could still show the old one until a reload.
+- **Greasemonkey:** the script adds its settings to Greasemonkey's menu, as **Toggle …** entries. Before, it had no menu there.
+- **If a userscript manager starts the script late,** the page still gets the full theme. Before, parts such as the episode buttons and the shading at the edges were missing.
+- **Toonlight:** after an update of the extension, the shortcuts keep working in tabs that were already open (from the next update on; reload tabs that are open during this one). In the toolbar menu, the keyboard focus stays on the entry you used, and on a WEBTOON tab opened before the extension was installed it tells you to reload the page.
 - **Reader:** titles on the episode covers lost the bottoms of letters such as g and y, and headings, "CANVAS Weekly round-up" among them, were not level with their green bar.
 - **Icons** beside text sat up to 3 px too high or too low: in the menu, episode rows, Subscribe and beside verified names.
 - **Arrow keys:** `←` / `→` in the emoji picker's search no longer leave the page.

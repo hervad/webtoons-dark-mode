@@ -25,7 +25,7 @@ Thanks for helping! Bug reports with a page URL and a screenshot are the most us
 
 ## Performance rules
 
-The theme was tuned so pages open with little extra work. Please keep it that way:
+The theme was tuned so pages open with little extra work. Please keep it that way ([docs/BEST-PRACTICES.md](docs/BEST-PRACTICES.md) has the reasons, sources and measurements):
 
 - No page-level `:has()` gates (`html:has(…)`, `body:has(…)`). Put page state in a class or attribute the script sets.
 - Use plain classes. The comment widget's classes (`wcc_X__y`) are stable, so write `.wcc_X__y`, not `[class*="wcc_X__y"]`.

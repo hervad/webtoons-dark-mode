@@ -22,19 +22,19 @@ Screenshots: [github.com/hervad/webtoons-dark-mode](https://github.com/hervad/we
 
 **Series pages.** The title sits right on the cover art, readable on light and dark covers alike. Every episode is its own row: unread ones have a green dot and the ones you've read are muted, so you can see where you stopped at a glance. Like counts get a little flame, and long synopses fold behind a button.
 
-**Browsing.** The main menu is large and clear, with an icon for each page and the page you're on in solid green, a long search bar sits in the header, and **More categories** opens the ones that don't fit in the row. Home, Originals, Rankings and CANVAS get dark cards, readable genre colours and clear tabs. If you're logged in, your name shows straight away, without a LOG IN button flashing first.
+**Browsing.** The main menu is large and clear, with an icon for each page and the page you're on in solid green, a long search bar sits in the header, and **More categories** opens the ones that don't fit in the row. Home, Originals, Rankings and CANVAS get dark cards, readable genre colours and clear tabs. If you're logged in, no LOG IN button flashes before your name appears.
 
 **Everything else.** Login and sign-up (on account.webtoon.com), account settings, My Comments, subscriptions, creator profiles, community feeds, the CANVAS Creator Dashboard, search, pop-ups, the mature-content notice, the age check and the cookie banner.
 
 **On your phone.** The mobile site, m.webtoons.com, is dark too, from top to bottom. That covers the header and tabs, series pages, the reader and its comments, login, the menus, the footer and the app pop-ups.
 
-**Things the site itself doesn't do.** Text meets WCAG AA contrast, there's a visible focus ring for keyboard users, the theme respects your reduce-motion setting, and it steps aside under Windows High Contrast. Pages are dark from the first frame, with no white flash while they load.
+**Things the site itself doesn't do.** Text meets WCAG AA contrast, there's a visible focus ring for keyboard users, the theme respects your reduce-motion setting, and it steps aside under Windows High Contrast. Pages are dark from the first frame, with no white flash while they load. (With Violentmonkey on Chrome or Edge, turn on **Alternative page mode** in its settings to get this.)
 
 ## Getting started
 
 Click **Install this script** above, then open or reload webtoons.com. Updates arrive automatically through Greasy Fork.
 
-It works in Tampermonkey, Violentmonkey and ScriptCat, and also in Greasemonkey (Firefox) and Userscripts (Safari), which have no menu for it (the shortcuts work everywhere).
+It works in Tampermonkey, Violentmonkey and ScriptCat, and also in Greasemonkey (Firefox) and Userscripts (Safari); Userscripts has no menu for it (the shortcuts work everywhere).
 
 **Chrome, Edge and other Chromium browsers:** the browser needs an extra permission before any userscript can run. Open `chrome://extensions`, click **Details** on your userscript manager, and turn on **Allow User Scripts**. On Chrome versions before 138, turn on **Developer mode** (top-right of `chrome://extensions`) instead.
 
@@ -54,7 +54,7 @@ On first run the theme follows your system setting: dark if your device is in da
 
 On a Mac, `Alt` is the `Option` key. The backup shortcuts exist because `Alt + Shift` switches keyboard layouts on Windows computers with more than one input language. On layouts where `Ctrl + Alt + D` types a letter (such as Đ or ð), the script leaves that key alone so you can still type it.
 
-The toggles are also in your userscript manager's menu. Each entry says what clicking it will do, for example **Turn off dark mode** while the theme is on.
+The toggles are also in your userscript manager's menu. Each entry says what clicking it will do, for example **Turn off dark mode** while the theme is on. Managers that can't relabel menu entries, such as Greasemonkey, show **Toggle …** instead.
 
 - **Reader dim** lowers the brightness of the comic panels only. It's off by default, and works whether dark mode is on or off.
 - **Edge shading** darkens the empty margins to the left and right of the page on wide windows. It never covers the page itself. It's on by default.
@@ -69,6 +69,8 @@ A little JavaScript does the rest:
 
 - marks the page type;
 - touches up a few things Webtoons adds later (commenter avatars, genre colours, a fold-out button for long synopses);
+- adds previous / next episode buttons under the comic and moves the creator's card up to them;
+- stops LOG IN flashing before your name;
 - loads sharper ranking covers in the reader;
 - handles the shortcuts.
 
@@ -77,7 +79,7 @@ There are no scroll handlers and no endless animations. Measured in Chrome, the 
 **Privacy:**
 
 - **What it stores:** only its own settings: dark mode, reader dim, edge shading, the scroll-to-top choice, the arrow-keys choice, and whether you were logged in on the last page (for the LOG IN fix).
-- **Permissions:** `GM_getValue` / `GM_setValue` (and `GM.getValue` / `GM.setValue`) for those settings, and `GM_registerMenuCommand` / `GM_unregisterMenuCommand` for the menu entries.
+- **Permissions:** `GM_getValue` / `GM_setValue` (and `GM.getValue` / `GM.setValue`) for those settings, and `GM_registerMenuCommand` / `GM_unregisterMenuCommand` (and `GM.registerMenuCommand`) for the menu entries.
 - **Network:** it makes no requests of its own and sends no data anywhere. The one change to what the page loads: in the reader, the ranking covers are swapped for a sharper size of the same images, from Webtoons' own image server.
 
 ## Something still looks white?

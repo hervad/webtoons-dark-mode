@@ -11,6 +11,17 @@
      and run them in the page. */
 const wtApi = globalThis.browser || globalThis.chrome;
 
+// Firefox runs an updated extension in the tabs that are already open and
+// stops the old copy there. The old copy's "running" mark stays on the page, and
+// the new one stood aside for it: shortcuts and menu were dead until a reload.
+// data-wt-ext says the mark is this extension's own, so it can be taken over;
+// a mark set by the userscript is left alone.
+{
+    const page = document.documentElement;
+    if (page.hasAttribute('data-wt-ext')) page.removeAttribute('data-wt-running');
+    else if (!page.hasAttribute('data-wt-running')) page.setAttribute('data-wt-ext', '');
+}
+
 // First run: the extension starts dark. The userscript's own default follows
 // the system's light / dark setting, but someone who installs a dark-mode
 // extension expects it to work right away (the user's call). The script
@@ -21,9 +32,12 @@ try {
     if (localStorage.getItem('wt-dark-mode:wt_dark_enabled') === null) localStorage.setItem('wt-dark-mode:wt_dark_enabled', 'true');
 } catch { /* storage blocked: the script falls back to its own default */ }
 
+// async on purpose: after an extension update, a tab that was already open
+// keeps the old script, whose extension calls throw. As a rejected promise the
+// script ignores that; thrown, it stopped the shortcut before the theme changed.
 const GM = {
-    getValue: (key, def) => wtApi.storage.local.get(key).then(r => (key in r ? r[key] : def)),
-    setValue: (key, value) => wtApi.storage.local.set({ [key]: value }),
+    getValue: async (key, def) => { const r = await wtApi.storage.local.get(key); return key in r ? r[key] : def; },
+    setValue: async (key, value) => { await wtApi.storage.local.set({ [key]: value }); },
 };
 
 const wtMenu = new Map();

@@ -26,11 +26,18 @@ const DESCRIPTION = 'A hand-made dark theme for WEBTOON that never touches the c
 // Fixed for good once the add-on is on AMO: Firefox identifies it by this ID.
 const GECKO_ID = 'toonlight@hervad';
 
-const userscript = readFileSync(join(ROOT, 'webtoons-dark-mode.user.js'), 'utf8');
+// Every text file goes in with LF line endings: Git on Windows checks files out
+// with CRLF, and Mozilla's reviewers compare the package with their own build.
+const text = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+
+const userscript = text(join(ROOT, 'webtoons-dark-mode.user.js'));
 const version = (userscript.match(/^\/\/ @version\s+(\S+)/m) || [])[1];
 if (!version) throw new Error('no @version in the userscript');
 const end = userscript.indexOf('// ==/UserScript==');
 if (end < 0) throw new Error('no userscript header');
+// The sites are the userscript's own, so a new @match can't be forgotten here.
+const matches = [...userscript.slice(0, end).matchAll(/^\/\/ @match\s+(\S+)/gm)].map(m => m[1]);
+if (!matches.length) throw new Error('no @match in the userscript');
 const body = userscript.slice(end + '// ==/UserScript=='.length).replace(/^\s+/, '');
 const content = `// ${NAME} ${version}: the userscript body, run after gm-shim.js.\n// Built by tools/build-extension.mjs; edit webtoons-dark-mode.user.js instead.\n${body}`;
 
@@ -49,7 +56,7 @@ const base = {
     },
     permissions: ['storage'],
     content_scripts: [{
-        matches: ['https://www.webtoons.com/*', 'https://m.webtoons.com/*', 'https://account.webtoon.com/*'],
+        matches,
         js: ['gm-shim.js', 'content.js'],
         run_at: 'document_start',
     }],
@@ -112,7 +119,7 @@ for (const [target, manifest] of Object.entries(targets)) {
     const add = (name, data) => { writeFileSync(join(dir, name), data); files.push([name, Buffer.from(data)]); };
     add('manifest.json', JSON.stringify(manifest, null, 2) + '\n');
     add('content.js', content);
-    for (const f of ['gm-shim.js', 'popup.html', 'popup.css', 'popup.js']) add(f, readFileSync(join(SRC, f)));
+    for (const f of ['gm-shim.js', 'popup.html', 'popup.css', 'popup.js']) add(f, text(join(SRC, f)));
     for (const f of readdirSync(join(SRC, 'icons'))) {
         copyFileSync(join(SRC, 'icons', f), join(dir, 'icons', f));
         files.push([`icons/${f}`, readFileSync(join(SRC, 'icons', f))]);

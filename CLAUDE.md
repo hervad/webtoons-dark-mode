@@ -2,7 +2,7 @@
 
 ## What this project is
 
-- `webtoons-dark-mode.user.js` is a single-file userscript, about 12,400 lines, mostly CSS in template literals. It applies a targeted dark theme to `www.webtoons.com`.
+- `webtoons-dark-mode.user.js` is a single-file userscript, about 11,900 lines, mostly CSS in template literals. It applies a targeted dark theme to `www.webtoons.com`.
 - There is no build step: the file ships as is through `@updateURL` (GitHub raw) and through Greasy Fork.
 - **Managers:**
   - Tampermonkey, Violentmonkey and ScriptCat use the sync `GM_*` API.
@@ -19,6 +19,8 @@
   - **Do not add image preloading or next-chapter prefetch here.** Loading is the preloader's job, and the user wants no next-chapter prefetch in either script.
   - Test and measure reader changes with both scripts installed.
 
+**`docs/BEST-PRACTICES.md`** holds the researched practices (CSS engine cost, userscript managers, Manifest V3) with sources, what was rejected and why, and the measurements. Read it before a refactor or an optimisation; look a question up there before researching it again.
+
 ## Git ground rules
 
 - Commit, push, tag or release only when the user asks.
@@ -29,7 +31,7 @@
 
 | Part | Contents |
 |---|---|
-| Metadata | `@version` (line 4), `@match` www + m + `account.webtoon.com` (login, see [Login pages](#login-account-and-my-pages)), `@run-at document-start`, `@noframes`. Grants: `GM_getValue`, `GM_setValue`, `GM_registerMenuCommand`, `GM_unregisterMenuCommand`, `GM.getValue`, `GM.setValue`. |
+| Metadata | `@version` (line 4), `@match` www + m + `account.webtoon.com` (login, see [Login pages](#login-account-and-my-pages)), `@run-at document-start`, `@noframes`. Grants: `GM_getValue`, `GM_setValue`, `GM_registerMenuCommand`, `GM_unregisterMenuCommand`, `GM.getValue`, `GM.setValue`, `GM.registerMenuCommand` (Greasemonkey 4). |
 | Constants | `KEY_THEME` `wt_dark_enabled`, `KEY_DIM` `wt_reader_dim`, `KEY_VIGNETTE` `wt_vignette`, `KEY_TOP_BTN` `wt_top_button`, `KEY_ARROWS` `wt_arrow_keys`, `VERSION` (line 35). The first statement logs `vX starting`. |
 | `palette` | `:root` tokens: colours, key gradients, all data-URI icons (`--wt-ico-*` masks, coloured images such as `--wt-play-badge`). |
 | `theme` | Every rule, grouped by page under `/* ===` / `/* ----------` banners. The reduced-motion block is near the top. |
@@ -41,23 +43,23 @@
 
 - **One copy per page:** right after the startup log, the script returns if `html[data-wt-running]` is already set, and otherwise sets it to its version. The userscript and the Toonlight extension run the same code; with both installed, each toggled on every shortcut press. Whichever starts first runs the page; the extension's popup then says the userscript is running it (`gm-shim.js` answers `{ otherCopy: true }`).
 - **`ensureStyle(id, css, on)`:** inserts or removes a `<style>` by id. It is idempotent; the text is set only on creation.
-- **`loadPref` / `savePref`:** sync `GM_*` when present; otherwise localStorage (`wt-dark-mode:<key>`) plus `GM.setValue`, and a later `GM.getValue` pass corrects the cached values.
+- **`loadPref` / `savePref`:** sync `GM_*` when present; otherwise localStorage (`wt-dark-mode:<key>`) plus `GM.setValue`, and a later `GM.getValue` pass (`readAsyncSettings()`) corrects the cached values. `adoptSettings()` applies stored values that differ. It also runs on `pageshow` with `persisted`: Back / Forward can show a page as it was left, without running the script again. Other open tabs are not synced (the user's call).
 - **State:** `darkOn`, `dimOn`, `vignetteOn`, `topBtnOn` and `arrowsOn` are read once and cached (the theme's first-run default follows `prefers-color-scheme`). Never read storage in an observer or rAF callback.
 - **`themeActive()`:** `darkOn` and not `(forced-colors: active)`. The theme turns itself off under Windows contrast themes (B6), and a `change` listener follows the setting.
 - **`applyTheme` / `applyDim` / `applyVignette` / `applyTopButton`:** `applyTheme` inserts `<style id="wt-dark-style">` and sets `html[data-wt-dark="on|off"]` (a hook for users' own CSS); `applyVignette` sets `html[data-wt-vignette]`.
 - **Dashboard flag:** `html[data-wt-dashboard]` is set once at document-start on `/<lang>/creators/…` and never changed. Its rules include `::before` / `::after`, so flipping it would restyle every element.
 - **Mobile flag:** `html[data-wt-mobile]` is set once at document-start on `m.webtoons.com` (from `location.hostname`) and never changed. Every mobile-site rule starts with it, so none can match www.
 - **`watchLoginState()`:** the LOG IN flash fix (`KEY_LOGGED_IN` `wt_logged_in`, `AUTH_WAIT_MS` 4 s). If the last page was logged in, `html[data-wt-auth="pending"]` hides `#btnLogin` until `#btnLoginInfo` shows or the cap passes; a `._btnLogout` click clears the memory. **Only pages with the site header** (`#btnLogin` / `#btnLoginInfo`) may update it; the reader, the community app, `/member` and mobile leave it alone.
-- **`watchHead()`:** re-inserts our `<style>`s if `<head>` loses them. Never sync page classes from it: head mutations can arrive while the previous page's DOM is still present.
-- **`toggleTheme` / `toggleDim` / `toggleVignette` / `toggleTopButton`:** each saves, applies, logs and calls `registerMenu()`. `toggleTheme` also runs `domPass()` (on) or `undoDomTweaks()` (off).
-- **`registerMenu()`:** entries say what a click does. Every toggle re-adds **all** entries, so the order stays fixed. A new setting goes into `entries` with on, off and neutral "Toggle …" labels (the neutral one is used without `GM_unregisterMenuCommand`).
+- **`watchStyles()`:** re-inserts our `<style>`s if the page removes them. It watches both `<html>` and `<head>`: at document-start there is no `<head>` yet, so the styles hang on `<html>`. Never sync page classes from it: head mutations can arrive while the previous page's DOM is still present.
+- **`toggleTheme` / `toggleDim` / `toggleVignette` / `toggleTopButton` / `toggleArrows`:** each saves, applies, logs and calls `registerMenu()`. `toggleTheme` also runs `domPass()` (on) or `undoDomTweaks()` (off).
+- **`registerMenu()`:** entries say what a click does. Every toggle re-adds **all** entries, so the order stays fixed. A new setting goes into `entries` with on, off and neutral "Toggle …" labels (the neutral one is used without `GM_unregisterMenuCommand`). `addMenuEntry` falls back to `GM.registerMenuCommand`, the only spelling Greasemonkey 4 has.
 - **`matchCombo` / `handleKey`:** **one** capture-phase `keydown` listener on `window`; do not add more. Theme: Alt+Shift+T / Ctrl+Alt+D. Dim: Alt+Shift+N / Ctrl+Alt+Shift+D. Vignette: Alt+Shift+V / Ctrl+Alt+Shift+V. Scroll-to-top: menu only. Ctrl+K / ⌘K (`searchKey`, theme on, pages with `#header`): into the header's search bar; Esc leaves it. It ignores IME composition, `e.repeat` and AltGr text (Windows sends AltGr as Ctrl+Alt, so Đ / ð must not toggle; a non-Latin letter such as в still works).
-- **`episodeKey`** (the **← / → episode keys** setting, `KEY_ARROWS`, **on by default**, the user's call, December 2026; a stored "off" stays; menu only): the first branch of `handleKey`. On `/viewer` pages of both sites, a bare ← / → clicks the site's own `a._prevEpisode` / `a._nextEpisode` (both sites use these classes; a disabled end is a `<span>`, so nothing happens). Never with a modifier (Alt+← is Back), never while typing or inside a widget that uses the arrows itself (`OWN_ARROWS`: fields, media, menus, tab lists, the emoji picker), once per press. It reads `composedPath()`, not `e.target`: in a shadow root the target is only the host, so ← / → in the emoji picker's search left the page and lost the comment. It works with the theme on or off, like the dim. Checked by `key-checks.mjs` / `reader-checks.mjs keys`.
+- **`episodeKey`** (the **← / → episode keys** setting, `KEY_ARROWS`, **on by default**, the user's call, December 2026; a stored "off" stays; menu only): a branch of `handleKey`, after the search bar's (`searchKey`, Esc in the field). On `/viewer` pages of both sites, a bare ← / → clicks the site's own `a._prevEpisode` / `a._nextEpisode` (both sites use these classes; a disabled end is a `<span>`, so nothing happens). Never with a modifier (Alt+← is Back), never while typing or inside a widget that uses the arrows itself (`OWN_ARROWS`: fields, media, menus, tab lists, the emoji picker), once per press. It reads `composedPath()`, not `e.target`: in a shadow root the target is only the host, so ← / → in the emoji picker's search left the page and lost the comment. It works with the theme on or off, like the dim. Checked by `key-checks.mjs` / `reader-checks.mjs keys`.
 - **`routeBodyClass()` / `syncBodyClasses()`:** set `body.wt-viewer` (`…/viewer`), `wt-detail` (`…/list?title_no=`) or `wt-home` (`/<lang>/`, originals, genres, ranking, search) from the URL before first paint, on www only; a DOM check at DOMContentLoaded corrects them.
 - **`tuneContestBanners()`:** marks light `.contest_banner` creatives with `data-wt-light`.
 - **Category rows** (`tagCategoryRow()`, `setCategoryRow()`, `closeCategoryRow()`): rows of categories that don't fit get `data-wt-more` on `.snb_inner`; the categories left out get `data-wt-over` (hidden while closed), and the site's own › button (`._snbNext`) becomes "More categories ▾", which toggles `data-wt-open`. Its text is `data-wt-label` (also the `aria-label`) from `MORE_CATEGORIES`, by `siteText()`; a language without a text gets the word of the site's menu link. The last one left out has `data-wt-over="last"`. The current category always has a place: one that doesn't fit takes the last. Measured as soon as the row is parsed, and again when the selected tab or its series count changes; `ROW_BUTTON`, `ROW_PADDING` and `ROW_GAP` repeat the CSS's sizes, so change them together. Esc is a branch of `handleKey`; clicks are in the click fixes listener.
 - **Click fixes listener:** one capture-phase `click` listener, active only while the theme is on. Category rows: the ▾ opens / closes, a click elsewhere closes. Header search button: searches like Enter, or focuses the empty field. Reader toolbar: a click on `#toolbar ._btnOpenEpisodeList` while `#topEpisodeList.unfd` (open) clicks the site's own `._btnCloseEpisodeList` instead (the site binds `#N` to open only; the theme's caret promises a toggle). /canvas sort: a click on `.sort_area._sorting .sort_box a[data-sort]` loads the URL with `sortOrder=<data-sort>` and drops `page`. The site ignores option clicks while its own menu is closed. Genre menu of a ranking card: the site's button only opens it, so a click on `._filterArea .checked[aria-expanded="true"]` becomes a click on `<html>`, which makes the site close its own menu (after its 100 ms delay).
-- **`clampSynopsis()`:** clamps a synopsis longer than 9 lines (the tile's padding not counted) and adds a `hidden` `button.wt-summary-toggle` whose `aria-label` is in the page's language (`SYNOPSIS_LABEL`).
+- **`clampSynopsis()`:** clamps a synopsis longer than 9 lines (the tile's padding not counted) and adds a `hidden` `button.wt-summary-toggle` whose `aria-label` is in the page's language (`SYNOPSIS_LABEL`). A short one is marked `data-wt-clamp="0"` once the page has loaded and isn't measured again.
 - **DOM-pass helpers:**
 
   | Helper | What it does |
@@ -68,8 +70,8 @@
   | `upgradeRankingThumbs()` | Loads the reader's ranking covers at `type=a210` (the CDN has no `a160`) in a detached `Image()` and swaps the `type=a92` cover only once that has loaded. **Never set `src` straight away:** in the user's Firefox the large request fails (cause unknown, not reproduced in a clean profile), and all ten covers stayed empty. `data-wt-thumb` holds the address already tried. |
   | `tagGenreLabels()` | Adds `g_*` classes from the label text and records them in `data-wt-genre`. |
   | `tagPatronAmount()` | Sets `data-wt-zero` on a "$0" amount. |
-  | `trimBioCut()` | Community app only: drops the half word a folded creator bio was cut on (react-lines-ellipsis cuts letter by letter), keeping the original in `bioCuts`. |
-  | `darkenEmojiPickers()` | Puts `EMOJI_NAV_CSS` into each emoji picker's shadow root. |
+  | `trimBioCut()` | Community app only: drops the half word a folded creator bio was cut on (react-lines-ellipsis cuts letter by letter), keeping the original in `bioCuts`. Text without spaces between words (Thai, Chinese, Japanese: `NO_WORD_SPACES`) is left alone: the last space can be the start of the bio. |
+  | `darkenEmojiPickers()` | Puts `EMOJI_NAV_CSS` into each emoji picker's shadow root (`shadowStyle()` adds or removes a `<style>` there with the theme). |
   | `addEpisodeNav()` | Once parsing is done: inserts `#wtEpisodeNav.wt-ep-nav` (previous / next episode cards) before the end card (`.viewer_info_area`), `hidden`, from the toolbar's links (address and translated name; no episode title). |
   | `moveCreatorNote()` | Once parsing is done: moves the creator card from the comments to just before the end card, into a `.comment_area.wt-creator` of its own (the site's rules and ours for it start with `.comment_area`). `restoreCreatorNote()` puts it back. |
   | `tagWeekdays()` | Stamps the full weekday name (`data-wt-day`) on Originals' tabs, from `Intl.DateTimeFormat` in the page's language. The Thai edition says `lang="th_TH"`, which Intl rejects by throwing: the tag is normalised, and an unusable one keeps the short names. |
@@ -77,8 +79,8 @@
   | `tagEpisodeStrip()` | Once per strip, after parsing (the list is still growing before): stamps the reading progress on `#bottomEpisodeList` and `#topEpisodeList`, `data-wt-pos` ("97 / 408": the `a.on` item's place in the list / the `<li>` count; the same number as the site's `#N`) and `data-wt-progress` (0–20, the bar in 5 % steps). On `#bottomEpisodeList` only, it also copies the series title from `#toolbar .subj_info .subj` into `data-wt-series` (the site's own text, in the page's language). |
   | `darkenConsentBanner()` | Puts `CONSENT_CSS` into the consentmanager.net cookie banner's open shadow root (`#cmpwrapper`); both screens (welcome, Cookie Settings). Colours only: Reject stays the quiet button and Accept / Save the strong one, as on the light banner. |
 
-- **`domPass()`:** runs the helpers above plus `tuneContestBanners()`, and `clampSynopsis()` once parsing is done, only while `themeActive()`. One MutationObserver on `<html>` from document-start drives it at most once per frame (rAF), skipping records about the preloader bubble; it runs again at DOMContentLoaded.
-- **`undoDomTweaks()`:** removes the added `g_*` classes and the emoji style, restores trimmed bio text, closes the category row and puts the creator card back. The leftover `data-wt-*` attributes and the hidden button have no effect without the theme.
+- **`domPass()`:** runs the helpers above plus `tuneContestBanners()`, and `clampSynopsis()` once parsing is done, only while `themeActive()`. One MutationObserver on `<html>` from document-start drives it at most once per frame (rAF), skipping records about the preloader bubble; it runs again at DOMContentLoaded. A script injected after that event (document-start is only a best effort) runs `syncBodyClasses()` and the pass at its own end.
+- **`undoDomTweaks()`:** removes the added `g_*` classes and the emoji and cookie-banner styles, restores trimmed bio text, closes the category row and puts the creator card back. The leftover `data-wt-*` attributes, the hidden synopsis button, the series count on the tab and the hidden episode cards have no effect without the theme.
 
 **There is no SPA handling.** Every www route change, including episode links, is a full page load. `scheduleSpa`, `_navGen`, `onSpaNav` and the history / navigation hooks were deleted; don't re-add them.
 
@@ -184,7 +186,7 @@ Desktop rules that leaked broke mobile, so these scopes must stay:
 
 - **Header menu:** `:where(#header) .lnb …` / `#header .lnb …`. On mobile, `.gnb` / `.lnb` are the mobile header, which has no `#header`; desktop sizing pushed its MY tab off-screen.
 - **Pagers:** every generic pager rule starts with `div.paginate`. The mobile reader toolbar is `span.paginate` (◀ #N ▶) and keeps the site's styles.
-- **Login rows:** style `.login_sns .btn_sns`, never bare `.btn_sns`. Mobile draws its reader share icons and the creator sheet as `.btn_sns` sprites.
+- **`.btn_sns`:** never style it bare. Mobile draws its reader share icons and the creator sheet as `.btn_sns` sprites.
 - **Home section headers:** `.section_header…:where(:not(.main_content_wrap > *))`. Mobile headers are 42 px children of `.main_content_wrap`. The unscoped `.main_section_tab .button` only styles the mobile tabs.
 - **Comments (`.wcc_layout_mobile`):** the desktop geometry left a 182 px text column on a phone. Mobile uses 18 px panel padding, a 36 px avatar in a 46 px column and 16 px text; replies have 30 px avatars and the rail at `left: 17px`; TOP blocks are inset −10 px; the logged-out composer hides WCC's bare send button.
 - **The mobile header and the app popups are dark** (the user's call, October 2026; they used to be left as the site's look).
@@ -203,7 +205,7 @@ Each rule's comment holds its full spec. These are the constraints a session mus
   - `.snb_wrap`, `.tool_area` and `.go_top` are 10000. The desktop `#header` is 10001, so its search list and account menu open over the sub-menu.
   - The reader and the listing pages set `z-index: auto` on `#container` (`body.wt-viewer`, `body.wt-home`); otherwise that `z-index: 10` box holds the toolbar, or the sub-menu and its panel, under the shading.
   - /search's own box (`.big_search`) lies outside `#container`: it is 10000 and both rows there are 9999, or they cover it.
-  - The Top CANVAS filter panel is 10001 with `isolation: isolate`; the login layer is 10002.
+  - The Top CANVAS filter panel is 10001 with `isolation: isolate`;
 - **Confirmation popups (`.ly_area`):** `.ly_area .ly_cont` is `#000` in the base. Recolour the text and hide the `.ico_arr` pointer. Never set `display` on `.ly_area`: the site opens it by adding `.on`.
 - **Mature notice:** `.ly_wrap .ly_box:has(> .ly_adult)` is a dialog card with an amber badge, No as glass and Yes as the key. Its dim is one layer, `#_dimForPopup.ly_dim` (.72 plus blur); `.bg` stays transparent as the click target.
 
@@ -274,7 +276,8 @@ Each rule's comment holds its full spec. These are the constraints a session mus
 - **Covers:** `.img_area` is the rounded, clipped box, never the anchor (that clipped the text). Hover is darken + green title, as on every listing page; a zoom + ring was rejected.
 - **Sort switch, one look for three markups** (the user's call, December 2026): `.section_header .sort_area` (listing pages), `.detail_sort_area .sort_area` (a series' episodes) and `.sort_area._sorting .sort_box` (/canvas lists). It fills its row in equal 40 px options (the user's call: a compact one left the row empty), the green key with white text on the current one and bright `--wt-text` 15 px on the others (the user's call: dim grey was hard to read); on a series page `.detail_sort_area` itself is the frame, and "N Episodes" (17 px, green bar) and the two options are its three equal parts (the user's call: a heading on its own row left the row empty, beside a separate switch it looked out of place); edit the shared "Sort switch" rules. On /canvas it is the site's dropdown shown open (option `<ul>` always shown, trigger hidden) and the JS listener navigates; its resets stay in the CANVAS block. Scope it with `._sorting` so the `._filterArea` dropdown keeps its rules.
 - **Genre labels** on lists and the rail get their `g_*` class from `tagGenreLabels()`.
-- **Home:** the intro line (`.canvas_guidetext`) is a slim green-tinted banner, 1168 × 52 px like the cards, centred, 20 px from the menu's green line and from the first card, desktop only (the user's call: as plain text it read as part of the menu). The site fixes its wrapper's height, so ours is set too. `.discover_lst` is a 6-column grid; Popular By Category hides the other genres inline, so it needs the `[style*="none"]` guard. The cards grow outward (−24 px side margins) so the site's tiles keep their place, 24 px apart. Its categories are equal pills over the full width, each on a faint wash of its own colour (the user's call). The intro line (`.canvas_guidetext`) is bright 19 px / 600 text (the user's call: thin grey went unread).
+- **Home:** the intro line (`.canvas_guidetext`) is a slim green-tinted banner, 1168 × 52 px like the cards, centred, 20 px from the menu's green line and from the first card, desktop only (the user's call: as plain text it read as part of the menu). The site fixes its wrapper's height, so ours is set too. `.discover_lst` is a 6-column grid; Popular By Category hides the other genres inline, so it needs the `[style*="none"]` guard. The cards grow outward (−24 px side margins) so the site's tiles keep their place, 24 px apart. Its categories are equal pills over the full width, each on a faint wash of its own colour (the user's call); on that wash some genre colours fail AA, so the pills have lighter shades of their own. The intro line (`.canvas_guidetext`) is bright 19 px / 600 text (the user's call: thin grey went unread).
+- **On a phone** the intro line keeps the site's size: every size rule for it starts `html:not([data-wt-mobile])`.
 - **"Recommended series":** never change the 1130 px `.discover_spot_rolling` width (the flicking JS pages by it). Prev / dots / next are the shared carousel capsule (below). Hover only darkens the cover: no ring (a white ring read as one more line; the user's call). Its heading keeps the green bar like every section heading (the user's call); the current page dot is white.
 - **Carousel capsule** (one shared block, the user's call, December 2026): `.discover_spot .paging`, `.challenge_spot_inner .paging` (reader round-up) and the home page's `.carousel_wrap .carousel_paging`. ‹ | dots | › on the title row, 40 px tall, 88 × 38 px segments like the reader's pagers, neutral hover, white current dot.
   - **Home:** placed from `.main_section` (`.carousel_wrap` is `static`), since a tab row can sit between title and covers. `.section_header` keeps 190 px free for it, only while an arrow is shown.
@@ -386,11 +389,8 @@ Each rule's comment holds its full spec. These are the constraints a session mus
 - **Login pages (`account.webtoon.com`, late 2026):** Log In now leaves www for this site, with its own markup. It ships a complete dark design behind `html[data-theme="dark"]` and never turns it on, so there (`ON_ACCOUNT`) the script only sets that attribute: no CSS of ours, no DOM pass, one menu entry, only the theme shortcut, and it never touches the forms.
   - `/terms/` stays light: the site's dark design is unfinished there (white text on a white banner).
   - Opened directly, the login page answers "expired": test it through Log In on www. The step after a real login (Agree & Sign Up) can't be opened without an account.
-  - Its host is in `@match` and in `tools/build-extension.mjs`. A new host is a new permission: Chrome and Edge may pause the extension after such an update until the user accepts it.
-- **Login popup** (the old one; the header's Log In no longer opens it):
-  - `.ly_dim._loginDimLayer` is hidden. `.ly_wrap._loginLayer` is the only backdrop (`rgba(5,6,8,.72)` + blur, `z-index: 10002`), and `._loginComponentParent` is the card.
-  - Every rule is scoped `:is(.ly_wrap._loginLayer, .login_wrap)` so `/member/login` matches. The text colour is set on `… .login_content_wrap`.
-  - The Email, Apple and X sprites are black, so they become white masks.
+  - Its host is in `@match`, where `tools/build-extension.mjs` reads the extension's sites from. A new host is a new permission: Chrome and Edge may pause the extension after such an update until the user accepts it.
+- **No login or sign-up page is left on www or m** (December 2026): `/member/login` redirects to the login site, `/member/join` is a 404, and Subscribe, Like and Log In all lead there. The rules for the old popup, `/member/login`, the sign-up form and the mobile login rows were removed; `.agreement` and `.login_area .loginbox` keep the shared dialog card.
 - **Age gate:** the controls are anchors: `a.btn_type9._btn_enter` (Continue, the key), `a.lk_continue._skipAgeGate` (plain underlined text), `a.lk_month`. No `<button>` rules, no `.month *` rule; `.list_month` is one frame.
 - **Account:**
   - `.btn_lineset` is a switch whose knob is a `radial-gradient` layer slid by `background-position`; a `::before` knob never rendered.
@@ -454,12 +454,16 @@ The tools are in `.claude/tools/`, which is gitignored, so they exist on this ma
 | `shot.mjs <script\|-> <url> <outPrefix> [selector…]` | Screenshots page regions with the script injected at document-start (`-` = theme off). Env: `W`/`H`, `JS`, `HOVER`, `RANGE`, `TOP`, `VIEW=1`, `DUMP`, `PREFS="wt_vignette=false"`. |
 | `region-shots.mjs <old\|-> <new> <outDir> <jobs.json>` | Before / after close-ups of many page regions at once: one headless Chrome, 5 tabs. Per job: `name`, `url`, `sel`, and optionally `pad`, `dpr`, `press` (a real mouse press), `hover`, `js`, `dump`, `block` (URL patterns). About 3 s a shot. |
 | `style-diff.mjs <old.user.js> <new.user.js> <page>…` | Computed-style diff of every element and pseudo-element; it swaps the CSS in place on the same DOM. It proves a refactor is invisible, except for hover / focus. `name=URL@mobile` uses a phone viewport. |
-| `reader-checks.mjs <mode> <url> <outDir>` | The built add-on (`dist/firefox`) on a reader page in headless Firefox: covers (normal, failed, 403, genre change), episode cards, green bars, arrow keys. `side`: a series page's sidebar. `header` (a /canvas URL): the category row and panel, the search button. `ADDON=<dir>` tests another build than `dist/firefox`. |
+| `reader-checks.mjs <mode> <url> <outDir>` | The built add-on (`dist/firefox`) on a reader page in headless Firefox: covers (normal, failed, 403, genre change), episode cards, green bars, arrow keys. `side`: a series page's sidebar. `header` (a /canvas URL): the category row and panel, the search button. `update`: the add-on is updated with a tab open. `growth`: the cost of one more comment in a long list. `ADDON=<dir>` tests another build than `dist/firefox`. |
 | `list-checks.mjs <script> <scratchDir>` | Tab rows, series count and sort switches on every language edition, with real clicks (about a minute). Give the folder as an absolute path: Chrome shows an error window on the user's screen for a relative one. |
 | `js-checks.mjs <script>` | Live JS behaviour scenarios: storage paths including async GM, page-class timing, toggles. It takes 80 s; `HALF=0` and `HALF=1` side by side take 50 s. |
 | `perf.mjs [opts] <url>…` | Theme off vs on, plus `--variant` ablations: load, idle, scroll, full-restyle cost, selector stats. |
 | `perf-report.mjs [a.json] [b.json]` | Markdown tables from `perf.mjs` runs, or a comparison of two runs. |
-| `coverage.mjs` | Crawls the site to find which theme selectors still match; saves bundles and DOM snapshots. |
+| `coverage.mjs` | Crawls the site to find which theme selectors still match; saves bundles and DOM snapshots. Split it with `--pages`, a `--port` and an `--out` per part (about 90 s in four), copy the parts' `raw`, `dom` and `bundles` (with its subfolders) together, then `--classify-only`. |
+| `swap-bench.mjs <name=script>… -- <name=URL>…` | Restyle cost of several versions on the same loaded page, taking turns, with the noise floor. The quickest honest check of a selector change (about 15 s a page); run it alone. |
+| `fix-checks.mjs <script>` | Late injection, the style guard, the Greasemonkey 4 menu, Thai / Chinese bios, a short synopsis, Back (`back`, `backAsync`). One browser, about 20 s. `ONLY=late,bio` picks some. |
+| `release-shots.mjs <script> <outDir> [names]` | Every page shot for the README and the stores (`comicG-view` needs `PANEL`, see the file); `readme-images.py`, `phone-images.py` and `store-images.py` turn them into the final images. The popup picture comes from `ext-test.mjs`. |
+| `ext-timing.mjs` | The built extension in Chrome: when the script starts, how long it runs, first paint of the page and the popup. |
 | `community-classes.mjs [script]` | Whether every community class in the `cm` table still exists on the live site (seconds, no browser). |
 | `palette-contrast.mjs <script>` | WCAG / APCA ratios of every text token on every surface token. |
 | `mobile-audit.mjs <script\|-> <outDir> <pages.json\|name=url…>` | m.webtoons.com sweep (phone viewport + UA): screenshots per screen, rendered DOM, text contrast vs AA, light boxes ≥ 120×6 px, faint icons, and which of our rules won `color` / `background`. Pages and opened states: `mobile-pages.json`. |
@@ -489,12 +493,12 @@ The tools are in `.claude/tools/`, which is gitignored, so they exist on this ma
 The same theme also ships as a browser extension, **Toonlight: Dark Mode for WEBTOON** (short name Toonlight), for Chrome, Edge and Firefox, built from the userscript. Unlike the userscript, the extension starts dark on first run (the user's call): `gm-shim.js` seeds an empty localStorage mirror with `true`.
 
 - `node tools/build-extension.mjs` writes `dist/chrome/` (Chrome and Edge: the same package), `dist/firefox/` and a zip of each for the stores. `dist/` is not committed.
-- The extension runs `extension/gm-shim.js` and then the userscript body **unchanged**, as a `document_start` content script on www, m.webtoons.com and account.webtoon.com. The shim provides `GM.getValue` / `GM.setValue` on `chrome.storage.local` and no `GM_getValue`, so the script takes its async path: the first paint uses the localStorage mirror, as in Greasemonkey 4. It also collects `GM_registerMenuCommand` entries for the toolbar popup (`extension/popup.*`), which lists and runs them in the open tab.
+- The extension runs `extension/gm-shim.js` and then the userscript body **unchanged**, as a `document_start` content script on www, m.webtoons.com and account.webtoon.com. `html[data-wt-ext]`, set by the shim, says the "running" mark is the extension's own: Firefox runs an updated add-on in open tabs, and only then may the new copy take the mark over. The shim provides `GM.getValue` / `GM.setValue` on `chrome.storage.local` and no `GM_getValue`, so the script takes its async path: the first paint uses the localStorage mirror, as in Greasemonkey 4. It also collects `GM_registerMenuCommand` entries for the toolbar popup (`extension/popup.*`), which lists and runs them in the open tab.
 - **Never put extension-only code in the userscript.** Extension needs go in the shim or the popup.
 - The Firefox manifest adds `browser_specific_settings.gecko`: an ID (`toonlight@hervad`; it can never change once the add-on is on AMO), `data_collection_permissions: { required: ["none"] }` (required by AMO) and `strict_min_version` 142.
 - Icons: `python -I tools/make-icons.py` (Pillow) redraws `extension/icons/`.
 - Name, description and add-on ID are constants at the top of `tools/build-extension.mjs`. The version is the userscript's `@version`.
-- Test: `node .claude/tools/ext-test.mjs <outDir>` loads `dist/chrome` into headless Chrome through CDP `Extensions.loadUnpacked` (branded Chrome ignores `--load-extension`), then checks the theme, the popup menu, persistence across a reload and the shortcut. Validate the Firefox build with `npx web-ext lint --source-dir dist/firefox`.
+- Test: `node .claude/tools/ext-test.mjs <outDir>` loads `dist/chrome` into headless Chrome through CDP `Extensions.loadUnpacked` (branded Chrome ignores `--load-extension`; `EXT=<dir>` tests another build), then checks the theme, the popup menu, persistence across a reload and the shortcut. Validate the Firefox build with `npx web-ext lint --source-dir dist/firefox`.
 
 ## Release workflow
 
@@ -567,7 +571,7 @@ There is no automated suite. Check the pages a change touches, logged out unless
 
 ### /canvas checks
 
-- [ ] Home: three matching cards 24 px apart. Recommended series has its wide ‹ • › capsule on the title row (so does the reader's Weekly round-up); a hovered cover only darkens (no ring); the heading has its green bar; the page dot is white. 6-column tiles; END / hiatus badges on covers are dark discs (also on the lists). A category click shows one row; "more" is a pill with a chevron, green on hover.
+- [ ] Home: three matching cards 24 px apart. Recommended series has its wide ‹ • › capsule on the title row (so does the reader's Weekly round-up); a hovered cover only darkens (no ring); the heading has its green bar; the page dot is white. 6-column tiles; END / hiatus badges on covers are dark discs (also on the lists). A category click shows one row; "more" is plain bold text with a chevron, soft green on hover.
 - [ ] List: the sort switch re-sorts from page 1; 4 columns with no clipped border. The rail (296 px) has identical cards 16 px apart, the filter panel covers the rank numbers, and the headers have a green bar, no pointer and no chevron. Rows are faint tiles with the rank on the cover's corner and 2-line titles; a long genre (SUPERNATURAL) leaves "Top CANVAS" whole.
 
 ### Series page checks
@@ -614,7 +618,7 @@ There is no automated suite. Check the pages a change touches, logged out unless
 ### Login, account, dashboard, community
 
 - [ ] Log In (header): dark on every step, also Agree & Sign Up; Alt+Shift+T gives the site's light page. Account menu: Logout in red.
-- [ ] Login popup, if it still opens: one dim + blur behind one card, white Email / Apple / X icons; `/member/login` matches. Age gate: a single-frame month list.
+- [ ] Age gate: a single-frame month list.
 - [ ] No green button anywhere has black text.
 - [ ] Account: Delete turns red on hover and Redeem stays amber; one of Check / Save at a time.
 - [ ] My Comments: tiles two to a row, the vote chips and trash at each tile's foot; your own chips static, a cast vote ringed. /mycreator, /favorite: Edit hides in edit mode.

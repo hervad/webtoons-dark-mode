@@ -19,7 +19,7 @@ It comes in two forms that run the same code: the **Toonlight** browser extensio
 
 <p align="center">
   <img src="docs/screenshots/series.jpg" width="32%" alt="A series page: the title over the cover art, episode tiles with green unread dots and flame like counts, and the sidebar card">
-  <img src="docs/screenshots/reader.jpg" width="32%" alt="Under the comic: the end card with Like and Subscribe, the episode card with large covers, a reading-progress bar and a wide pager, and the ranking cards">
+  <img src="docs/screenshots/reader.jpg" width="32%" alt="Under the comic: the previous and next episode buttons, the creator's card, the end card with Like and an amber Subscribe, and the episode card with large covers and a reading-progress bar">
   <img src="docs/screenshots/comments.jpg" width="32%" alt="The comment panel with letter avatars and amber TOP comments">
 </p>
 
@@ -52,7 +52,7 @@ The extension starts in dark mode and updates through the store.
 
 ### Userscript
 
-For people who already use a userscript manager, and for Safari. Updates reach you as soon as they're published.
+For people who already use a userscript manager, and for Safari.
 
 1. **Install a userscript manager** in your browser:
    - [Tampermonkey](https://www.tampermonkey.net/): Chrome, Edge, Firefox, Opera, Safari
@@ -88,7 +88,7 @@ On first run the userscript follows your system setting: dark if your device is 
 
 On a Mac, `Alt` is the `Option` key. The backup shortcuts exist because `Alt + Shift` switches keyboard layouts on Windows computers with more than one input language. On keyboard layouts where `Ctrl + Alt + D` types a letter (such as Đ or ð), the script leaves that key alone so you can still type it; use `Alt + Shift + T` there.
 
-The toggles are also in your userscript manager's menu (click its icon while on webtoons.com). Each entry says what clicking it will do, for example **Turn off dark mode** while the theme is on. Managers that can't relabel menu entries show **Toggle …** instead. Greasemonkey and the Safari Userscripts app have no menu for this script; the shortcuts work everywhere.
+The toggles are also in your userscript manager's menu (click its icon while on webtoons.com). Each entry says what clicking it will do, for example **Turn off dark mode** while the theme is on. Managers that can't relabel menu entries show **Toggle …** instead. The Safari Userscripts app has no menu for this script; the shortcuts work everywhere.
 
 **Reader dim** lowers the brightness of the comic panels only, which is easier on the eyes in a dark room. It's off by default, and it works whether dark mode is on or off.
 
@@ -125,7 +125,7 @@ WEBTOON's comment section comes with a dark colour set that the site never switc
 
 - The title sits right on the cover art, readable on light and dark covers alike.
 - Every episode is its own row. Unread episodes have a green dot and the ones you've read are muted with a hollow ring, so you can see where you stopped at a glance. Like counts get a little flame.
-- Read Episode 1 (or Continue reading) is a large green button, and Subscribe a large amber one below it.
+- Read Episode 1 (or Continue reading) is a large green button. On Originals, a large amber Subscribe button sits below it.
 - Long episode titles unfold when you point at them, without the list jumping. Long synopses fold behind a button.
 
 ### Browsing
@@ -136,7 +136,7 @@ WEBTOON's comment section comes with a dark colour set that the site never switc
 - The tabs under the main menu are in large type, right above the covers they switch. The one you're on is a bold white name with a green line under it. On Rankings, the genres are a bar inside the card with the covers.
 - Rows of covers that scroll sideways all have the same wide ‹ › buttons beside the title, so they don't sit on the covers.
 - Home, Originals, Rankings and CANVAS get dark cards, readable genre colours, clear tabs and sort switches, and page numbers that are easy to spot.
-- If you're logged in, your name shows straight away, without a LOG IN button flashing first.
+- If you're logged in, no LOG IN button flashes before your name appears.
 
 ### Your account, creators and pop-ups
 
@@ -173,6 +173,8 @@ A little JavaScript handles the parts CSS can't:
 - It marks the page as reader, series or listing from its address, so page-specific styles apply from the first frame.
 - It touches up a few things Webtoons adds to the page later: letter avatars for commenters (built from the name shown on the page, never stored), reply counts on the Replies buttons, genre colours on CANVAS lists, a fold-out button for long synopses, a stray gap in search results, the "$0" Patreon amount when a creator doesn't share earnings, and the emoji picker's category bar. This runs at most once per screen refresh, and only when something new appears on the page.
 - In the reader, it moves the creator's card from the comments to right after the comic. Turning dark mode off puts it back.
+- It adds the previous / next episode buttons under the comic, using the site's own links, and puts the series name and how far into the series you are on the card of other episodes.
+- On Originals and Categories, it puts the number of series on the selected tab, and on Originals it writes the weekdays in full.
 - On long category rows, it turns the site's arrow into a **More categories** button that opens the ones that don't fit, in the page's language.
 - It keeps the site's own search field open in the header, and makes the search button and `Ctrl + K` work with it.
 - On CANVAS lists, it turns the sort menu into a switch: choosing an option reloads the list in that order, as the site's own menu does.
@@ -187,8 +189,8 @@ Measured in Chrome with the theme on, the browser's styling work while a page lo
 
 ### Privacy
 
-- **Permissions:** `GM_getValue` and `GM_setValue` (with `GM.getValue` and `GM.setValue`, the same storage for managers that only offer the newer form) to remember your settings, and `GM_registerMenuCommand` and `GM_unregisterMenuCommand` for the menu entries.
-- **What it stores:** only its own settings: dark mode on or off, reader dim, edge shading, the scroll-to-top choice, the arrow-keys choice, and whether you were logged in on the last page (a yes / no, used for the LOG IN fix). In Greasemonkey and the Safari Userscripts app, a copy of these settings is also kept in webtoons.com's local storage so the first frame of each page already has them.
+- **Permissions:** `GM_getValue` and `GM_setValue` (with `GM.getValue` and `GM.setValue`, the same storage for managers that only offer the newer form) to remember your settings, and `GM_registerMenuCommand`, `GM_unregisterMenuCommand` and `GM.registerMenuCommand` for the menu entries.
+- **What it stores:** only its own settings: dark mode on or off, reader dim, edge shading, the scroll-to-top choice, the arrow-keys choice, and whether you were logged in on the last page (a yes / no, used for the LOG IN fix). In the Toonlight extension, Greasemonkey and the Safari Userscripts app, a copy of these settings is also kept in the website's local storage so the first frame of each page already has them.
 - **Network:** the script makes no requests of its own and sends no data anywhere. The one exception is a change to what the page loads: in the reader, the ranking covers are swapped from Webtoons' 92 px images to the 210 px size of the same images, on Webtoons' own image server. Those few covers are therefore downloaded a second time, in the larger size.
 
 The full privacy policy, which also covers the Toonlight extension, is in [PRIVACY.md](PRIVACY.md).
@@ -231,7 +233,8 @@ html[data-wt-dark="on"] {
 - **Userscript managers:**
   - **Tampermonkey, Violentmonkey and ScriptCat:** everything works, including the menu.
   - **Violentmonkey on Chrome / Edge:** its newer (Manifest V3) build may start the script a moment after the page begins to draw, so you can see a brief white flash. Turning on **Alternative page mode** in Violentmonkey's settings avoids it.
-  - **Greasemonkey (Firefox) and Userscripts (Safari):** the theme and the shortcuts work, but there is no menu. Without a keyboard (on an iPhone or iPad), the theme simply follows your device's dark / light setting.
+  - **Greasemonkey (Firefox):** the theme, the shortcuts and the menu work; its menu entries read **Toggle …**.
+  - **Userscripts (Safari):** the theme and the shortcuts work, but there is no menu. Without a keyboard (on an iPhone or iPad), the theme simply follows your device's dark / light setting.
 - **Sites:** the desktop site `www.webtoons.com` and the mobile site `m.webtoons.com`, plus the login pages on `account.webtoon.com`.
 
 ## Something still looks white?

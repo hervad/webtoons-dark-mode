@@ -8,15 +8,16 @@ Toonlight collects no data. Nothing you do is recorded, and nothing is sent to t
 
 ## What is stored, and where
 
-The theme saves its own settings **on your device only**, in your browser's extension storage (or your userscript manager's storage) and in the site's local storage for webtoons.com:
+The theme saves its own settings **on your device only**, in your browser's extension storage (or your userscript manager's storage) and in the local storage of webtoons.com and of WEBTOON's login pages on account.webtoon.com:
 
 - whether dark mode is on;
 - whether the reader dim is on;
 - whether the edge shading is on;
 - whether the reader's scroll-to-top button is hidden;
+- whether the ← / → keys open the previous / next episode;
 - whether the last webtoons.com page you opened showed you as logged in (a yes / no flag, used only to avoid a "LOG IN" button flashing while the page loads; no name, account or login details are read or stored).
 
-These settings never leave your browser. Removing the extension (or the userscript) deletes the extension storage; clearing webtoons.com's site data deletes the rest.
+These settings never leave your browser. Removing the extension (or the userscript) deletes the extension storage; clearing the site data of webtoons.com and account.webtoon.com deletes the rest.
 
 ## What is not collected
 
@@ -31,7 +32,7 @@ The extension makes no network requests of its own and loads no remote code. It 
 ## Permissions
 
 - **storage:** to save the settings listed above.
-- **Access to webtoons.com:** to apply the theme on WEBTOON pages, the only site the extension changes.
+- **Access to webtoons.com and account.webtoon.com:** to apply the theme on WEBTOON's pages and its login pages. The extension changes no other site.
 
 ## Changes and contact
 

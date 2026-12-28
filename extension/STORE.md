@@ -37,7 +37,7 @@ This writes `dist/toonlight-<version>-chrome.zip` (Chrome and Edge), `dist/toonl
 >
 > Source code and changelog: https://github.com/hervad/webtoons-dark-mode
 
-**Images:** the current set is in `dist/store/`, all 24-bit PNG without alpha (Chrome refuses alpha):
+**Images:** the set is in `dist/store/`, all 24-bit PNG without alpha (Chrome refuses alpha). Before a release, check that they show the current look and that the popup shot lists every setting:
 
 - `1-series.png`, `2-reader-end.png`, `3-comments.png` (commenter names replaced with neutral ones), `4-originals.png`, `5-reader-popup.png`: 1280 × 800, up to five.
 - `promo-tile-440x280.png`: the small promo tile (Chrome, Edge). Chrome's marquee tile is left out; Google only uses it when it features the item.
@@ -83,7 +83,7 @@ Captions, where a store asks:
    - Item support: off (GitHub issues do that job).
 3. **Privacy:**
    - Single purpose: "Applies a dark theme to the WEBTOON website (www.webtoons.com, m.webtoons.com and its login pages on account.webtoon.com). It restyles the site's pages (menus, lists, comments, sidebars) and never alters the comic images."
-   - `storage` justification: "Saves the user's own theme settings on their device: dark mode on/off, reader dim on/off, edge shading on/off, whether the reader's scroll-to-top button is hidden, and whether the ← / → keys open the previous / next episode. Nothing is sent anywhere."
+   - `storage` justification: "Saves the user's own theme settings on their device: dark mode on/off, reader dim on/off, edge shading on/off, whether the reader's scroll-to-top button is hidden, whether the ← / → keys open the previous / next episode, and a yes / no flag for whether the last page showed you as logged in (so that the LOG IN button doesn't flash; no name or account details). Nothing is sent anywhere."
    - Host permission justification: "The extension's only function is to restyle webtoons.com, so its content script (a stylesheet plus a small script that applies it before the page first paints, avoiding a white flash) must run on www.webtoons.com, m.webtoons.com and account.webtoon.com. The last one holds WEBTOON's login and sign-up pages: there the script only switches on the site's own dark design and never reads the forms. It runs on no other site and makes no network requests."
    - Remote code: **No** (check it; the form can come up with Yes selected).
    - Data usage: tick none of the data types; tick all three certifications.
@@ -120,7 +120,10 @@ Captions, where a store asks:
    How to test:
    - Alt+Shift+T turns the theme off and on; the choice is remembered across reloads.
    - Alt+Shift+N dims only the comic panels in the episode reader.
-   - In the episode reader (for example https://www.webtoons.com/en/super-hero/unordinary/episode-100/viewer?title_no=679&episode_no=100), the episode list under the comic and the one opened from the episode number in the toolbar show the episodes as covers with a ‹ › pager.
+   - Click Log In in the site header: the login page is dark. (Opened directly, that page says it has expired.)
+   - On a desktop page with the header, Ctrl+K (⌘K on a Mac) puts the cursor in the search bar.
+   - In Categories or CANVAS, a row of categories too long for the window has a "MORE CATEGORIES" button. It opens the rest; Esc closes it.
+   - In the episode reader (for example https://www.webtoons.com/en/super-hero/unordinary/episode-100/viewer?title_no=679&episode_no=100), two buttons under the comic open the previous and next episode. The episode list under them, and the one opened from the episode number in the toolbar, show the episodes as covers with a ‹ › pager.
    - On by default (toolbar popup: "Turn off ← / → for previous / next episode"): the ← and → keys open the previous and next episode in the reader. They do nothing while typing in a field.
    - The toolbar button opens a popup with the same settings.
 
@@ -146,7 +149,7 @@ Captions, where a store asks:
    - **Notes to Reviewer** (AMO asks for step-by-step build instructions):
 
      ```text
-     content.js is webtoons-dark-mode.user.js (in the source zip, also at https://github.com/hervad/webtoons-dark-mode) with its userscript metadata block replaced by a two-line header. Nothing is minified, bundled or transpiled; gm-shim.js, popup.* and the icons are copied as they are.
+     content.js is webtoons-dark-mode.user.js (in the source zip, also at https://github.com/hervad/webtoons-dark-mode) with its userscript metadata block replaced by a two-line header. Nothing is minified, bundled or transpiled; content.js, gm-shim.js and popup.* only have their line endings normalised to LF, and the icons are copied as they are. The manifest's site list is read from the userscript's @match lines.
 
      Build steps (Windows, macOS or Linux):
      1. Install Node.js 22 or newer (no npm packages are needed).
@@ -170,7 +173,7 @@ Listed since 2026-10-12: https://alternativeto.net/software/toonlight/about/ (ap
   >
   > Unlike general dark-mode tools, it doesn't guess or invert colors. WEBTOON's pages were styled by hand, so the comics stay exactly as they were drawn. An optional night dim lowers only the panels' brightness when you read in the dark, and keyboard shortcuts turn the theme and the dim on and off.
   >
-  > It's free, with no ads, no paid version and no account. It collects no data and runs only on webtoons.com. The code is open source (MIT).
+  > It's free, with no ads, no paid version and no account. It collects no data and runs only on webtoons.com and WEBTOON's login pages. The code is open source (MIT).
   >
   > Downsides: it only works on WEBTOON, and when WEBTOON changes its site, some parts can show up light until the theme is updated.
   >
@@ -208,7 +211,7 @@ The README shows one count: **Chrome Web Store users** (shields.io `chrome-web-s
 
 ## Each new version
 
-1. Bump `@version` in the userscript as usual (the extension takes it from there), and commit. Any change to `extension/` also needs a bump: a store rejects a package whose version isn't higher, even when the userscript itself didn't change.
+1. Bump `@version` and `const VERSION` in the userscript (they must match; the extension takes its version from `@version`), add the `CHANGELOG.md` entry, and commit. Any change to `extension/` also needs a bump: a store rejects a package whose version isn't higher, even when the userscript itself didn't change.
 2. `node tools/build-extension.mjs`, **then** the `git archive` line above (the build deletes every zip in `dist/`, the source zip too). Check `unzip -p dist/toonlight-<version>-chrome.zip manifest.json | grep version`.
 3. Upload one version at a time: if a store still has an earlier version in review, wait for it (or cancel that review first). A store several versions behind gets release notes covering everything since its version.
 4. **Chrome Web Store:** the item → **Package** → **Upload new package** (the Draft column must show the new version) → **Save draft** after every page you change → **Submit for review**, "publish automatically" ticked. An update takes about 1–3 days. Chrome has no release-notes field.
@@ -221,5 +224,7 @@ The README shows one count: **Chrome Web Store users** (shields.io `chrome-web-s
 - the test steps in the Edge certification notes and the AMO reviewer notes;
 - the description (here first, then Chrome **Store listing**, Edge **Store listings → Edit details**, AMO **Edit Product Page → Describe Add-on**; Edge without the Firefox bullet);
 - the screenshots (`store-popup.sh` for the popup). Captions: Chrome has none; on AMO and Edge reuse the captions above. AMO listing text and images aren't reviewed and change at once; Chrome and Edge send them through review with the next submission.
+
+**When `PRIVACY.md` changes,** paste it again into AMO's privacy policy field. **When a site is added,** update the single purpose (Chrome and Edge), Chrome's host permission justification, the Edge certification notes, the AMO reviewer notes and the AlternativeTo description.
 
 AMO's tags come from a fixed list; only `dark mode` fits.
