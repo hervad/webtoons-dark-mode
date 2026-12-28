@@ -20,19 +20,21 @@ Builds 1.0.17–1.0.34 and 1.0.52–1.0.57 were published without an entry here;
 
 - **Arrow keys for episodes** (`←` / `→`) are on by default. If you turned them off, they stay off.
 - **Header:** the main menu is larger and brighter, with an icon for each page, and the page you're on is solid green instead of a neon sign. The links and buttons on the right have the same style, one size smaller. The bar has a soft green light behind the logo.
-- **Header:** the account menu opens under your name instead of covering it, and each entry has an icon.
+- **Header:** the account menu opens under your name instead of covering it, and each entry has an icon. Logout is red.
 - **Carousels:** CANVAS's "Recommended series", "CANVAS Weekly round-up" and the home page's carousels share one pager beside the title, with much bigger ‹ › buttons.
 - **Home page:** the Trending / Popular, category and Daily tabs fill the row in equal parts.
-- **CANVAS:** the "Popular By Category" tabs fill the row too, and the line that introduces CANVAS is bright and easy to read.
+- **CANVAS:** the "Popular By Category" tabs fill the row too, and the line that introduces CANVAS is a slim banner of its own, bright and easy to read.
 - **Recently viewed**, the panel on the right edge, shows larger covers with the episode number on them, all centred, and no empty grey tiles.
 - **Home page and CANVAS:** "View all" and "more" are plain bold links with an arrow, instead of a button inside a card.
-- **Weekday and ranking tabs** fill the page's width, and so do the genres under them on Rankings. Days are written in full, and Completed is set apart from them. The selected tab shows how many series the list has, in a small badge.
-- **Tabs under the header:** the one you're on is a bold white name with a green line close under it. On Rankings, the genre in the second row has a green outline.
+- **Weekday and ranking tabs** fill the page's width. On Rankings, the genres are a bar inside the card with the covers. Days are written in full, and Completed is set apart from them. The selected tab shows how many series the list has, in a small badge.
+- **Tabs under the header:** the one you're on is a bold white name with a green line close under it. The names are larger, light up green when you point at them, and stand close to the covers, without the grey line and the empty space.
 - **The home page's tabs, page numbers and sort options:** the selected one is white on solid green. Here and in the tabs under the header, the others are bright instead of grey. Green text on dark green was hard to read.
 - **Sorting** looks the same everywhere: one full-width switch with bright labels on Originals, Categories, CANVAS lists and a series' episode list, where it shares its bar with the number of episodes. The covers and episodes start higher on the page.
 - **Rankings:** the genre menu of Top Originals and Top CANVAS shows every genre at once, each with a dot in its colour. Before, half of them were hidden behind a scrollbar.
 - **Rankings:** the arrow of a series that lost places is blue. The grey one was hard to see.
-- **Reader:** the top bar keeps to the width of the cards below it, so on a wide screen the title and the share buttons are no longer far from the episode buttons. The series' name is a button back to its page, with the episode's name beside it.
+- **Reader:** the top bar is twice as tall, with larger buttons, episode number and names. It still hides while you read.
+- **Reader:** Subscribe under the episode is amber, as on the series page, so green is left for Next Episode. Once you're subscribed it's an amber outline with a tick.
+- **Reader:** the top bar keeps to the width of the cards below it, so on a wide screen the title and the share buttons are no longer far from the episode buttons. The series' name is a button back to its page, with the episode's name under it.
 - **Reader:** the arrow that opens the episode list is as large and bright as the ‹ › beside it.
 - **Reader:** in that list, the progress bar fills the row. It always shows some progress, also at the start of a long series.
 - **Reader:** the creator's card sits right after the previous / next buttons. It is centred and as wide as the comic, with a larger picture and name and the creator's note in larger text.
@@ -47,11 +49,12 @@ Builds 1.0.17–1.0.34 and 1.0.52–1.0.57 were published without an entry here;
 
 ### Fixed
 
+- **Login and sign-up** are dark again. WEBTOON moved them to a site of their own, `account.webtoon.com`, which the theme didn't cover, so they were white. Because of the new address, your browser or userscript manager may ask you to allow it after this update. The theme only changes how these pages look and never reads what you type.
 - **Screen readers:** on the Indonesian and Chinese sites, the button that opens a long description has a name in the page's language instead of English.
 - **Search page:** the search field at the top no longer has a panel around it that ran under the header.
 - **Creator pages, feeds and posts** have the theme's design back. The site had renamed everything on them, so only the plain dark colours were left. A creator with a single social link gets its coloured button too, and series titles no longer break in the middle of a word.
 - **Rankings:** clicking the genre button of Top Originals or Top CANVAS a second time closes its menu.
-- **Series page:** Continue reading / Read Episode 1 and Subscribe follow the theme again and fill the card. The site had rebuilt them, so they showed its light design.
+- **Series page:** Continue reading / Read Episode 1 and Subscribe follow the theme again and fill the card, Subscribe in amber like Follow on creator pages. The site had rebuilt them, so they showed its light design.
 - **Series page:** a series note ("… will return!") shows one megaphone, not two.
 - **Reader:** the covers in Trending & Popular and Top Originals could stay empty. The theme replaced each cover with a sharper one before that one had loaded; now the original stays until the sharper one is there.
 - **Weekday tabs:** days you had already opened were white and the others grey.

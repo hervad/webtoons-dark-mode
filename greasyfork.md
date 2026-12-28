@@ -10,7 +10,7 @@ Screenshots: [github.com/hervad/webtoons-dark-mode](https://github.com/hervad/we
 
 ## What's different
 
-**Reading an episode.** The panels sit on a dark page as one long card with a soft shadow, with no seams or white gaps between them. **Night dim** (`Alt + Shift + N`) lowers the brightness of the panels only, for reading in a dark room. Under the last panel, Like and Subscribe are two equal green buttons, and liking an episode turns the button deep orange with a short burst of flames. The other episodes sit in a card of large covers with their titles on them and a bar showing how far into the series you are, the toolbar's ‹ #18 ▾ › is one tidy capsule with big buttons, the series name is a button back to the series page, and the rankings sit in a row of large, sharp covers above the comments. Two large buttons under the comic, or the `←` / `→` keys, take you to the previous and next episode.
+**Reading an episode.** The panels sit on a dark page as one long card with a soft shadow, with no seams or white gaps between them. **Night dim** (`Alt + Shift + N`) lowers the brightness of the panels only, for reading in a dark room. Under the last panel, Like and Subscribe are two equal buttons, Subscribe in amber, and liking an episode turns the button deep orange with a short burst of flames. The other episodes sit in a card of large covers with their titles on them and a bar showing how far into the series you are, the tall toolbar has large buttons, with ‹ #18 ▾ › as one tidy capsule, the series name is a button back to the series page, and the rankings sit in a row of large, sharp covers above the comments. Two large buttons under the comic, or the `←` / `→` keys, take you to the previous and next episode.
 
 **Comments.** WEBTOON's comment section comes with a dark colour set that the site never switches on. The script switches it on, then finishes the job:
 
@@ -24,7 +24,7 @@ Screenshots: [github.com/hervad/webtoons-dark-mode](https://github.com/hervad/we
 
 **Browsing.** The main menu is large and clear, with an icon for each page and the page you're on in solid green, a long search bar sits in the header, and **More categories** opens the ones that don't fit in the row. Home, Originals, Rankings and CANVAS get dark cards, readable genre colours and clear tabs. If you're logged in, your name shows straight away, without a LOG IN button flashing first.
 
-**Everything else.** Login and sign-up, account settings, My Comments, subscriptions, creator profiles, community feeds, the CANVAS Creator Dashboard, search, pop-ups, the mature-content notice, the age check and the cookie banner.
+**Everything else.** Login and sign-up (on account.webtoon.com), account settings, My Comments, subscriptions, creator profiles, community feeds, the CANVAS Creator Dashboard, search, pop-ups, the mature-content notice, the age check and the cookie banner.
 
 **On your phone.** The mobile site, m.webtoons.com, is dark too, from top to bottom. That covers the header and tabs, series pages, the reader and its comments, login, the menus, the footer and the app pop-ups.
 

@@ -104,9 +104,9 @@ The toggles are also in your userscript manager's menu (click its icon while on 
 
 - The panels sit on a dark page as one long card with a soft shadow, with no seams or white gaps between them.
 - **Night dim** (`Alt + Shift + N`) lowers the brightness of the panels only, for reading in a dark room.
-- Under the last panel, Like and Subscribe are two equal green buttons. Liking an episode turns the button deep orange with a short burst of flames.
+- Under the last panel, Like and Subscribe are two equal buttons, Subscribe in amber. Liking an episode turns the button deep orange with a short burst of flames.
 - Under the comic, the series' other episodes sit in one card: large covers with each episode's title on them, the series name on top and a wide ‹ › pager. The rankings sit in a row of large, sharp covers above the comments, with every genre one click away, and the creator has a card of their own right after the comic.
-- In the top toolbar, previous / episode number / next is one tidy capsule with big buttons; the number opens and closes the episode list. The arrow beside it shows that it opens. The series name is a button back to the series page, with the episode's name beside it.
+- The top toolbar is tall, with large buttons, and hides while you read. Previous / episode number / next is one tidy capsule with extra large buttons; the number opens and closes the episode list. The arrow beside it shows that it opens. The series name is a button back to the series page, with the episode's name under it.
 - Two large buttons right under the comic open the previous and the next episode.
 - The `←` and `→` keys open the previous and next episode (see [Using it](#using-it)).
 - On wide screens, the empty margins beside the page are gently shaded (edge shading, `Alt + Shift + V`).
@@ -125,6 +125,7 @@ WEBTOON's comment section comes with a dark colour set that the site never switc
 
 - The title sits right on the cover art, readable on light and dark covers alike.
 - Every episode is its own row. Unread episodes have a green dot and the ones you've read are muted with a hollow ring, so you can see where you stopped at a glance. Like counts get a little flame.
+- Read Episode 1 (or Continue reading) is a large green button, and Subscribe a large amber one below it.
 - Long episode titles unfold when you point at them, without the list jumping. Long synopses fold behind a button.
 
 ### Browsing
@@ -132,14 +133,14 @@ WEBTOON's comment section comes with a dark colour set that the site never switc
 - The main menu is large and clear, with an icon for each page and the page you're on in solid green. The links on the right, your account menu included, match it.
 - A long, light search bar with an amber button sits under those links, in place of the small search icon. Click it or press `Ctrl + K`.
 - Long rows of categories show whole names only, and an amber **More categories** button opens the rest right below the row.
-- In the tabs under the header, the one you're on is a bold white name with a green line under it.
+- The tabs under the main menu are in large type, right above the covers they switch. The one you're on is a bold white name with a green line under it. On Rankings, the genres are a bar inside the card with the covers.
 - Rows of covers that scroll sideways all have the same wide ‹ › buttons beside the title, so they don't sit on the covers.
 - Home, Originals, Rankings and CANVAS get dark cards, readable genre colours, clear tabs and sort switches, and page numbers that are easy to spot.
 - If you're logged in, your name shows straight away, without a LOG IN button flashing first.
 
 ### Your account, creators and pop-ups
 
-- Login and sign-up, account settings, My Comments, followed creators and subscriptions.
+- Login and sign-up (on `account.webtoon.com`), account settings, My Comments, followed creators and subscriptions.
 - Creator profile pages, community feeds and the CANVAS Creator Dashboard.
 - Pop-ups, search, the mature-content notice, the age check and the cookie banner are dark, with clear buttons.
 
@@ -231,7 +232,7 @@ html[data-wt-dark="on"] {
   - **Tampermonkey, Violentmonkey and ScriptCat:** everything works, including the menu.
   - **Violentmonkey on Chrome / Edge:** its newer (Manifest V3) build may start the script a moment after the page begins to draw, so you can see a brief white flash. Turning on **Alternative page mode** in Violentmonkey's settings avoids it.
   - **Greasemonkey (Firefox) and Userscripts (Safari):** the theme and the shortcuts work, but there is no menu. Without a keyboard (on an iPhone or iPad), the theme simply follows your device's dark / light setting.
-- **Sites:** the desktop site `www.webtoons.com` and the mobile site `m.webtoons.com`.
+- **Sites:** the desktop site `www.webtoons.com` and the mobile site `m.webtoons.com`, plus the login pages on `account.webtoon.com`.
 
 ## Something still looks white?
 

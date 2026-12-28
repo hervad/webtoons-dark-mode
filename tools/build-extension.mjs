@@ -49,7 +49,7 @@ const base = {
     },
     permissions: ['storage'],
     content_scripts: [{
-        matches: ['https://www.webtoons.com/*', 'https://m.webtoons.com/*'],
+        matches: ['https://www.webtoons.com/*', 'https://m.webtoons.com/*', 'https://account.webtoon.com/*'],
         js: ['gm-shim.js', 'content.js'],
         run_at: 'document_start',
     }],

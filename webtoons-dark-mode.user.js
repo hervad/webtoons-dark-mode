@@ -6,6 +6,7 @@
 // @author       hervad
 // @match        https://www.webtoons.com/*
 // @match        https://m.webtoons.com/*
+// @match        https://account.webtoon.com/*
 // @icon         https://webtoons-static.pstatic.net/image/favicon/ios_60x60.png
 // @run-at       document-start
 // @grant        GM_getValue
@@ -203,6 +204,8 @@
                of the theme, so without the extra type selector the equal-
                specificity hover rules further down would win again. */
             html .aside.detail .aside_cta .btn_read:hover,
+            html .aside.detail .aside_cta .btn_subscribe:is(:hover, :focus-visible, :active),
+            html .aside.detail .aside_cta .btn_subscribe:not([aria-pressed="true"]):hover::before,
             html .aside.detail .aside_btn .btn_type7:hover,
             html .aside.detail .aside_cta .btn_read:active,
             html .aside.detail .aside_btn .btn_type7:active,
@@ -268,7 +271,7 @@
             html .detail_header .spi_area > li > a[class^="ico_"]:focus-visible,
             html .detail_header .spi_wrap .btn_favorite:focus-visible,
             html #app.${cm.BaseLayout}_container .${cm.HomeFeed}_root section.${cm.Post}_root:hover { transform: none !important; }
-            html .viewer_lst .spi_area .lnk_favorites.bx:hover .ico_plus3 { transform: scale(1.15) !important; transition: none !important; }
+            html .viewer_lst .spi_area .lnk_favorites.bx:not(.on):hover .ico_plus3 { transform: scale(1.15) !important; transition: none !important; }
             html .wt-ep-nav .wt-ep-prev:is(:hover, :focus-visible)::after { transform: scaleX(-1) !important; }
             html .wt-ep-nav .wt-ep-next:is(:hover, :focus-visible)::after { transform: none !important; }
             html .sort_box { animation: none !important; }
@@ -334,6 +337,7 @@
             box-shadow: var(--wt-shadow) !important;
             z-index: 10000 !important;
         }
+        html:not([data-wt-mobile]) #header { z-index: 10001 !important; }  /* its menus open over the sub-menu (10000) */
         :where(#header) .lnb { background: transparent !important; }
         /* The menu is the page's main navigation, so it leads (the user's
            call: at 17px in grey it looked small and dead): 19px bright
@@ -596,9 +600,11 @@
         }
         .util_cont .ly_loginbox .loginbox_cont .login_menu:last-child {
             margin-top: 11px !important;
-            color: var(--wt-text-dim) !important;
         }
-        .util_cont .ly_loginbox .loginbox_cont .login_menu:last-child::before { background: currentColor !important; }
+        /* Logout in red (the user's call), the red of Account's Delete. */
+        .util_cont .ly_loginbox .loginbox_cont .login_menu._btnLogout { color: #ff8a8a !important; }
+        .util_cont .ly_loginbox .loginbox_cont .login_menu._btnLogout::before { background: currentColor !important; }
+        .util_cont .ly_loginbox .loginbox_cont .login_menu._btnLogout:is(:hover, :focus-visible) { background: rgba(240,104,104,.14) !important; }
         .util_cont .ly_loginbox .loginbox_cont .login_menu:last-child::after {
             content: '' !important;
             position: absolute !important;
@@ -1063,33 +1069,37 @@
         .contest_banner[data-wt-light]:hover { filter: brightness(.5) saturate(.55) contrast(1.05) !important; }
 
         /* Sub-nav (snb): day-of-week picker AND genre tabs share this component */
-        .snb_wrap, .snb_inner, .snb {
-            background-color: var(--wt-bg) !important;
-            border-color: var(--wt-border) !important;
-        }
-        /* Force the bottom underline color so the strip reads continuously
-           on dark — base CSS uses .5px solid #e0e0e0 which is invisible.
-           padding-bottom:0 removes the height gap between snb_inner and
-           snb_wrap. border-bottom alone gets covered by snb_inner
-           (position:relative paints above its parent's border), so we draw
-           the line via ::after with z-index:10 to paint over snb_inner. */
+        /* The names stand on the page itself, close to what they switch: no
+           block, edge or shadow (the user's call: as one block with the
+           header it looked bad). See-through, so the page and its edge
+           shading run on behind the row. */
         .snb_wrap, .snb_wrap.type_sub {
             padding-bottom: 0 !important;
             position: relative !important;
             border-bottom: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
             z-index: 10000 !important;
         }
-        .snb_wrap::after {
-            content: '' !important;
-            position: absolute !important;
-            bottom: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            height: 1px !important;
-            background-color: var(--wt-border) !important;
-            z-index: 10 !important;
-            pointer-events: none !important;
+        .snb_inner, .snb {
+            background-color: var(--wt-bg) !important;  /* the mobile header's nav.snb */
+            border-color: var(--wt-border) !important;
         }
+        .snb_wrap :is(.snb_inner, .snb) { background-color: transparent !important; }
+        /* #container's z-index: 10 would hold the row and its panel under
+           the edge shading (as in the reader). */
+        body.wt-home #container { z-index: auto !important; }
+        /* /search: the page's own box and its list lie over the rows from
+           outside #container (z-index 500), so the rows stay below them. */
+        .snb_wrap.type_search, .snb_wrap.type_search + .snb_wrap.type_sub { z-index: 9999 !important; }
+        .big_search.search_area { z-index: 10000 !important; }
+        /* The site's rows are 60 and 50px. The search page's first row holds
+           its search box and keeps its height. */
+        .snb_wrap:not(.type_search),
+        .snb_wrap:not(.type_search) :is(.snb_inner, .snb, .snb_item, .snb_tab) { height: 52px !important; }
+        .snb_wrap.type_sub,
+        .snb_wrap.type_sub :is(.snb_inner, .snb_sub, .snb_item, .snb_tab) { height: 46px !important; }
+        .snb_wrap.type_sub .snb_tab { line-height: 46px !important; }
         /* Category rows too long for the page (Categories, /canvas): the site
            pages them sideways with ‹ ›, so the last genres were eight clicks
            away. Now the row shows the categories that fit whole, over the
@@ -1115,7 +1125,7 @@
             gap: 8px !important;
             position: absolute !important;
             z-index: 12 !important;
-            top: 10px !important;
+            top: 6px !important;
             right: 0 !important;
             bottom: auto !important;
             box-sizing: border-box !important;
@@ -1150,7 +1160,7 @@
             content: attr(data-wt-label) !important;
             position: static !important;
             background: none !important;
-            font: 700 15px/20px system-ui, -apple-system, "Segoe UI", sans-serif !important;
+            font: 700 16px/20px system-ui, -apple-system, "Segoe UI", sans-serif !important;
             text-transform: uppercase !important;
             white-space: nowrap !important;
         }
@@ -1178,9 +1188,10 @@
             color: var(--wt-text) !important;  /* bright, the user's call: grey names looked switched off */
             border-color: var(--wt-border) !important;
         }
-        /* Hover: a rounded light pill behind the label and white text, the
-           same hover tile the pager, sort switch and comment buttons use.
-           The tab is the full 60px bar height with 4px side padding, so a
+        .snb_item .snb_tab { font-size: 18px !important; }  /* the user's call: the site's 16px looked small; the main menu has 19px */
+        /* Hover: a rounded pill behind the label, a soft green under white
+           text (the user's call: the light grey one was dull).
+           The tab is the full bar height with 4px side padding, so a
            background on the tab itself was a hard-edged grey column; the
            pill is a ::before inset inside it instead. isolation makes the
            tab a stacking context so the z-index:-1 pill stays above the
@@ -1192,11 +1203,12 @@
         .snb_tab::before {
             content: '' !important;
             position: absolute !important;
-            inset: 12px -12px !important;
+            inset: 8px -12px !important;
             height: auto !important;
             z-index: -1 !important;
             border-radius: 10px !important;
-            background: rgba(255,255,255,.07) !important;
+            background: rgba(0,213,100,.17) !important;
+            box-shadow: inset 0 0 0 1px rgba(74,222,128,.4) !important;
             opacity: 0 !important;
             transition: opacity .15s ease !important;
             pointer-events: none !important;
@@ -1233,25 +1245,15 @@
         .snb_item.is_selected .snb_tab::before,
         .snb_item.is_selected:hover .snb_tab::before {
             grid-column: 1 / 3 !important;
-            inset: calc(50% + 11px) 0 auto !important;
+            inset: calc(50% + 12px) 0 auto !important;
             height: 3px !important;
             border-radius: 2px !important;
             opacity: 1 !important;
             background: var(--wt-accent) !important;
+            box-shadow: none !important;
         }
         /* Completed has its tick in the first column. */
         .snb_item.is_selected .snb_tab[data-update-schedule-item="COMPLETE"]::before { grid-column: 2 / 3 !important; }
-        /* A second row right under the first (Rankings' genres): an outline,
-           so the two rows differ. The search page's tabs are .type_sub too,
-           but its first row holds the search box. */
-        .snb_wrap:not(.type_search) + .snb_wrap.type_sub .snb_item.is_selected .snb_tab::before {
-            grid-column: auto !important;
-            inset: 8px 0 !important;
-            height: auto !important;
-            border-radius: 10px !important;
-            background: transparent !important;
-            box-shadow: inset 0 0 0 2px var(--wt-accent) !important;
-        }
         /* A row that fits (weekdays, rankings) spans the covers' width in
            equal tabs, each one a click target as wide as its pill (the
            user's call: packed to the left it left half the bar empty). */
@@ -1271,25 +1273,69 @@
             padding: 0 10px !important;
             white-space: nowrap !important;
         }
-        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb .snb_item:not(.is_selected) .snb_tab::before { inset: 12px 0 !important; }
-        /* The genre row under it (/ranking/originals, /ranking/canvas) and the
-           search page's tabs: the same width, the spare room shared out, so
-           a long name keeps its line (the user's call). */
+        .snb_wrap:not(.type_sub) > .snb_inner:not(.type_scroll) > .snb .snb_item:not(.is_selected) .snb_tab::before { inset: 8px 0 !important; }
+        /* The search page's tabs and the genres of a ranking (below): the
+           same width, the spare room shared out, so a long name keeps its
+           line (the user's call). */
         .snb_wrap.type_sub .snb_sub { width: 100% !important; column-gap: 4px !important; }
         .snb_wrap.type_sub .snb_sub > .snb_item { flex: 1 1 auto !important; }
         .snb_wrap.type_sub .snb_sub .snb_tab {
             padding: 0 6px !important;
-            font-size: 15px !important;
             text-align: center !important;
             white-space: nowrap !important;
         }
-        .snb_wrap.type_sub .snb_sub .snb_item:not(.is_selected) .snb_tab::before { inset: 8px 0 !important; }
+        .snb_wrap.type_sub .snb_sub .snb_item:not(.is_selected) .snb_tab::before { inset: 6px 0 !important; }
+        /* The genres of a ranking (/ranking/originals, /ranking/canvas):
+           the first row of the covers' card, in the look of the sort switch
+           there on Originals (see "Sort switch"; the user's call: as a
+           second row of names under the first, the page had two menus that
+           looked alike). The markup is still a row before the card, so the
+           card moves up behind it: the row stands 9 + 24px below the first
+           one, the card starts 24px above the row (-72px, with the row's
+           48px) and its padding keeps the row's place plus 33px, as on
+           Originals. The search page's tabs are .type_sub too, but stand
+           under a search box. */
+        .snb_wrap:not(.type_search) + .snb_wrap.type_sub { margin-top: 33px !important; }
+        #content > .snb_wrap:not(.type_search) + .snb_wrap.type_sub + .webtoon_list_wrap {
+            margin-top: -72px !important;
+            padding-top: 105px !important;
+        }
+        .snb_wrap:not(.type_search) + .snb_wrap.type_sub,
+        .snb_wrap:not(.type_search) + .snb_wrap.type_sub :is(.snb_inner, .snb_sub) { height: 48px !important; }
+        .snb_wrap:not(.type_search) + .snb_wrap.type_sub .snb_sub {
+            display: flex !important;
+            align-items: center !important;
+            box-sizing: border-box !important;
+            padding: 3px !important;
+            background: rgba(255,255,255,.05) !important;
+            border: 1px solid rgba(255,255,255,.12) !important;
+            border-radius: 12px !important;
+        }
+        .snb_wrap:not(.type_search) + .snb_wrap.type_sub .snb_sub .snb_item { height: 40px !important; }
+        .snb_wrap:not(.type_search) + .snb_wrap.type_sub .snb_sub .snb_item .snb_tab {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            height: 40px !important;
+            border-radius: 9px !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            line-height: 1 !important;
+            transition: background-color .15s ease !important;
+        }
+        .snb_wrap:not(.type_search) + .snb_wrap.type_sub .snb_sub .snb_item .snb_tab::before { display: none !important; }
+        .snb_wrap:not(.type_search) + .snb_wrap.type_sub .snb_sub .snb_item .snb_tab:is(:hover, :focus-visible) { background: rgba(255,255,255,.09) !important; }
+        .snb_wrap:not(.type_search) + .snb_wrap.type_sub .snb_sub .snb_item.is_selected .snb_tab {
+            background: var(--wt-key) !important;
+            box-shadow: inset 0 0 0 1px var(--wt-key-edge) !important;
+            font-weight: 700 !important;
+        }
         /* Weekdays by their full name (tagWeekdays()) in place of the site's
            "MON"; the short text stays in the markup, at no size. */
         .snb_item .snb_tab[data-wt-day] { font-size: 0 !important; }
         .snb_item .snb_tab[data-wt-day]::after {
             content: attr(data-wt-day) !important;
-            font-size: 16px !important;
+            font-size: 18px !important;
             text-transform: uppercase !important;
         }
         /* Completed is no eighth day: a divider before it (the tab's own
@@ -1353,25 +1399,27 @@
         .snb_inner.type_scroll[data-wt-more] > .snb > .snb_item { flex: none !important; margin: 0 !important; }
         .snb_inner.type_scroll[data-wt-more]:not([data-wt-open]) > .snb > .snb_item[data-wt-over] { display: none !important; }
         /* Open: the rest wraps onto lines of five equal cells below. The
-           list's own background is the bar, its line and the panel, all in
-           the bar's colour (the user's call). The page has that colour too,
-           so the panel gets an edge: the second background shows through
-           the transparent border, from the line down. The padding gives
-           the border's 1px back. */
-        .snb_inner.type_scroll[data-wt-open] { height: 60px !important; }
+           list lies over the row, see-through there, and its background is
+           the panel below, in the page's colour like the names above it
+           (the user's call). The edge starts under the row too: around the
+           names it drew a box, and the shadow only falls down. The list is 12px wider than the row
+           on each side; the padding gives that back, less the border, so
+           no name moves. */
         .snb_inner.type_scroll[data-wt-open] > .snb {
             position: absolute !important;
             z-index: 11 !important;
             top: 0 !important;
-            left: 0 !important;
-            padding: 0 11px 14px !important;
+            left: -12px !important;
+            width: calc(100% + 24px) !important;
+            height: auto !important;
+            padding: 0 23px 14px !important;
             border: solid transparent !important;
             border-width: 0 1px 1px !important;
             background:
-                linear-gradient(var(--wt-bg) 59px, var(--wt-border) 59px 60px, var(--wt-bg) 60px) padding-box,
-                linear-gradient(var(--wt-bg) 59px, var(--wt-border) 59px) border-box !important;
+                linear-gradient(transparent 52px, var(--wt-bg) 52px) padding-box,
+                linear-gradient(transparent 52px, rgba(255,255,255,.16) 52px) border-box !important;
             border-radius: 0 0 16px 16px !important;
-            box-shadow: 0 24px 48px rgba(0,0,0,.6) !important;
+            box-shadow: 0 28px 24px -20px rgba(0,0,0,.8) !important;
         }
         .snb_inner.type_scroll[data-wt-open] > .snb::before {  /* the line break */
             content: '' !important;
@@ -1383,6 +1431,7 @@
             order: 2 !important;
             flex: 0 0 20% !important;
             box-sizing: border-box !important;
+            height: auto !important;
             min-width: 0 !important;
             padding: 2px 4px !important;
         }
@@ -1413,9 +1462,13 @@
             color: var(--wt-text) !important;
         }
         /* /originals, /genres: the list card is the page's first block and
-           sat flush against the sub-nav's bottom line. */
-        #content > .snb_wrap + .webtoon_list_wrap,
-        #content > .webtoon_list_wrap:first-child { margin-top: 28px !important; }
+           sat flush against the sub-nav. */
+        #content > .webtoon_list_wrap:first-child { margin-top: 24px !important; }
+        /* 20px between the header and the names' capitals, and 20px from
+           their green line to the content. */
+        #content > .snb_wrap + .webtoon_list_wrap { margin-top: 9px !important; }
+        #content > .snb_wrap.type_sub + .webtoon_list_wrap { margin-top: 14px !important; }
+        .snb_wrap + .cont_box.v2 { margin-top: 72px !important; }  /* /canvas lists: the sort switch stands 63px above the box */
         /* Faint accent line below each section header to anchor the title. */
         .main_section .section_header,
         .webtoon_list_wrap .section_header {
@@ -2236,30 +2289,47 @@
             background: var(--wt-bg-elev) !important;
             color: var(--wt-text) !important;
             border-bottom: 1px solid var(--wt-border) !important;
+            height: 100px !important;
         }
+        /* Twice the site's 50px, everything in it larger to match (the
+           user's call: easier to use, with room around the buttons). The
+           site hides the bar while reading, so it takes no room from the
+           comic. The strip starts under it, as the site does with 50px
+           (92px with the CANVAS age band, which hangs under the bar). */
+        .tool_area + .viewer .cont_box .viewer_lst { padding-top: 100px !important; }
+        .tool_area.age_limit + .viewer .cont_box .viewer_lst { padding-top: 142px !important; }
         /* The bar is full width, its contents keep to the page's 1200px
            column (the user's call: on a wide screen the title and the share
-           buttons sat 1000px from the episode capsule). 430px stays
-           clear of the 274px capsule in the middle. */
+           buttons sat 1000px from the episode capsule). The width stays
+           clear of the capsule in the middle, up to 420px with "#1234". */
         .tool_area .info {
             left: max(16px, calc(50% - 600px)) !important;
             display: flex !important;
             align-items: center !important;
-            width: 430px !important;
-            height: 50px !important;
+            width: min(390px, calc(50% - 226px)) !important;
+            height: 100px !important;
         }
-        .tool_area .logo { flex: none !important; }
-        .tool_area .logo .btn_logo { margin: 8px 14px 8px 0 !important; }
+        .tool_area .logo { flex: none !important; height: 100px !important; }
+        /* A 36 x 34px sprite, scaled to 61 x 58; the margins keep its room. */
+        .tool_area .logo .btn_logo {
+            margin: 21px 43px 0 0 !important;
+            transform: scale(1.7) !important;
+            transform-origin: 0 0 !important;
+        }
         /* Only the series' name is a button, ‹ and the name in the episode
-           capsule's glass and height: it goes back to the series page. The
-           episode's name stands beside it as plain text (the user's call:
-           inside the button it looked as if it opened the episode). */
+           capsule's glass: it goes back to the series page. The episode's
+           name is plain text (the user's call: inside the button it looked
+           as if it opened the episode), under it, so both have the full
+           width. */
         .tool_area .subj_info {
             display: flex !important;
             flex: 1 1 0 !important;
-            align-items: center !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            justify-content: center !important;
+            gap: 5px !important;
             min-width: 0 !important;
-            height: 40px !important;
+            height: 100px !important;
             margin: 0 !important;
         }
         .tool_area .subj_info .ico_arr2 { display: none !important; }
@@ -2267,20 +2337,20 @@
         .tool_area .subj_info .subj:hover {
             position: relative !important;
             display: block !important;
-            flex: 0 1 auto !important;
+            flex: none !important;
             box-sizing: border-box !important;
             min-width: 0 !important;
-            max-width: none !important;
-            height: 40px !important;
+            max-width: 100% !important;
+            height: 44px !important;
             margin: 0 !important;
-            padding: 0 16px 0 34px !important;
+            padding: 0 18px 0 38px !important;
             border-radius: 12px !important;
             background: var(--wt-bg-elev2) !important;
             border: 1px solid rgba(255,255,255,.14) !important;
             color: #fff !important;
-            font-size: 16px !important;
+            font-size: 19px !important;
             font-weight: 700 !important;
-            line-height: 37px !important;
+            line-height: 40px !important;
             letter-spacing: 0 !important;
             transition: background-color .15s ease, border-color .15s ease !important;
         }
@@ -2291,11 +2361,11 @@
         .tool_area .subj_info .subj::before {
             content: '' !important;
             position: absolute !important;
-            left: 10px !important;
+            left: 11px !important;
             top: 50% !important;
-            width: 16px !important;
-            height: 16px !important;
-            margin-top: -8px !important;
+            width: 20px !important;
+            height: 20px !important;
+            margin-top: -10px !important;
             background: currentColor !important;
             -webkit-mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
             mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
@@ -2304,19 +2374,21 @@
         .tool_area .subj_info .subj_episode {
             display: block !important;
             flex: none !important;
-            max-width: 55% !important;
-            margin: 0 0 0 14px !important;
+            box-sizing: border-box !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding-left: 14px !important;
             color: var(--wt-text-body) !important;
-            font-size: 15px !important;
+            font-size: 17px !important;
             font-weight: 500 !important;
-            line-height: 38px !important;
+            line-height: 24px !important;
             letter-spacing: 0 !important;
         }
         /* Right side (Subscribe, Facebook, X, copy link, translate): 32px
            sprite discs drawn for the old grey bar, so on dark they were
            dim rings with tiny glyphs, crowded at the bar's end and
-           sitting above its centre line. Now 36px glass discs with the
-           theme's monochrome icons, centred on the 50px bar, 8px apart,
+           sitting above its centre line. Now 52px glass discs with the
+           theme's monochrome icons, centred on the bar, 10px apart,
            ending with the 1200px column. Share icons fill with their brand colour
            on hover; Subscribe is a plus that turns green, and a green
            tick once subscribed (.on). */
@@ -2324,27 +2396,27 @@
             display: flex !important;
             align-items: center !important;
             right: max(16px, calc(50% - 600px)) !important;
-            height: 50px !important;
+            height: 100px !important;
         }
         .tool_area .right_area .spi_area {
             display: flex !important;
             align-items: center !important;
-            gap: 8px !important;
+            gap: 10px !important;
             float: none !important;
             margin: 0 !important;
         }
         .tool_area .spi_area > li {
             float: none !important;
-            width: 36px !important;
-            height: 36px !important;
+            width: 52px !important;
+            height: 52px !important;
             margin: 0 !important;
         }
         .tool_area .spi_area > li > a[class^="ico_"] {
             position: relative !important;
             display: block !important;
             box-sizing: border-box !important;
-            width: 36px !important;
-            height: 36px !important;
+            width: 52px !important;
+            height: 52px !important;
             border-radius: 50% !important;
             background: rgba(255,255,255,.06) !important;
             border: 1px solid rgba(255,255,255,.14) !important;
@@ -2360,8 +2432,8 @@
             position: absolute !important;
             inset: 0 !important;
             margin: auto !important;
-            width: 16px !important;
-            height: 16px !important;
+            width: 23px !important;
+            height: 23px !important;
             background: currentColor !important;
             -webkit-mask: var(--wt-share) center / contain no-repeat !important;
             mask: var(--wt-share) center / contain no-repeat !important;
@@ -2384,11 +2456,11 @@
             color: var(--wt-accent-soft) !important;
         }
         .tool_area .spi_area > li > a.ico_favorites.on:hover { background: rgba(0,213,100,.26) !important; border-color: var(--wt-accent) !important; color: #fff !important; }
-        /* The popups under the buttons hung 54px down, 4px below the bar. */
-        .tool_area .spi_area li .ly_area { top: 46px !important; }
+        /* The popups under the buttons open right below the bar. */
+        .tool_area .spi_area li .ly_area { top: 80px !important; }
         /* Translate language list: a #171717 box. The theme's menu panel. */
         .tool_area .spi_area .ly_translate_lang {
-            top: 44px !important;
+            top: 80px !important;
             padding: 6px !important;
             background: #2a2f36 !important;
             border: 1px solid rgba(255,255,255,.1) !important;
@@ -2406,6 +2478,7 @@
            under the bar: a #222 band. A heads-up, so the amber of the
            series page's age note, with its info icon. */
         .tool_area .age_text {
+            top: 100px !important;
             column-gap: 8px !important;
             background:
                 linear-gradient(90deg, rgba(255,194,51,0), rgba(255,194,51,.09) 50%, rgba(255,194,51,0)),
@@ -2437,6 +2510,7 @@
            clicks this hidden tab, which still works). */
         #topEpisodeList.episode_area {
             height: auto !important;
+            margin-top: 18px !important;  /* from the capsule's foot to the bar's */
             padding: 72px 0 24px !important;
             background: var(--wt-bg-elev) !important;
             border-bottom: 1px solid var(--wt-border) !important;
@@ -2950,40 +3024,53 @@
             60%  { transform: scale(1.35); }
             100% { transform: scale(1); }
         }
+        /* Subscribe: the amber key of the series page (the user's call: green
+           looked the same as Next Episode right above it), and an amber
+           outline with a tick once subscribed. The site's plus is a white
+           sprite, so the icon is a mask in the text's colour. */
         .viewer_lst .spi_area .lnk_favorites.bx {
-            background: var(--wt-key) !important;
-            border-color: var(--wt-key-edge) !important;
-            color: #fff !important;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.16) !important;
+            background: linear-gradient(180deg, #ffd666, #ffbb1f) !important;
+            border-color: rgba(255,214,102,.95) !important;
+            color: #2a1d00 !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(150,95,0,.35) !important;
         }
         .viewer_lst .spi_area .lnk_favorites.bx .ico_plus3 {
-            filter: brightness(0) invert(1) !important;
+            filter: none !important;
+            color: inherit !important;
+            background: currentColor !important;
+            -webkit-mask: var(--wt-ico-plus) center / contain no-repeat !important;
+            mask: var(--wt-ico-plus) center / contain no-repeat !important;
             transform: scale(1.15) !important;
             transition: transform .28s cubic-bezier(.34,1.56,.64,1) !important;
         }
         /* Hover: the plus turns a quarter. */
-        .viewer_lst .spi_area .lnk_favorites.bx:hover .ico_plus3 { transform: scale(1.25) rotate(90deg) !important; }
+        .viewer_lst .spi_area .lnk_favorites.bx:not(.on):hover .ico_plus3 { transform: scale(1.25) rotate(90deg) !important; }
         .viewer_lst .spi_area .lnk_favorites.bx:hover,
         .viewer_lst .spi_area .lnk_favorites.bx:focus-visible {
-            background: var(--wt-key-hover) !important;
-            border-color: var(--wt-accent-soft) !important;
-            box-shadow: 0 0 0 4px rgba(0,213,100,.18), 0 10px 24px rgba(0,213,100,.3) !important;
+            background: linear-gradient(180deg, #ffde85, #ffc53d) !important;
+            border-color: #ffe08a !important;
+            color: #2a1d00 !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -3px 0 rgba(150,95,0,.35), 0 0 0 4px rgba(255,194,51,.2), 0 10px 24px rgba(255,194,51,.28) !important;
             transform: translateY(-2px) !important;
         }
-        /* Already subscribed: calm secondary style so it doesn't shout. */
+        /* Already subscribed: an outline, so it doesn't shout. */
         .cont_box .viewer_lst .spi_area .lnk_favorites.bx.on {
-            background: rgba(255,255,255,.06) !important;
-            border-color: rgba(255,255,255,.14) !important;
-            color: var(--wt-text-dim) !important;
+            background: rgba(255,194,51,.1) !important;
+            border-color: rgba(255,194,51,.55) !important;
+            color: #ffc233 !important;
+            box-shadow: none !important;
         }
-        .cont_box .viewer_lst .spi_area .lnk_favorites.bx.on:hover {
-            background: rgba(255,255,255,.1) !important;
-            border-color: rgba(255,255,255,.28) !important;
-            color: var(--wt-text) !important;
+        .cont_box .viewer_lst .spi_area .lnk_favorites.bx.on:is(:hover, :focus-visible) {
+            background: rgba(255,194,51,.17) !important;
+            border-color: #ffc233 !important;
+            color: #ffd666 !important;
             box-shadow: none !important;
             transform: translateY(-2px) !important;
         }
-        .cont_box .viewer_lst .spi_area .lnk_favorites.bx.on .ico_plus3 { filter: brightness(0) invert(1) opacity(.7) !important; }
+        .cont_box .viewer_lst .spi_area .lnk_favorites.bx.on .ico_plus3 {
+            -webkit-mask-image: var(--wt-ico-check) !important;
+            mask-image: var(--wt-ico-check) !important;
+        }
         /* Share icons: the site's sprite is a set of brand-coloured discs —
            greyed out they looked disabled, in colour they shouted over the
            actions. Draw one monochrome icon set instead (SVG masks in the
@@ -5755,6 +5842,27 @@
             background: transparent !important;
             border-bottom: 1px solid rgba(255,255,255,.06) !important;
         }
+        /* A slim banner of its own, as wide as the cards below, 20px from
+           the menu's green line and from the first card (the user's call:
+           as plain text under the menu it read as part of it, with uneven
+           room around it). Not a button, so no hover. */
+        html:not([data-wt-mobile]) .canvas_guidetext_wrap {
+            box-sizing: border-box !important;
+            height: 61px !important;
+            padding-top: 9px !important;
+            border-bottom: none !important;
+        }
+        html:not([data-wt-mobile]) .canvas_guidetext_wrap .canvas_guidetext {
+            justify-content: center !important;
+            box-sizing: border-box !important;
+            width: 1168px !important;
+            height: 52px !important;
+            margin: 0 auto !important;
+            padding: 0 24px !important;
+            border: 1px solid rgba(74,222,128,.3) !important;
+            border-radius: 14px !important;
+            background: rgba(0,213,100,.1) !important;
+        }
         /* Thin grey text went unread (the user's call: more visible). */
         .canvas_guidetext_wrap .canvas_guidetext {
             color: var(--wt-text) !important;
@@ -5794,7 +5902,7 @@
            line up with the 1120px grids below. */
         .discover_spot {
             height: auto !important;
-            padding: 24px 0 0 !important;
+            padding: 20px 0 0 !important;
             overflow: visible !important;
             background: transparent !important;
         }
@@ -8163,8 +8271,10 @@
            "Continue reading": the script swaps text and address), and
            Subscribe. CANVAS series keep .aside_btn above. The site fixes the
            block at 317px, short of the card. The read link is the key
-           (rules above); Subscribe is glass, so the card has one main
-           action, and turns into a green tint with a tick once pressed. */
+           (rules above). Subscribe is the amber key of the creator pages'
+           Follow (the user's pick: as glass it looked like the figures'
+           boxes under it) and, once pressed, an amber outline with a tick
+           of the same size. */
         .aside.detail .aside_cta {
             width: 100% !important;
             row-gap: 10px !important;
@@ -8172,15 +8282,16 @@
         .aside.detail .aside_cta .btn_subscribe {
             box-sizing: border-box !important;
             width: 100% !important;
-            height: 46px !important;
+            height: 52px !important;
             gap: 8px !important;
             border-radius: 14px !important;
-            background: rgba(255,255,255,.05) !important;
-            border: 1px solid rgba(255,255,255,.16) !important;
-            color: var(--wt-text) !important;
+            background: linear-gradient(180deg, #ffd666, #ffbb1f) !important;
+            border: 1px solid rgba(255,214,102,.95) !important;
+            color: #2a1d00 !important;
             font-size: 16px !important;
-            font-weight: 600 !important;
-            transition: background-color .18s ease, border-color .18s ease, color .18s ease !important;
+            font-weight: 700 !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(150,95,0,.35), 0 8px 20px rgba(255,194,51,.18) !important;
+            transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .28s cubic-bezier(.34,1.56,.64,1) !important;
         }
         .aside.detail .aside_cta .btn_subscribe span { color: inherit !important; }
         .aside.detail .aside_cta .btn_subscribe::before {
@@ -8191,18 +8302,32 @@
             background: currentColor !important;
             -webkit-mask: var(--wt-ico-plus) center / contain no-repeat !important;
             mask: var(--wt-ico-plus) center / contain no-repeat !important;
+            transition: transform .28s cubic-bezier(.34,1.56,.64,1) !important;
         }
         .aside.detail .aside_cta .btn_subscribe:is(:hover, :focus-visible) {
-            background: rgba(255,255,255,.1) !important;
-            border-color: rgba(255,255,255,.3) !important;
-            color: #fff !important;
+            background: linear-gradient(180deg, #ffde85, #ffc53d) !important;
+            border-color: #ffe08a !important;
+            color: #2a1d00 !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -3px 0 rgba(150,95,0,.35), 0 0 0 4px rgba(255,194,51,.2), 0 12px 28px rgba(255,194,51,.28) !important;
+            transform: translateY(-2px) !important;
+        }
+        .aside.detail .aside_cta .btn_subscribe:not([aria-pressed="true"]):hover::before { transform: rotate(90deg) scale(1.1) !important; }
+        .aside.detail .aside_cta .btn_subscribe:active {
+            transform: translateY(1px) scale(.98) !important;
+            transition-duration: .08s !important;
         }
         .aside.detail .aside_cta .btn_subscribe[aria-pressed="true"] {
-            background: rgba(0,213,100,.14) !important;
-            border-color: rgba(0,213,100,.4) !important;
-            color: var(--wt-accent-soft) !important;
+            background: rgba(255,194,51,.1) !important;
+            border-color: rgba(255,194,51,.55) !important;
+            color: #ffc233 !important;
+            box-shadow: none !important;
         }
-        .aside.detail .aside_cta .btn_subscribe[aria-pressed="true"]:is(:hover, :focus-visible) { background: rgba(0,213,100,.2) !important; }
+        .aside.detail .aside_cta .btn_subscribe[aria-pressed="true"]:is(:hover, :focus-visible) {
+            background: rgba(255,194,51,.17) !important;
+            border-color: #ffc233 !important;
+            color: #ffd666 !important;
+            transform: none !important;
+        }
         .aside.detail .aside_cta .btn_subscribe[aria-pressed="true"]::before {
             -webkit-mask-image: var(--wt-ico-check) !important;
             mask-image: var(--wt-ico-check) !important;
@@ -9666,7 +9791,7 @@
            list, a disabled arrow stays in place dimmed (no layout shift),
            and hover is a neutral tint (green means "selected" here).
            - The container spans the whole 1400px toolbar, so the capsule
-             needs width: max-content; 5px down centres it in the 51px bar.
+             needs width: max-content; 18px down centres it in the bar.
            - The site gives #N its own top margin, which left it 6px below
              the arrows (the old fix was a translateY(-5px) nudge); with the
              margin reset everything shares one centre line.
@@ -9674,8 +9799,8 @@
              centred. .pg_prev::before also carries the site's dark arrow
              sprite, which background: currentColor replaces.
            - Wide segments, so changing episode needs no aiming (the user's
-             call): arrows 88 × 38px, #N at least 96px (WCAG 2.5.8 asks for
-             24px). #N is 20px bold (the user asked for it much bigger) and
+             call): arrows 120 × 62px, #N at least 150px (WCAG 2.5.8 asks for
+             24px). #N is 30px bold (the user asked for it much bigger) and
              can't be selected (each click selected the number). The whole segment is the target, not just the chevron.
              The focus ring is inset (-3px) so the capsule's clipping can't
              hide it.
@@ -9686,8 +9811,8 @@
             gap: 0 !important;
             box-sizing: border-box !important;
             width: max-content !important;
-            height: 40px !important;
-            margin: 5px auto 0 !important;
+            height: 64px !important;
+            margin: 18px auto 0 !important;
             padding: 0 !important;
             border-radius: 999px !important;
             background: var(--wt-bg-elev2) !important;
@@ -9699,9 +9824,9 @@
             display: block !important;
             position: relative !important;
             flex: 0 0 auto !important;
-            width: 88px !important;
-            min-width: 88px !important;
-            height: 38px !important;
+            width: 120px !important;
+            min-width: 120px !important;
+            height: 62px !important;
             margin: 0 !important;
             padding: 0 !important;
             border-radius: 0 !important;
@@ -9717,32 +9842,32 @@
             position: absolute !important;
             inset: 0 !important;
             margin: auto !important;
-            width: 20px !important;
-            height: 20px !important;
+            width: 30px !important;
+            height: 30px !important;
             font-size: 0 !important;
             text-indent: 0 !important;
             background: currentColor !important;
             -webkit-mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
             mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
         }
-        .paginate.v2 .pg_prev::before { left: 4px !important; transform: rotate(180deg) !important; }  /* 2px inwards: the capsule's round end made it look pushed out */
-        .paginate.v2 .pg_next::after { right: 4px !important; }
+        .paginate.v2 .pg_prev::before { left: 6px !important; transform: rotate(180deg) !important; }  /* 3px inwards: the capsule's round end made it look pushed out */
+        .paginate.v2 .pg_next::after { right: 6px !important; }
         .paginate.v2 ._btnOpenEpisodeList,
         .paginate.v2 .tx {
             display: inline-flex !important;
             align-items: center !important;
             align-self: center !important;
             justify-content: center !important;
-            gap: 8px !important;
+            gap: 10px !important;
             box-sizing: border-box !important;
-            min-width: 112px !important;
-            height: 38px !important;
+            min-width: 150px !important;
+            height: 62px !important;
             margin: 0 !important;
-            padding: 0 18px 3px !important;  /* digits on the middle line of ‹ and › */
+            padding: 0 24px 4px !important;  /* digits on the middle line of ‹ and › */
             border-left: 1px solid rgba(255,255,255,.12) !important;
             border-right: 1px solid rgba(255,255,255,.12) !important;
             color: var(--wt-text) !important;
-            font-size: 20px !important;
+            font-size: 30px !important;
             font-weight: 700 !important;
             font-variant-numeric: tabular-nums !important;
             line-height: 1 !important;
@@ -9759,9 +9884,9 @@
         .paginate.v2 .tx::after {
             content: '' !important;
             flex: none !important;
-            width: 20px !important;
-            height: 20px !important;
-            margin: 3px -3px 0 !important;  /* the glyph fills 14 of its 20px */
+            width: 30px !important;
+            height: 30px !important;
+            margin: 4px -5px 0 !important;  /* the glyph fills 20 of its 30px */
             background: currentColor !important;
             -webkit-mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
             mask: var(--wt-ico-chevron-right) center / contain no-repeat !important;
@@ -11356,7 +11481,15 @@
         body.wt-viewer .go_top { display: none !important; }
     `;
 
+    // WEBTOON's login and sign-up pages (account.webtoon.com, a site of its
+    // own). It ships a complete dark design behind html[data-theme="dark"]
+    // that it never turns on, so there the script only sets that attribute:
+    // no CSS of ours, no page changes, and it never touches the forms.
+    // Not on /terms/: that dark design is unfinished (white on white).
+    const ON_ACCOUNT = location.hostname === 'account.webtoon.com';
+
     function ensureStyle(id, css, on) {
+        if (ON_ACCOUNT) return;
         let el = document.getElementById(id);
         if (on) {
             if (!el) {
@@ -11412,6 +11545,8 @@
         const on = themeActive();
         ensureStyle('wt-dark-style', palette + theme, on);
         document.documentElement.dataset.wtDark = on ? 'on' : 'off';
+        if (ON_ACCOUNT && on && !/\/terms\//.test(location.pathname)) document.documentElement.dataset.theme = 'dark';
+        else if (ON_ACCOUNT) delete document.documentElement.dataset.theme;
     };
     const applyDim = () => ensureStyle('wt-dim-style', dimCss, dimOn);
     // The vignette lives in the theme CSS, gated on this attribute, so it
@@ -11502,7 +11637,7 @@
     // Never sync the body classes from here: head changes can arrive while
     // the previous page's DOM is still in place.
     function watchHead() {
-        if (!document.head) return;
+        if (!document.head || ON_ACCOUNT) return;
         new MutationObserver(() => {
             if (themeActive() && !document.getElementById('wt-dark-style')) applyTheme();
             if (dimOn && !document.getElementById('wt-dim-style')) applyDim();
@@ -11563,7 +11698,7 @@
             if (!canRelabel) return;
             menuIds.forEach(id => GM_unregisterMenuCommand(id));
         }
-        const entries = [
+        let entries = [
             // [state, label while on, label while off, neutral label, action]
             [darkOn, 'Turn off dark mode', 'Turn on dark mode', 'Toggle Webtoons dark mode', toggleTheme],
             [dimOn, 'Turn off reader dim', 'Turn on reader dim', 'Toggle reader dim', toggleDim],
@@ -11573,6 +11708,7 @@
             [arrowsOn, 'Turn off ← / → for previous / next episode', 'Turn on ← / → for previous / next episode',
                 'Toggle ← / → for previous / next episode', toggleArrows],
         ];
+        if (ON_ACCOUNT) entries = entries.slice(0, 1);  // the login pages: only the theme
         menuIds = entries.map(([on, whenOn, whenOff, neutral, action]) =>
             GM_registerMenuCommand(canRelabel ? (on ? whenOn : whenOff) : neutral, action));
     }
@@ -11662,7 +11798,7 @@
         const action = (themeAltShiftT || themeCtrlAltD) ? toggleTheme
             : (dimAltShiftN || dimCtrlAltShD) ? toggleDim
             : (vigAltShiftV || vigCtrlAltShV) ? toggleVignette : null;
-        if (!action) return;
+        if (!action || (ON_ACCOUNT && action !== toggleTheme)) return;
         e.preventDefault();
         e.stopImmediatePropagation();
         if (e.repeat) return;  // holding the keys: one toggle per press
@@ -11671,6 +11807,7 @@
     // Capture phase on window catches all keydowns before any page handler,
     // regardless of which element has focus.
     window.addEventListener('keydown', handleKey, true);
+    if (ON_ACCOUNT) return;  // everything below is for the pages of webtoons.com
 
     // Page-type classes on <body> (wt-viewer / wt-detail / wt-home) gate the
     // vignette and the reader rules. JS is the only gate: no CSS :has()
@@ -12183,7 +12320,7 @@
     // most once per frame, and never for changes to the Chapter Preloader's
     // progress bubble (a separate script that rewrites it on every image).
     function domPass() {
-        if (!themeActive()) return;
+        if (ON_ACCOUNT || !themeActive()) return;
         tagCommentAvatars();
         tagReplyToggles();
         fixSearchHighlights();
@@ -12207,6 +12344,7 @@
     // would show it. (data-wt-* attributes, the hidden synopsis button
     // and the hidden episode cards have no effect without the theme CSS.)
     function undoDomTweaks() {
+        if (ON_ACCOUNT) return;
         document.querySelectorAll('[data-wt-genre]').forEach(p => {
             const key = p.dataset.wtGenre;
             if (key) p.classList.remove('g_' + (GENRE_ALIAS[key] || key));

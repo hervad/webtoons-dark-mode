@@ -6,7 +6,7 @@ Only the latest version gets fixes. The userscript and the Toonlight extension u
 
 ## What the script does and doesn't do
 
-The theme runs only on `www.webtoons.com` and `m.webtoons.com`. It stores its own settings (dark mode, reader dim, edge shading, the scroll-to-top choice and whether you were logged in on the last page), makes no network requests of its own, and sends no data anywhere. The only change to what a page loads is a sharper size of the reader's ranking covers, from Webtoons' own image server.
+The theme runs only on `www.webtoons.com`, `m.webtoons.com` and WEBTOON's login pages on `account.webtoon.com`, where it only switches on the site's own dark design and never reads the forms. It stores its own settings (dark mode, reader dim, edge shading, the scroll-to-top choice and whether you were logged in on the last page), makes no network requests of its own, and sends no data anywhere. The only change to what a page loads is a sharper size of the reader's ranking covers, from Webtoons' own image server.
 
 ## Reporting a problem
 

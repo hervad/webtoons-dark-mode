@@ -26,7 +26,7 @@ These settings never leave your browser. Removing the extension (or the userscri
 
 ## Network requests
 
-The extension makes no network requests of its own and loads no remote code. It runs only on `www.webtoons.com` and `m.webtoons.com`, where it changes how the page looks. The one change to what a page loads: in the reader, the small ranking covers are requested in a sharper size from WEBTOON's own image server, the same server the page already uses.
+The extension makes no network requests of its own and loads no remote code. It runs only on `www.webtoons.com`, `m.webtoons.com` and WEBTOON's login pages on `account.webtoon.com` (where it never reads what you type), where it changes how the page looks. The one change to what a page loads: in the reader, the small ranking covers are requested in a sharper size from WEBTOON's own image server, the same server the page already uses.
 
 ## Permissions
 

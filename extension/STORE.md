@@ -82,9 +82,9 @@ Captions, where a store asks:
    - Mature content: off (the extension has none, whatever some comics contain).
    - Item support: off (GitHub issues do that job).
 3. **Privacy:**
-   - Single purpose: "Applies a dark theme to the WEBTOON website (www.webtoons.com and m.webtoons.com). It restyles the site's pages (menus, lists, comments, sidebars) and never alters the comic images."
+   - Single purpose: "Applies a dark theme to the WEBTOON website (www.webtoons.com, m.webtoons.com and its login pages on account.webtoon.com). It restyles the site's pages (menus, lists, comments, sidebars) and never alters the comic images."
    - `storage` justification: "Saves the user's own theme settings on their device: dark mode on/off, reader dim on/off, edge shading on/off, whether the reader's scroll-to-top button is hidden, and whether the ← / → keys open the previous / next episode. Nothing is sent anywhere."
-   - Host permission justification: "The extension's only function is to restyle webtoons.com, so its content script (a stylesheet plus a small script that applies it before the page first paints, avoiding a white flash) must run on www.webtoons.com and m.webtoons.com. It runs on no other site and makes no network requests."
+   - Host permission justification: "The extension's only function is to restyle webtoons.com, so its content script (a stylesheet plus a small script that applies it before the page first paints, avoiding a white flash) must run on www.webtoons.com, m.webtoons.com and account.webtoon.com. The last one holds WEBTOON's login and sign-up pages: there the script only switches on the site's own dark design and never reads the forms. It runs on no other site and makes no network requests."
    - Remote code: **No** (check it; the form can come up with Yes selected).
    - Data usage: tick none of the data types; tick all three certifications.
    - Privacy policy URL: as above (required).
@@ -124,7 +124,7 @@ Captions, where a store asks:
    - On by default (toolbar popup: "Turn off ← / → for previous / next episode"): the ← and → keys open the previous and next episode in the reader. They do nothing while typing in a field.
    - The toolbar button opens a popup with the same settings.
 
-   The extension only runs on www.webtoons.com and m.webtoons.com. It uses the "storage" permission to save these settings locally, collects no data, loads no remote code and makes no network requests of its own. Source code: https://github.com/hervad/webtoons-dark-mode
+   The extension only runs on www.webtoons.com, m.webtoons.com and account.webtoon.com (WEBTOON's login pages, where it only switches on the site's own dark design and never reads the forms). It uses the "storage" permission to save these settings locally, collects no data, loads no remote code and makes no network requests of its own. Source code: https://github.com/hervad/webtoons-dark-mode
    ```
 
 7. Review takes up to 7 business days. The listing URL appears on the Extension overview once it's published.
